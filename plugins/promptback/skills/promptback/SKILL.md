@@ -119,10 +119,13 @@ document.getElementById('copyBtn').onclick=()=>{ const t=buildPrompt();
 widget loop above cannot suppress it:
 
 ```js
-const all=[...document.querySelectorAll('.fb')], dead=all.filter(f=>!f.querySelector('.fb-chips .chip'));
-if(dead.length){ const b=document.createElement('div'); b.className='fb-broken';   // style it loud
-  b.textContent=`⚠ ${dead.length} of ${all.length} items failed to load their options — don't review this page, send it back.`;
-  document.body.prepend(b); }
+(function(){    // IIFE, not top-level const — a name clash with the block above is a
+                // SyntaxError, and this check failing silently is the bug it exists to catch
+  const all=[...document.querySelectorAll('.fb')], dead=all.filter(f=>!f.querySelector('.fb-chips .chip'));
+  if(dead.length){ const b=document.createElement('div'); b.className='fb-broken';   // style it loud
+    b.textContent=`⚠ ${dead.length} of ${all.length} items failed to load their options — don't review this page, send it back.`;
+    document.body.prepend(b); }
+})();
 ```
 
 It answers one question: did every widget render chips? A list that parses but carries the
