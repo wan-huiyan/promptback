@@ -82,6 +82,24 @@ describe("SKILL.md frontmatter", () => {
   });
 });
 
+describe("the version is bumped everywhere it is recorded", () => {
+  // The repo records the version in FIVE places. Three were already covered above
+  // (marketplace.json, plugin.json, SKILL.md frontmatter); these are the two that were
+  // not, and the README changelog is the one that had actually gone stale — it still
+  // stopped at 1.1.0 when the repo shipped 2.0.0.
+  it("package.json matches plugin.json", () => {
+    const pkg = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf-8"));
+    assert.equal(pkg.version, plugin.version);
+  });
+  it("README's Version History has an entry for the current version", () => {
+    const readme = readFileSync(resolve(ROOT, "README.md"), "utf-8");
+    assert.ok(
+      readme.includes(`- **${plugin.version}** (`),
+      `README.md has no '- **${plugin.version}** (…)' line — bump the changelog too`
+    );
+  });
+});
+
 describe("docs", () => {
   it("demo page and both screenshots exist", () => {
     for (const f of ["demo-review-page.html", "demo-decisions.png", "demo-queues.png"]) {
@@ -96,5 +114,20 @@ describe("docs", () => {
   it("README never mentions the fake install command", () => {
     const readme = readFileSync(resolve(ROOT, "README.md"), "utf-8");
     assert.ok(!/claude\s+install[- ]skill|claude\s+skill\s+install/.test(readme));
+  });
+  it("every repo path the README's install block names actually exists", () => {
+    // The README advertised `git clone … ~/.claude/skills/promptback` as "always works"
+    // until v2.1.0. It cannot: SKILL.md is nested, and the test above forbids a root copy,
+    // so that clone produced a directory with no SKILL.md in it.
+    const readme = readFileSync(resolve(ROOT, "README.md"), "utf-8");
+    const paths = [...readme.matchAll(/\/tmp\/promptback\/(\S+)/g)].map((m) => m[1]);
+    assert.ok(paths.length, "the install block should name the skill directory to copy");
+    for (const p of paths) {
+      assert.ok(existsSync(resolve(ROOT, p)), `README install block names a path that does not exist: ${p}`);
+    }
+    assert.ok(
+      !/git clone \S+ ~\/\.claude\/skills\//.test(readme),
+      "cloning the repo root into ~/.claude/skills/ leaves no SKILL.md there"
+    );
   });
 });
