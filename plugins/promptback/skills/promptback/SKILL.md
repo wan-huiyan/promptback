@@ -11,8 +11,8 @@ description: |
   widget/state/copy-dock pattern, decision-specific option chips, persistence, clipboard
   pitfalls (iframe permissions, rejected promises), and browser-based verification.
 author: Huiyan Wan
-version: 2.0.0
-date: 2026-07-17
+version: 2.1.0
+date: 2026-08-07
 ---
 
 # Interactive feedback report → copy-as-prompt
@@ -34,7 +34,7 @@ open from `file://` or a static host, survive a page reload, and work offline.
 
 ## Solution
 
-Build ONE self-contained `.html` with three reusable pieces. Match whatever design tokens
+Build ONE self-contained `.html` with four reusable pieces. Match whatever design tokens
 your project already uses so the page feels native.
 
 **1. Per-item widget** — a container carrying a stable id + a human title, a single-select
@@ -48,6 +48,19 @@ chip row, and a free-text note:
   <textarea class="fb-note" placeholder="Notes…"></textarea>
 </div>
 ```
+
+**Escape the option list before it goes into that attribute.** `data-opts` is
+single-quoted, so an apostrophe in a label — `Haven't run it`, `the bar's label` — closes
+the attribute early, `JSON.parse` throws, and that widget silently never gets its chips.
+Escape `&` → `&amp;` **first**, then `'` → `&#39;`. (In that order: escape only the
+apostrophe and a label whose literal text is `&#39;` comes back as `'`.) `<`, `>` and `"`
+are safe inside a single-quoted attribute and need no escaping.
+
+The damage is worse than one dead widget, because the loop has no `try/catch` and the
+whole script block dies with it. Measured on the seven-widget demo page: a raw apostrophe
+in the **fifth** widget's label leaves **4 of 7** alive; the same apostrophe in the
+**first** leaves **0 of 7**, and in both cases `copyBtn.onclick` is never assigned — the
+page keeps its text, its context and its textareas, and can no longer hand anything back.
 
 Generic sections (close candidates, build queues) can share one default chip set; items
 that need a real decision get **question-specific options** via `data-opts` — the copied
@@ -102,6 +115,20 @@ document.getElementById('copyBtn').onclick=()=>{ const t=buildPrompt();
     try{document.execCommand('copy'); toastOK()}catch(e){prompt('Copy:',t)} ta.remove(); } };
 ```
 
+**4. A self-check the reviewer can see** — in its OWN `<script>` block, so a throw in the
+widget loop above cannot suppress it:
+
+```js
+const all=[...document.querySelectorAll('.fb')], dead=all.filter(f=>!f.querySelector('.fb-chips .chip'));
+if(dead.length){ const b=document.createElement('div'); b.className='fb-broken';   // style it loud
+  b.textContent=`⚠ ${dead.length} of ${all.length} items failed to load their options — don't review this page, send it back.`;
+  document.body.prepend(b); }
+```
+
+It answers one question: did every widget render chips? A list that parses but carries the
+*wrong* labels still needs your eyes, and a widget you deliberately gave an empty option
+list will trip it.
+
 CSS essentials: chips are `aria-pressed`-styled buttons (single-select look); `.fb.answered`
 gets a left-border/glow so progress is visible; the dock is `position:fixed;bottom:0`.
 
@@ -111,10 +138,32 @@ queues. Reviewers run out of attention top-to-bottom.
 
 ## Verification
 
-Serve over a local port (browser automation typically blocks `file://` —
+**First, before you open anything: count the option lists back out of the file.** A
+page-level HTML checker cannot do this for you — it validates structure, and a truncated
+attribute value leaves the structure perfectly valid. Parse the attribute, not the page:
+
+```bash
+python3 - review.html <<'PY'
+import html, json, re, sys
+page = open(sys.argv[1], encoding="utf-8").read()
+declared = len(re.findall(r"\bdata-opts=", page))          # one per widget you wrote
+parsed, broken = 0, []
+for v in re.findall(r"data-opts='([^']*)'", page):
+    try: json.loads(html.unescape(v)); parsed += 1
+    except Exception as e: broken.append(f"{v[:48]!r} -> {e}")
+print(f"{declared} option lists written, {parsed} parse back")
+for b in broken: print("  BROKEN:", b)
+sys.exit(0 if parsed == declared and not broken else 1)
+PY
+```
+
+Then serve over a local port (browser automation typically blocks `file://` —
 `python3 -m http.server PORT`, then open `localhost:PORT`). Verify via DOM evaluation, not
 screenshots (long pages wedge screenshot subsystems; DOM geometry is the reliable check):
 
+- **assert every widget rendered chips** — `document.querySelectorAll('.fb').length` equals
+  the number with a non-empty `.fb-chips`, and `document.getElementById('copyBtn').onclick`
+  is not null (one unparsable option list kills both);
 - click a chip + dispatch an `input` on a textarea → assert `localStorage[KEY]` holds
   `{decision, note}`, the `#fbCount` increments, and the widget gained `.answered`;
 - reload → assert the chip's `aria-pressed` and the note restore;
@@ -146,6 +195,13 @@ Read docs/reviews/<triage-report>.md for full context before acting.
 
 ## Notes
 
+- **A checker that validates the PAGE cannot see a broken attribute VALUE.** This is the
+  reusable half of the escaping rule above. Measured: a page whose one label carried a raw
+  apostrophe had **0 of 7 widgets alive and a dead copy button**, and a bundled HTML
+  checker returned **exit 0, CLEAN** on it — a report byte-identical to the one it gave the
+  working page, because it checks tag balance and CSS variables and never parses an
+  attribute value. Whenever your content goes inside an attribute, verify by parsing that
+  attribute back out; a green page checker says nothing about it.
 - **Clipboard API needs a user gesture** and fails in headless / some `file://` contexts →
   ALWAYS include the `execCommand('copy')` textarea fallback (and a final `prompt()` so
   nothing is lost).
@@ -158,6 +214,25 @@ Read docs/reviews/<triage-report>.md for full context before acting.
   `writeText(t).then(ok, fallback)` (as in the dock snippet) OR add
   `allow="clipboard-write"` to the iframe. It works when the file is opened directly, so it
   passes local testing and only breaks embedded — verify in the *embedded* context.
+- **Testing the clipboard in Node instead of a browser? `navigator` is a getter with no
+  setter, so your fake is never installed.** Node 21+ defines `navigator` on `globalThis`
+  as an accessor property. `global.navigator = {clipboard: …}` is therefore a **silent
+  no-op** in CommonJS and a `TypeError` in an ES module. The real `navigator` has no
+  `clipboard`, so the code takes the fallback path — for the wrong reason — and a
+  fallback test passes having never once exercised the clipboard path. Measured across the
+  runtimes a CI matrix actually uses: on **Node 20** there is no `navigator` and the
+  assignment works; on **Node 22 and 24** it is silently lost. The same harness is
+  meaningful on one leg and vacuous on the next, and both are green. Two fixes, both
+  needed:
+  - install the fake with
+    `Object.defineProperty(globalThis, 'navigator', {value: fake, configurable: true})`;
+  - **assert the fake's `writeText` was actually called** before asserting anything about
+    the fallback. A test that cannot tell "the fallback ran because the primary rejected"
+    from "the fallback ran because the primary was never wired" is not testing the
+    fallback.
+
+  A Node harness is a substitute for the browser, not a replacement: it does not cover
+  rendering, layout, or a real clipboard write.
 - **Word the copied text for the ACTUAL recipient.** The cold-start line
   `Read <FILE PATHS> for full context` is right when the paste goes to YOUR next agent
   session. When the reviewer is a CLIENT sending feedback back to you, internal file paths

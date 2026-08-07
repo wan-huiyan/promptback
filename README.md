@@ -99,6 +99,7 @@ npx skills add wan-huiyan/promptback --global
 
 - **`writeText(t).then(ok, fallback)`, never `try/catch`** — a blocked clipboard (iframe without `allow="clipboard-write"`, headless) returns a *rejected Promise*, not a sync throw. The `try/catch` version shows "Copied ✓" while copying nothing, and it only breaks in the embedded context, so local testing passes.
 - **Decision items get their real options.** A generic "approve" chip on "delete or keep the legacy page?" loses the answer. `data-opts` per item keeps the copied prompt decision-bearing (`[KEEP-FIX]`, `[SHIP]`).
+- **`data-opts` is escaped, and verified by parsing it back out.** The attribute is single-quoted, so an apostrophe in a label (`Haven't run it`) closes it early and the widget loop throws — measured on the demo page, that leaves 4 of 7 widgets alive if it hits the fifth and 0 of 7 if it hits the first, killing the copy button either way. A page-level HTML checker returns CLEAN on both, because it validates structure and never parses an attribute value. So the check is a parse, not a page validation.
 - **The copied prompt must cold-start the recipient.** For your own next agent session, append "read `<paths>` for context". For a client recipient, drop internal paths and say "paste this into your reply" — decide the audience before writing the copy string.
 - **Versioned, low-entropy storage keys** (`myreport_feedback_v1`) — versioning prevents schema collisions with old saved input; low entropy avoids tripping CI secret scanners (gitleaks' generic-api-key rule flags high-entropy strings).
 - **Addendum mode for live pages** — if the reviewer may already be ticking a shipped page, only ever *add* widgets with new ids; never rename existing `data-id`/`data-q` (ids key the store, titles feed the prompt).
@@ -117,6 +118,7 @@ None at runtime — vanilla HTML/CSS/JS in one file. For the verification step, 
 <details>
 <summary><b>Quality checklist</b> — what a page built with this skill guarantees</summary>
 
+- [ ] Every `data-opts` parses back out of the HTML — as many option lists as widgets written
 - [ ] Chips + notes persist across reload (versioned localStorage key)
 - [ ] Clicking the active chip deselects; empty records are pruned from the store
 - [ ] `#fbCount` reflects the store; answered widgets are visually marked
@@ -134,6 +136,8 @@ None at runtime — vanilla HTML/CSS/JS in one file. For the verification step, 
 
 ## Version History
 
+- **2.1.0** (2026-08-07) — Fixes two traps found by building a real review page. **Escape the option list before it goes into `data-opts`** (`&`→`&amp;`, then `'`→`&#39;`): the attribute is single-quoted, so one apostrophe in a label closes it early and `JSON.parse` throws inside the widget loop. Measured on the demo page — a raw apostrophe in the fifth widget leaves 4 of 7 alive, in the first leaves 0 of 7, and both kill the copy button, because the throw aborts the script block before the dock is wired. New verification step that **parses the attributes back out and counts them**, a fourth page piece that shows the reviewer a banner when a widget rendered no chips, and the reusable lesson: a checker that validates the *page* returns CLEAN on a page whose every widget is dead. Also: `navigator` is a getter-only global in Node 21+, so `global.navigator = {clipboard: …}` in a test harness is a silent no-op — the fallback test then passes without ever reaching the clipboard path.
+- **2.0.0** (2026-07-17) — Renamed from `interactive-feedback-report` to `promptback`. Identifier rename only, no functional change; major bump because the install string changed to `/plugin install promptback@wan-huiyan-promptback`. Old GitHub URLs redirect.
 - **1.1.0** (2026-07-17) — First full owner round-trip confirmed in production; new guidance: define tick SEMANTICS ("Meaning of ticks" legend in `buildPrompt()` + a `.meaning` line on the widget) whenever a chip means "adopt the recommendation" — a bare [APPROVE] on a recommendation-shaped question is ambiguous to the receiving session.
 - **1.0.0** (2026-07-16) — Initial public release: widget/state/dock pattern, question-specific decision chips, clipboard fallback chain, addendum mode, browser verification recipe, synthetic demo page + screenshots.
 

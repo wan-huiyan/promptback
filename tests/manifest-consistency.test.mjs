@@ -82,6 +82,24 @@ describe("SKILL.md frontmatter", () => {
   });
 });
 
+describe("the version is bumped everywhere it is recorded", () => {
+  // The repo records the version in FIVE places. Three were already covered above
+  // (marketplace.json, plugin.json, SKILL.md frontmatter); these are the two that were
+  // not, and the README changelog is the one that had actually gone stale — it still
+  // stopped at 1.1.0 when the repo shipped 2.0.0.
+  it("package.json matches plugin.json", () => {
+    const pkg = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf-8"));
+    assert.equal(pkg.version, plugin.version);
+  });
+  it("README's Version History has an entry for the current version", () => {
+    const readme = readFileSync(resolve(ROOT, "README.md"), "utf-8");
+    assert.ok(
+      readme.includes(`- **${plugin.version}** (`),
+      `README.md has no '- **${plugin.version}** (…)' line — bump the changelog too`
+    );
+  });
+});
+
 describe("docs", () => {
   it("demo page and both screenshots exist", () => {
     for (const f of ["demo-review-page.html", "demo-decisions.png", "demo-queues.png"]) {
