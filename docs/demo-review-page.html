@@ -137,9 +137,13 @@ document.getElementById('copyBtn').onclick=()=>{ const t=buildPrompt();
 <script>
 /* Piece 4 — the on-screen self-check, in its own block so a throw above can't suppress it. */
 (function(){
-  const all=[...document.querySelectorAll('.fb')], dead=all.filter(f=>!f.querySelector('.fb-chips .chip'));
-  if(dead.length){ const b=document.createElement('div'); b.className='fb-broken';
-    b.textContent=`⚠ ${dead.length} of ${all.length} items failed to load their options — don't review this page, send it back.`;
+  const all=[...document.querySelectorAll('.fb')],
+        dead=all.filter(f=>!f.querySelector('.fb-chips .chip')),
+        noCopy=!document.getElementById('copyBtn')?.onclick;   // a throw AFTER the loop kills only this
+  const say=[dead.length&&`${dead.length} of ${all.length} items failed to load their options`,
+             noCopy&&'the copy button is not wired, so nothing can be sent back'].filter(Boolean);
+  if(say.length){ const b=document.createElement('div'); b.className='fb-broken';   // style it loud
+    b.textContent=`⚠ ${say.join(' · ')} — don't review this page, send it back.`;
     document.body.prepend(b); }
 })();
 </script></body></html>

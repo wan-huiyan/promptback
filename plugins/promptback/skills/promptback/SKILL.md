@@ -126,22 +126,30 @@ document.getElementById('copyBtn').onclick=()=>{ const t=buildPrompt();
     try{document.execCommand('copy'); toastOK()}catch(e){prompt('Copy:',t)} ta.remove(); } };
 ```
 
-**4. A self-check the reviewer can see** — in its OWN `<script>` block, so a throw in the
-widget loop above cannot suppress it:
+**4. A self-check the reviewer can see** — the LAST `<script>` block on the page, after
+pieces 2 and 3, and its own block so a throw in either of them cannot suppress it:
 
 ```js
 (function(){    // IIFE, not top-level const — a name clash with the block above is a
                 // SyntaxError, and this check failing silently is the bug it exists to catch
-  const all=[...document.querySelectorAll('.fb')], dead=all.filter(f=>!f.querySelector('.fb-chips .chip'));
-  if(dead.length){ const b=document.createElement('div'); b.className='fb-broken';   // style it loud
-    b.textContent=`⚠ ${dead.length} of ${all.length} items failed to load their options — don't review this page, send it back.`;
+  const all=[...document.querySelectorAll('.fb')],
+        dead=all.filter(f=>!f.querySelector('.fb-chips .chip')),
+        noCopy=!document.getElementById('copyBtn')?.onclick;   // a throw AFTER the loop kills only this
+  const say=[dead.length&&`${dead.length} of ${all.length} items failed to load their options`,
+             noCopy&&'the copy button is not wired, so nothing can be sent back'].filter(Boolean);
+  if(say.length){ const b=document.createElement('div'); b.className='fb-broken';   // style it loud
+    b.textContent=`⚠ ${say.join(' · ')} — don't review this page, send it back.`;
     document.body.prepend(b); }
 })();
 ```
 
-It answers one question: did every widget render chips? A list that parses but carries the
-*wrong* labels still needs your eyes, and a widget you deliberately gave an empty option
-list will trip it.
+It asks two things: did every widget render chips, and is the copy button wired? The second
+matters on its own — a throw **after** the widget loop leaves all seven widgets looking
+perfect and kills only the dock, so a chips-only check stays silent while the page's one
+way of handing anything back is dead.
+
+What it does not answer: a list that parses but carries the *wrong* labels still needs your
+eyes, and a widget you deliberately gave an empty option list will trip it.
 
 CSS essentials: chips are `aria-pressed`-styled buttons (single-select look); `.fb.answered`
 gets a left-border/glow so progress is visible; the dock is `position:fixed;bottom:0`.
