@@ -49,18 +49,29 @@ chip row, and a free-text note:
 </div>
 ```
 
-**Escape the option list before it goes into that attribute.** `data-opts` is
-single-quoted, so an apostrophe in a label — `Haven't run it`, `the bar's label` — closes
-the attribute early, `JSON.parse` throws, and that widget silently never gets its chips.
-Escape `&` → `&amp;` **first**, then `'` → `&#39;`. (In that order: escape only the
-apostrophe and a label whose literal text is `&#39;` comes back as `'`.) `<`, `>` and `"`
-are safe inside a single-quoted attribute and need no escaping.
+**Escape every value before it goes into its attribute — all three, not just the JSON one.**
+Escape `&` → `&amp;` **first**, then the attribute's own quote character:
 
-The damage is worse than one dead widget, because the loop has no `try/catch` and the
-whole script block dies with it. Measured on the seven-widget demo page: a raw apostrophe
-in the **fifth** widget's label leaves **4 of 7** alive; the same apostrophe in the
-**first** leaves **0 of 7**, and in both cases `copyBtn.onclick` is never assigned — the
-page keeps its text, its context and its textareas, and can no longer hand anything back.
+| attribute | quoted with | escape the quote as | what breaks it |
+|---|---|---|---|
+| `data-opts` | `'` | `&#39;` | `Haven't run it`, `the bar's label` |
+| `data-q`, `data-id` | `"` | `&quot;` | `Rename the "legacy" page?` |
+
+`&` first, or a label whose literal text is `&#39;` comes back as `'`. Nothing else needs
+escaping: `<` and `>` are safe inside either kind of quoted attribute.
+
+**The two failures look nothing alike, and the quieter one is `data-q`.** An unescaped
+apostrophe in `data-opts` closes the attribute early, so `JSON.parse` throws — and the loop
+has no `try/catch`, so the whole script block dies with it. Measured on the seven-widget
+demo page: a raw apostrophe in the **fifth** widget's label leaves **4 of 7** widgets alive,
+the same apostrophe in the **first** leaves **0 of 7**, and in both cases `copyBtn.onclick`
+is never assigned — the page keeps its text, its context and its textareas, and can no
+longer hand anything back.
+
+An unescaped double quote in `data-q` throws nothing at all. The title is just **truncated
+at the quote**, every widget still renders, the copy button still works, and the reviewer's
+decision comes back attached to half a question: `- [SHIP] #18 — Rename the `. There is no
+error to notice, which is why the check below counts `data-q` as well.
 
 Generic sections (close candidates, build queues) can share one default chip set; items
 that need a real decision get **question-specific options** via `data-opts` — the copied
@@ -141,24 +152,52 @@ queues. Reviewers run out of attention top-to-bottom.
 
 ## Verification
 
-**First, before you open anything: count the option lists back out of the file.** A
-page-level HTML checker cannot do this for you — it validates structure, and a truncated
-attribute value leaves the structure perfectly valid. Parse the attribute, not the page:
+**First, before you open anything: read the widget attributes back out of the file.**
+Parse the attributes, not the page — a page-level HTML checker cannot see this (Notes):
 
 ```bash
 python3 - review.html <<'PY'
 import html, json, re, sys
 page = open(sys.argv[1], encoding="utf-8").read()
-declared = len(re.findall(r"\bdata-opts=", page))          # one per widget you wrote
-parsed, broken = 0, []
+widgets, problems = len(re.findall(r'class="fb"', page)), []
+
+# data-opts is single-quoted JSON. It must PARSE *and* be a non-empty list of
+# [value, label] pairs — `null`, `{}`, `0` and `[]` are all valid JSON and all
+# leave the page broken.
+declared, usable = len(re.findall(r"\bdata-opts=", page)), 0
 for v in re.findall(r"data-opts='([^']*)'", page):
-    try: json.loads(html.unescape(v)); parsed += 1
-    except Exception as e: broken.append(f"{v[:48]!r} -> {e}")
-print(f"{declared} option lists written, {parsed} parse back")
-for b in broken: print("  BROKEN:", b)
-sys.exit(0 if parsed == declared and not broken else 1)
+    try:
+        o = json.loads(html.unescape(v))
+        assert isinstance(o, list) and o, "not a non-empty list"
+        assert all(isinstance(p, list) and len(p) == 2 for p in o), "not [value, label] pairs"
+        usable += 1
+    except Exception as e:
+        problems.append(f"data-opts {v[:40]!r} -> {e}")
+if usable != declared:
+    problems.append(f"{declared} option lists written, {usable} usable")
+
+# data-q and data-id are double-quoted, and a raw " truncates them with NO error at
+# all. The only trace in the file is that the value stops somewhere the parser would
+# not: a well-formed attribute is followed by whitespace, "/" or ">".
+for attr in ("data-q", "data-id"):
+    n = len(re.findall(r"\b%s=" % attr, page))
+    ok = len(re.findall(r'\b%s="[^"]*"(?=[\s/>])' % attr, page))
+    if n != ok:
+        problems.append(f'{n - ok} {attr} value(s) end mid-tag — a raw " truncates them silently')
+    if n != widgets:
+        problems.append(f"{widgets} widgets but {n} {attr} attributes")
+
+print(f"{widgets} widgets · {declared} option lists, {usable} usable")
+for p in problems: print("  BROKEN:", p)
+sys.exit(0 if widgets and not problems else 1)
 PY
 ```
+
+**Why it checks the shape and not just "does it parse".** Measured in Chromium on the
+seven-widget demo page, every one of these is valid JSON and every one leaves the page
+broken, so a parse-only check passes all five: `null`, `{}`, `0` and `"approve"` each leave
+**1 of 7** widgets alive with the copy button dead, and `[]` leaves a widget that renders no
+chips at all.
 
 Then serve over a local port (browser automation typically blocks `file://` —
 `python3 -m http.server PORT`, then open `localhost:PORT`). Verify via DOM evaluation, not
@@ -199,12 +238,14 @@ Read docs/reviews/<triage-report>.md for full context before acting.
 ## Notes
 
 - **A checker that validates the PAGE cannot see a broken attribute VALUE.** This is the
-  reusable half of the escaping rule above. Measured: a page whose one label carried a raw
-  apostrophe had **0 of 7 widgets alive and a dead copy button**, and a bundled HTML
-  checker returned **exit 0, CLEAN** on it — a report byte-identical to the one it gave the
-  working page, because it checks tag balance and CSS variables and never parses an
-  attribute value. Whenever your content goes inside an attribute, verify by parsing that
-  attribute back out; a green page checker says nothing about it.
+  reusable half of the escaping rule above, and it was measured twice, on two pages.
+  In the browser, on this repo's own demo page: one raw apostrophe in the first label left
+  **0 of 7 widgets alive with a dead copy button**. Against an HTML checker (show-and-tell's
+  `check_html.py`), on a page that checker otherwise passes: the broken page and the working
+  page got **the same exit-0 CLEAN verdict, word for word**. It checks tag balance and CSS
+  variables and never parses an attribute value. Whenever your content goes inside an
+  attribute, verify by parsing that attribute back out; a green page checker says nothing
+  about it.
 - **Clipboard API needs a user gesture** and fails in headless / some `file://` contexts →
   ALWAYS include the `execCommand('copy')` textarea fallback (and a final `prompt()` so
   nothing is lost).
@@ -218,15 +259,19 @@ Read docs/reviews/<triage-report>.md for full context before acting.
   `allow="clipboard-write"` to the iframe. It works when the file is opened directly, so it
   passes local testing and only breaks embedded — verify in the *embedded* context.
 - **Testing the clipboard in Node instead of a browser? `navigator` is a getter with no
-  setter, so your fake is never installed.** Node 21+ defines `navigator` on `globalThis`
-  as an accessor property. `global.navigator = {clipboard: …}` is therefore a **silent
-  no-op** in CommonJS and a `TypeError` in an ES module. The real `navigator` has no
-  `clipboard`, so the code takes the fallback path — for the wrong reason — and a
-  fallback test passes having never once exercised the clipboard path. Measured across the
-  runtimes a CI matrix actually uses: on **Node 20** there is no `navigator` and the
-  assignment works; on **Node 22 and 24** it is silently lost. The same harness is
-  meaningful on one leg and vacuous on the next, and both are green. Two fixes, both
-  needed:
+  setter, so your fake is never installed.** Node defines `navigator` on `globalThis` as an
+  accessor property, so `global.navigator = {clipboard: …}` does nothing. Whether it does
+  nothing *loudly* depends on the mode, not the module system: assigning to a getter-only
+  property is a **silent no-op in sloppy mode** and a `TypeError` in **strict mode** — and
+  since ES modules are always strict and CommonJS is not, in practice the silent version is
+  the `.cjs` or `.js` harness. The real `navigator` has no `clipboard`, so the code takes
+  the fallback path for the wrong reason and the test passes having never once exercised the
+  clipboard path.
+
+  Measured on three runtimes: **Node 20** has no `navigator` at all and the assignment
+  works; **Node 22 and 24** silently discard it. So the same harness is meaningful on one
+  version and proves nothing on another, and both report success — this repo's own CI runs
+  Node 20 and 22. Two fixes, both needed:
   - install the fake with
     `Object.defineProperty(globalThis, 'navigator', {value: fake, configurable: true})`;
   - **assert the fake's `writeText` was actually called** before asserting anything about

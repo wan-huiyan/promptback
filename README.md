@@ -52,9 +52,15 @@ Read docs/backlog-triage.md for full context before acting.
 /plugin marketplace add wan-huiyan/promptback
 /plugin install promptback@wan-huiyan-promptback
 
-# Git clone (always works)
-git clone https://github.com/wan-huiyan/promptback.git ~/.claude/skills/promptback
+# Git clone — copy the skill directory itself, not the repo root
+git clone https://github.com/wan-huiyan/promptback.git /tmp/promptback
+cp -R /tmp/promptback/plugins/promptback/skills/promptback ~/.claude/skills/promptback
 ```
+
+*(Cloning the repo straight into `~/.claude/skills/promptback` does **not** work — `SKILL.md`
+lives at `plugins/promptback/skills/promptback/`, and a second copy at the repo root is
+exactly the duplicate that goes stale, so the test suite forbids one. This README said
+otherwise until v2.1.0.)*
 
 **Cursor** (2.4+):
 
@@ -99,7 +105,7 @@ npx skills add wan-huiyan/promptback --global
 
 - **`writeText(t).then(ok, fallback)`, never `try/catch`** — a blocked clipboard (iframe without `allow="clipboard-write"`, headless) returns a *rejected Promise*, not a sync throw. The `try/catch` version shows "Copied ✓" while copying nothing, and it only breaks in the embedded context, so local testing passes.
 - **Decision items get their real options.** A generic "approve" chip on "delete or keep the legacy page?" loses the answer. `data-opts` per item keeps the copied prompt decision-bearing (`[KEEP-FIX]`, `[SHIP]`).
-- **`data-opts` is escaped, and verified by parsing it back out.** The attribute is single-quoted, so an apostrophe in a label (`Haven't run it`) closes it early and the widget loop throws — measured on the demo page, that leaves 4 of 7 widgets alive if it hits the fifth and 0 of 7 if it hits the first, killing the copy button either way. A page-level HTML checker returns CLEAN on both, because it validates structure and never parses an attribute value. So the check is a parse, not a page validation.
+- **Every widget attribute is escaped, and verified by reading it back out.** `data-opts` is single-quoted, so an apostrophe in a label (`Haven't run it`) closes it early and the widget loop throws — measured on the demo page, 4 of 7 widgets survive if it hits the fifth and 0 of 7 if it hits the first, killing the copy button either way. `data-q` is double-quoted and fails more quietly: a raw `"` truncates the title with no error at all. A page-level HTML checker passes both, because it validates structure and never parses an attribute value. So the check reads the attributes, not the page.
 - **The copied prompt must cold-start the recipient.** For your own next agent session, append "read `<paths>` for context". For a client recipient, drop internal paths and say "paste this into your reply" — decide the audience before writing the copy string.
 - **Versioned, low-entropy storage keys** (`myreport_feedback_v1`) — versioning prevents schema collisions with old saved input; low entropy avoids tripping CI secret scanners (gitleaks' generic-api-key rule flags high-entropy strings).
 - **Addendum mode for live pages** — if the reviewer may already be ticking a shipped page, only ever *add* widgets with new ids; never rename existing `data-id`/`data-q` (ids key the store, titles feed the prompt).
@@ -118,7 +124,7 @@ None at runtime — vanilla HTML/CSS/JS in one file. For the verification step, 
 <details>
 <summary><b>Quality checklist</b> — what a page built with this skill guarantees</summary>
 
-- [ ] Every `data-opts` parses back out of the HTML — as many option lists as widgets written
+- [ ] Every `data-opts`, `data-q` and `data-id` reads back out of the HTML intact — option lists parse to non-empty `[value, label]` pairs, titles are not truncated
 - [ ] Chips + notes persist across reload (versioned localStorage key)
 - [ ] Clicking the active chip deselects; empty records are pruned from the store
 - [ ] `#fbCount` reflects the store; answered widgets are visually marked
@@ -136,7 +142,7 @@ None at runtime — vanilla HTML/CSS/JS in one file. For the verification step, 
 
 ## Version History
 
-- **2.1.0** (2026-08-07) — Fixes two traps found by building a real review page. **Escape the option list before it goes into `data-opts`** (`&`→`&amp;`, then `'`→`&#39;`): the attribute is single-quoted, so one apostrophe in a label closes it early and `JSON.parse` throws inside the widget loop. Measured on the demo page — a raw apostrophe in the fifth widget leaves 4 of 7 alive, in the first leaves 0 of 7, and both kill the copy button, because the throw aborts the script block before the dock is wired. New verification step that **parses the attributes back out and counts them**, a fourth page piece that shows the reviewer a banner when a widget rendered no chips, and the reusable lesson: a checker that validates the *page* returns CLEAN on a page whose every widget is dead. Also: `navigator` is a getter-only global in Node 21+, so `global.navigator = {clipboard: …}` in a test harness is a silent no-op — the fallback test then passes without ever reaching the clipboard path.
+- **2.1.0** (2026-08-07) — **Escape every widget attribute, and verify by reading them back out.** An apostrophe in a `data-opts` label closes that single-quoted attribute early and the widget loop throws: measured on the demo page, 4 of 7 widgets survive if it hits the fifth, 0 of 7 if it hits the first, and the copy button dies either way. A raw `"` in `data-q` is quieter — the title truncates with no error, and a decision comes back attached to half a question. New: the escape rule for both, a verification step that parses the attributes and checks their shape, a fourth page piece that warns the reviewer on screen when a widget rendered no chips, and the reusable lesson that a page-level checker returns CLEAN on a page whose every widget is dead. Also fixed: a Node test harness's fake clipboard is silently discarded on Node 22+, and the README's git-clone install named a path with no `SKILL.md` in it.
 - **2.0.0** (2026-07-17) — Renamed from `interactive-feedback-report` to `promptback`. Identifier rename only, no functional change; major bump because the install string changed to `/plugin install promptback@wan-huiyan-promptback`. Old GitHub URLs redirect.
 - **1.1.0** (2026-07-17) — First full owner round-trip confirmed in production; new guidance: define tick SEMANTICS ("Meaning of ticks" legend in `buildPrompt()` + a `.meaning` line on the widget) whenever a chip means "adopt the recommendation" — a bare [APPROVE] on a recommendation-shaped question is ambiguous to the receiving session.
 - **1.0.0** (2026-07-16) — Initial public release: widget/state/dock pattern, question-specific decision chips, clipboard fallback chain, addendum mode, browser verification recipe, synthetic demo page + screenshots.

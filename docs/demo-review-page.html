@@ -26,6 +26,7 @@ h2{font-size:19px;margin:40px 0 4px;color:var(--primary)}
 .dock-count{color:var(--mid);font-size:13.5px} .dock-count b{color:var(--text)}
 #copyBtn{margin-left:auto;background:var(--primary);color:#06302b;border:0;border-radius:999px;padding:11px 22px;font:700 14px system-ui,sans-serif;cursor:pointer}
 #copyBtn:hover{filter:brightness(1.1)}
+.fb-broken{position:sticky;top:0;z-index:99;margin:0 0 12px;padding:12px 16px;border-radius:8px;background:#7f1d1d;color:#fff;font-weight:700;text-align:center}
 #toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--good);color:#052e13;font-weight:700;padding:9px 18px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none}
 </style></head><body><div class="wrap">
 <h1>Q3 storefront backlog — review &amp; decide</h1>
@@ -132,4 +133,13 @@ document.getElementById('copyBtn').onclick=()=>{ const t=buildPrompt();
   function ok(){ const x=document.getElementById('toast'); x.style.opacity=1; setTimeout(()=>x.style.opacity=0,1600); }
   function fall(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
     try{document.execCommand('copy'); ok()}catch(e){prompt('Copy:',t)} ta.remove(); } };
+</script>
+<script>
+/* Piece 4 — the on-screen self-check, in its own block so a throw above can't suppress it. */
+(function(){
+  const all=[...document.querySelectorAll('.fb')], dead=all.filter(f=>!f.querySelector('.fb-chips .chip'));
+  if(dead.length){ const b=document.createElement('div'); b.className='fb-broken';
+    b.textContent=`⚠ ${dead.length} of ${all.length} items failed to load their options — don't review this page, send it back.`;
+    document.body.prepend(b); }
+})();
 </script></body></html>

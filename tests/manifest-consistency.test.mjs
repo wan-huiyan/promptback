@@ -115,4 +115,19 @@ describe("docs", () => {
     const readme = readFileSync(resolve(ROOT, "README.md"), "utf-8");
     assert.ok(!/claude\s+install[- ]skill|claude\s+skill\s+install/.test(readme));
   });
+  it("every repo path the README's install block names actually exists", () => {
+    // The README advertised `git clone … ~/.claude/skills/promptback` as "always works"
+    // until v2.1.0. It cannot: SKILL.md is nested, and the test above forbids a root copy,
+    // so that clone produced a directory with no SKILL.md in it.
+    const readme = readFileSync(resolve(ROOT, "README.md"), "utf-8");
+    const paths = [...readme.matchAll(/\/tmp\/promptback\/(\S+)/g)].map((m) => m[1]);
+    assert.ok(paths.length, "the install block should name the skill directory to copy");
+    for (const p of paths) {
+      assert.ok(existsSync(resolve(ROOT, p)), `README install block names a path that does not exist: ${p}`);
+    }
+    assert.ok(
+      !/git clone \S+ ~\/\.claude\/skills\//.test(readme),
+      "cloning the repo root into ~/.claude/skills/ leaves no SKILL.md there"
+    );
+  });
 });
