@@ -9,7 +9,8 @@ description: |
   and type feedback in place instead of retyping decisions into chat, (3) the deliverable
   must be one self-contained .html file (client-facing, offline, no server). Ships a build
   script (a JSON file of questions, each with its own choices, in; one tested HTML page
-  out), plus a recipe for adding the same widgets by hand to an existing page.
+  out), plus a recipe for adding the same widgets by hand to an existing page. Covers
+  clipboard pitfalls (iframe permissions, rejected promises) and browser checks.
 author: Huiyan Wan
 version: 2.2.0
 date: 2026-12-23

@@ -9,7 +9,7 @@
  */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, mkdirSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -165,6 +165,41 @@ for (const [write, exec] of [["refused", false], ["refused", "throws"], ["missin
   }
 }
 
+await check("the hand-written recipe, both routes refused: shows the text, needs no extra markup", async () => {
+  const reference = readFileSync(join(ROOT, "plugins/promptback/skills/promptback/references/hand-built-page.md"), "utf-8");
+  const widget = reference.match(/```html\n([\s\S]*?)\n```/)[1];
+  const scripts = [...reference.matchAll(/```js\n([\s\S]*?)\n```/g)].map((m) => m[1]);
+  const file = join(tmp, "hand.html");
+  writeFileSync(file, `<!DOCTYPE html><meta charset="utf-8">${widget}<div><b id="fbCount"></b><button id="copyBtn">Copy</button></div>` +
+    `<div id="toast" style="opacity:0">Copied</div>${scripts.map((s) => `<script>${s}</script>`).join("")}`);
+  const { context, page, errors } = await open(pathToFileURL(file).href);
+  await page.click('.chip[data-v="ship"]');
+  await fakeCopy(page, { write: "refused", exec: false });
+  await page.click("#copyBtn");
+  await page.click("#copyBtn");
+  await page.waitForTimeout(100);
+  assert.equal(await page.locator("#fbManual").count(), 1, "one panel, however often Copy is pressed");
+  assert.match(await page.locator("#fbManual textarea").inputValue(), /- \[SHIP\] #42/);
+  assert.equal(await page.evaluate(() => document.getElementById("toast").style.opacity), "0");
+  await page.click("#fbManual button");
+  assert.equal(await page.locator("#fbManual").count(), 0);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+await check("the copied text quoted in the README is what the demo page really copies", async () => {
+  const quoted = readFileSync(join(ROOT, "README.md"), "utf-8").match(/```\n(Feedback on Q3 storefront[\s\S]*?)\n```/)[1];
+  const { context, page, errors } = await open(DEMO);
+  await page.click('.fb[data-id="d-legacy-checkout"] .chip[data-v="keep-fix"]');
+  await page.click('.fb[data-id="d-ab-variant"] .chip[data-v="extend"]');
+  await page.fill('.fb[data-id="d-ab-variant"] .fb-note', "Run it through the freeze, then decide.");
+  await page.click('.fb[data-id="b-export-csv"] .chip[data-v="go"]');
+  await fakeCopy(page, { write: "ok", exec: false });
+  assert.equal((await clickCopy(page)).written[0], quoted);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
 await check("the real clipboard receives the text", async () => {
   const context = await browser.newContext();
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
@@ -213,7 +248,6 @@ await check("a saved pick that is no longer offered, or damaged storage, is igno
 await check("the page warns the reviewer when an option list cannot be read", async () => {
   const { context, page } = await open(HOSTILE);
   await page.route("**/*", (route) => route.continue());
-  const { readFileSync, writeFileSync } = await import("node:fs");
   const broken = join(tmp, "broken.html");
   writeFileSync(broken, readFileSync(fileURLToPath(HOSTILE), "utf-8").replace(/data-opts='[^']*'/, "data-opts='['"));
   await page.goto(pathToFileURL(broken).href);

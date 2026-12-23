@@ -96,16 +96,24 @@ document.getElementById('copyBtn').onclick=()=>{ const t=buildPrompt();
     try{ done=document.execCommand('copy'); }catch(e){ done=false; }
     ta.remove();
     if(done) toastOK(); else showText(t); } };
-function toastOK(){ const x=document.getElementById('toast'); x.style.opacity=1; setTimeout(()=>x.style.opacity=0,1600); }
+function toastOK(){ document.getElementById('fbManual')?.remove();
+  const x=document.getElementById('toast'); x.style.opacity=1; setTimeout(()=>x.style.opacity=0,1600); }
 function showText(t){                    // last resort: the text on the page, selected, to copy by hand
-  const box=document.createElement('textarea'); box.value=t; box.readOnly=true; box.className='fb-manual';
-  box.setAttribute('aria-label','Copying was blocked. Copy this text yourself.');
-  document.querySelector('.dock').prepend(box); box.focus(); box.select(); }
+  let panel=document.getElementById('fbManual');
+  if(!panel){
+    panel=document.createElement('div'); panel.id='fbManual';
+    panel.style.cssText='position:fixed;left:12px;right:12px;bottom:80px;z-index:10;padding:12px;background:#fff;color:#000;border:2px solid #c00';
+    const box=document.createElement('textarea'); box.readOnly=true; box.style.cssText='width:100%;height:40vh';
+    const close=document.createElement('button'); close.type='button'; close.textContent='Close'; close.onclick=()=>panel.remove();
+    panel.append('Copying was blocked. Copy this text yourself.',box,close);
+    document.body.appendChild(panel);    // on the body, so it needs no particular markup
+  }
+  const box=panel.querySelector('textarea'); box.value=t; box.focus(); box.select(); }
 ```
 
-The dock needs a `#copyBtn`, an `#fbCount`, a `#toast` that starts invisible, and CSS such as
-`.fb-manual{width:100%;height:40vh}`. The last resort is a box on the page rather than `prompt()`,
-because a sandboxed iframe without `allow-modals` ignores `prompt()` silently.
+The dock needs a `#copyBtn`, an `#fbCount` and a `#toast` that starts invisible. The last resort is
+a box on the page rather than `prompt()`, because a sandboxed iframe without `allow-modals` ignores
+`prompt()` silently.
 
 **4. A self-check the reviewer can see** — the LAST `<script>` block on the page, after
 pieces 2 and 3, and its own block so a throw in either of them cannot suppress it:
@@ -151,14 +159,14 @@ page = open(sys.argv[1], encoding="utf-8").read()
 widgets, problems = len(re.findall(r'class="fb"', page)), []
 
 # data-opts is single-quoted JSON. It must PARSE *and* be a non-empty list of
-# [value, label] pairs — `null`, `{}`, `0` and `[]` are all valid JSON and all
+# [value, label] or [value, label, meaning] entries — `null`, `{}`, `0` and `[]` are all valid JSON and all
 # leave the page broken.
 declared, usable = len(re.findall(r"\bdata-opts=", page)), 0
 for v in re.findall(r"data-opts='([^']*)'", page):
     try:
         o = json.loads(html.unescape(v))
         assert isinstance(o, list) and o, "not a non-empty list"
-        assert all(isinstance(p, list) and len(p) == 2 for p in o), "not [value, label] pairs"
+        assert all(isinstance(p, list) and len(p) in (2, 3) for p in o), "not [value, label] or [value, label, meaning]"
         usable += 1
     except Exception as e:
         problems.append(f"data-opts {v[:40]!r} -> {e}")

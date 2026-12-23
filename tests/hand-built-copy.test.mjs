@@ -18,22 +18,28 @@ const dock = reference.match(/```js\n(function buildPrompt\(\)\{[\s\S]*?)\n```/)
 async function clickCopy({ write, exec }) {
   const seen = { write: [], exec: 0, toast: 0, shown: null };
   const button = {};
-  const element = () => ({ style: {}, setAttribute() {}, select() {}, focus() {}, remove() {} });
+  const element = () => {
+    const e = { style: {}, kids: [], setAttribute() {}, select() {}, focus() {}, remove() {},
+      append(...kids) { e.kids.push(...kids); },
+      querySelector: () => e.kids.find((k) => k.tag === "textarea") ?? null };
+    return e;
+  };
   const toast = { style: { set opacity(v) { if (v === 1) seen.toast++; } } };
   const context = vm.createContext({
     items: [], store: {}, setTimeout: () => {},
     navigator: { clipboard: { writeText: (t) => { seen.write.push(t); return write ? Promise.resolve() : Promise.reject(new Error("refused")); } } },
     document: {
-      getElementById: (id) => (id === "copyBtn" ? button : toast),
-      createElement: element,
-      body: { appendChild() {} },
-      querySelector: () => ({ prepend: (box) => { seen.shown = box.value; } }),
+      getElementById: (id) => (id === "copyBtn" ? button : id === "toast" ? toast : null),
+      createElement: (tag) => Object.assign(element(), { tag }),
+      body: { appendChild: (e) => { if (e.id === "fbManual") seen.panel = e; } },
+      querySelector: () => null,
       execCommand: () => { seen.exec++; if (exec === "throws") throw new Error("nope"); return exec; },
     },
   });
   vm.runInContext(dock[1], context);
   button.onclick();
   await new Promise((r) => setImmediate(r));
+  seen.shown = seen.panel?.querySelector("textarea").value ?? null;
   return seen;
 }
 

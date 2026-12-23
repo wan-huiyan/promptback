@@ -85,6 +85,12 @@ describe("the shipped demo page", () => {
   it("passes the checker the reference documents", () => {
     assert.equal(check(demo, "demo"), 0);
   });
+  it("so does a built page whose choices carry a meaning", () => {
+    const out = join(tmp, "with-meanings.html");
+    execFileSync("python3", [resolve(ROOT, "plugins/promptback/skills/promptback/scripts/build_page.py"),
+      resolve(ROOT, "tests/fixtures/hostile.json"), "-o", out]);
+    assert.equal(check(readFileSync(out, "utf-8"), "meanings-checked"), 0);
+  });
   it("has an option list, a title and an id for every widget", () => {
     const widgets = (demo.match(/class="fb"/g) || []).length;
     assert.ok(widgets > 0);
