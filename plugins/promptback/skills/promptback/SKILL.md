@@ -73,7 +73,8 @@ What you still decide:
   approve. A value such as `ship` comes back as `[SHIP]`, followed by the label.
 - **Say what a pick will do** when the question is a recommendation. "Approve" alone can mean
   approve the change or approve the status quo. Give the choice a third item, its meaning; it is
-  copied out next to the pick, so the receiving session cannot guess wrong.
+  shown under the question and copied out next to the pick, so neither the reviewer nor the
+  receiving session has to guess.
 - **Ordering:** put the items that genuinely need the reviewer's decision FIRST (with their
   question-specific choices), then ratifiable lists (close candidates, approvals), then FYI
   queues. Reviewers run out of attention top-to-bottom.
@@ -175,5 +176,6 @@ Read docs/reviews/<triage-report>.md for full context before acting.
   one-line `.meaning` legend on the widget itself ("✅ Approve = do X · ✏️ Revise + note = Y
   instead"), and (2) append a **"Meaning of ticks" section to `buildPrompt()`** restating the
   same mapping for exactly those widgets, so the copied prompt carries its own decoding key.
+  (The build script does both for any choice that has a meaning.)
   Free-text-only answers (`[note]`/discussion chips) ride the same prompt fine — answer them
   in the reply and record dispositions wherever the decisions are tracked.

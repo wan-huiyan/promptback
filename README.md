@@ -96,7 +96,7 @@ Other tools are bigger and do much more. Checked against each project's own READ
 |---|---|---|---|---|
 | Main job | Get answers to a list of questions | Annotate plans, documents and diffs; an inbox for agent questions | Comment anywhere in an HTML report | Edit and comment on HTML or Markdown |
 | Choices per question | Yes, that is the whole page | Yes, in plans, Markdown documents and its inbox; its docs say not on HTML pages | Yes, through checklists and table columns with a list of options | Its README describes edits and comments, not choices |
-| What the person answering needs | A browser and the file | The app, or a share link in a browser (its docs call that sharing flow deprecated) | A browser and the file | The tool running on their machine (Node) |
+| What the person answering needs | A browser and the file | The app; its browser share links can carry comments, but its docs call that flow deprecated | A browser and the file | The tool running on their machine (Node) |
 | How answers get back | They paste one message | Sent to the agent; shared reviews are imported | Copy all, or an exported file | Sent to the waiting agent |
 
 So promptback is not the only way to collect choices in one file: commentable-html can too. Pick promptback when the whole task is "answer these questions" and you want a short page with nothing else on it. Pick the others to comment on or edit the document itself.
@@ -118,7 +118,7 @@ So promptback is not the only way to collect choices in one file: commentable-ht
 - **Not a form service.** No sign-in, no server, no record except the pasted message.
 - **Saved picks belong to the browser and the file's location.** Moving the file can hide earlier picks.
 - **Inside an iframe** the clipboard may be blocked unless the parent allows it (`allow="clipboard-write"`). The page then shows the text to copy by hand.
-- **Email and chat apps often preview HTML attachments without running scripts.** The reviewer has to open the file in a browser.
+- **The page needs JavaScript.** If an email or chat app only previews the attachment, the reviewer has to open the file in a browser.
 
 ## Related Skills
 

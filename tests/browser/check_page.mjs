@@ -116,6 +116,7 @@ await check("hostile text arrives as text and is copied out exactly", async () =
   assert.match(await page.locator('.fb[data-id="quotes"] .fb-ctx').textContent(), /\$& \\1 \\n \{\{TITLE\}\}/);
   assert.equal(await page.locator('.fb[data-id="quotes"] .chip').nth(1).textContent(), "Keep & fix &#39; &amp;");
   assert.equal(await page.locator('.fb[data-id="constructor"] .chip[aria-pressed="true"]').count(), 0);
+  assert.deepEqual(await page.locator(".fb-meaning li").allTextContents(), ['Ship the bar\'s "label" </script> 🚀: goes to everyone at once']);
   await answer(page);
   await fakeCopy(page, { write: "ok", exec: false });
   const got = await clickCopy(page);

@@ -115,10 +115,14 @@ def widget(item):
     title = html.escape(item["question"])
     badge = f'<span class="badge">{html.escape(item["badge"])}</span>' if item["badge"] else ""
     ctx = f'<div class="fb-ctx">{paragraphs(item["context"])}</div>' if item["context"] else ""
+    # A pick that has a meaning says so on the page too, so the reviewer knows what it will do.
+    meanings = "".join(f"<li>{html.escape(c[1])}: {html.escape(c[2])}</li>" for c in item["choices"] if len(c) == 3)
+    legend = f'<ul class="fb-meaning">{meanings}</ul>' if meanings else ""
     return (f'<div class="fb" data-id="{item["id"]}" data-q="{title}" data-opts=\'{opts}\'>\n'
             f'  <div class="fb-head"><span class="fb-q">{title}</span>{badge}</div>\n'
             f'  {ctx}\n'
             f'  <div class="fb-chips"></div>\n'
+            f'  {legend}\n'
             f'  <textarea class="fb-note" placeholder="Notes…" aria-label="Note: {title}"></textarea>\n'
             f'</div>')
 

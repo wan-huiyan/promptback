@@ -17,6 +17,7 @@ h2{font-size:19px;margin:40px 0 4px;color:var(--primary)}
 .badge{font:11px ui-monospace,monospace;color:var(--violet);border:1px solid rgba(167,139,250,.4);border-radius:999px;padding:2px 9px}
 .fb-ctx{color:var(--mid);font-size:13.5px} .fb-ctx p{margin:6px 0;white-space:pre-wrap}
 .fb-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.fb-meaning{margin:0 0 10px;padding-left:18px;color:var(--dim);font-size:12.5px}
 .chip{background:var(--surface2);color:var(--mid);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font:13px system-ui,sans-serif;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
 .chip:hover{border-color:var(--primary);color:var(--text)}
 .chip[aria-pressed="true"]{background:var(--primary-dim);border-color:var(--primary);color:#fff}
@@ -43,18 +44,21 @@ h2{font-size:19px;margin:40px 0 4px;color:var(--primary)}
   <div class="fb-head"><span class="fb-q">#18 — Legacy checkout: delete or keep?</span><span class="badge">keystone — gates 3 others</span></div>
   <div class="fb-ctx"><p>The v1 checkout is still linked under “Classic view” and renders a retired promo banner plus a shipping-cost table that no longer matches the rates service. Deleting it moots #21/#25/#29; keeping it means a one-day fix pass.</p></div>
   <div class="fb-chips"></div>
+  
   <textarea class="fb-note" placeholder="Notes…" aria-label="Note: #18 — Legacy checkout: delete or keep?"></textarea>
 </div>
 <div class="fb" data-id="d-ab-variant" data-q="#42 — Checkout A/B test: ship variant B?" data-opts='[[&quot;ship&quot;, &quot;🚀 Ship variant B&quot;], [&quot;extend&quot;, &quot;⏳ Extend the test 2 weeks&quot;], [&quot;kill&quot;, &quot;❌ Kill the experiment&quot;], [&quot;ask&quot;, &quot;💬 Discuss&quot;]]'>
   <div class="fb-head"><span class="fb-q">#42 — Checkout A/B test: ship variant B?</span><span class="badge">experiment</span></div>
   <div class="fb-ctx"><p>Variant B shows +1.8pp conversion (n=48,200 sessions over 3 weeks) but a small increase in support tickets about the new address form. Shipping now locks the form change in for the holiday freeze.</p></div>
   <div class="fb-chips"></div>
+  
   <textarea class="fb-note" placeholder="Notes…" aria-label="Note: #42 — Checkout A/B test: ship variant B?"></textarea>
 </div>
 <div class="fb" data-id="d-vendor-search" data-q="#57 — Search vendor renewal: renew, renegotiate, or replace?" data-opts='[[&quot;renew&quot;, &quot;✅ Renew as-is&quot;], [&quot;renegotiate&quot;, &quot;🤝 Renegotiate seats&quot;], [&quot;replace&quot;, &quot;🔄 Trial the open-source stack&quot;], [&quot;ask&quot;, &quot;💬 Discuss&quot;]]'>
   <div class="fb-head"><span class="fb-q">#57 — Search vendor renewal: renew, renegotiate, or replace?</span><span class="badge">contract · due in 3 weeks</span></div>
   <div class="fb-ctx"><p>Current vendor is fine but we use 4 of 11 paid features. The open-source alternative handled our catalog in a spike test; migration is ~3 engineer-weeks.</p></div>
   <div class="fb-chips"></div>
+  
   <textarea class="fb-note" placeholder="Notes…" aria-label="Note: #57 — Search vendor renewal: renew, renegotiate, or replace?"></textarea>
 </div>
 <h2>2 · Close candidates</h2>
@@ -62,12 +66,14 @@ h2{font-size:19px;margin:40px 0 4px;color:var(--primary)}
   <div class="fb-head"><span class="fb-q">#23 — Redesign the settings page</span><span class="badge">superseded</span></div>
   <div class="fb-ctx"><p>Filed against the old two-column layout; the account-hub rework (release 24.6) replaced the page entirely. Nothing in the issue survives on the new surface.</p></div>
   <div class="fb-chips"></div>
+  
   <textarea class="fb-note" placeholder="Notes…" aria-label="Note: #23 — Redesign the settings page"></textarea>
 </div>
 <div class="fb" data-id="i-cart-race" data-q="#36 — Cart badge count races on slow connections" data-opts='[[&quot;close&quot;, &quot;✅ Close&quot;], [&quot;keep&quot;, &quot;🚫 Keep open&quot;], [&quot;ask&quot;, &quot;💬 Discuss&quot;]]'>
   <div class="fb-head"><span class="fb-q">#36 — Cart badge count races on slow connections</span><span class="badge">already fixed</span></div>
   <div class="fb-ctx"><p>Fixed by the optimistic-update revert in release 24.4 (the badge now reads from the server snapshot); reproduced-then-verified gone on staging with 3G throttling.</p></div>
   <div class="fb-chips"></div>
+  
   <textarea class="fb-note" placeholder="Notes…" aria-label="Note: #36 — Cart badge count races on slow connections"></textarea>
 </div>
 <h2>3 · Build queue</h2>
@@ -75,12 +81,14 @@ h2{font-size:19px;margin:40px 0 4px;color:var(--primary)}
   <div class="fb-head"><span class="fb-q">#31 — Order-history CSV export endpoint</span><span class="badge">small · unblocked</span></div>
   <div class="fb-ctx"><p>Top support ask last quarter (61 tickets). Half-day build against the existing orders view; needs a row cap decision (10k?) noted below if you have one.</p></div>
   <div class="fb-chips"></div>
+  
   <textarea class="fb-note" placeholder="Notes…" aria-label="Note: #31 — Order-history CSV export endpoint"></textarea>
 </div>
 <div class="fb" data-id="b-wishlist-share" data-q="#44 — Sharable wishlist links" data-opts='[[&quot;go&quot;, &quot;🚀 Go&quot;], [&quot;later&quot;, &quot;⏸ Later&quot;], [&quot;drop&quot;, &quot;❌ Drop&quot;], [&quot;ask&quot;, &quot;💬 Discuss&quot;]]'>
   <div class="fb-head"><span class="fb-q">#44 — Sharable wishlist links</span><span class="badge">medium</span></div>
   <div class="fb-ctx"><p>Marketing wants it for the gifting season. Requires a public-token model for wishlists (privacy review needed) plus one new page.</p></div>
   <div class="fb-chips"></div>
+  
   <textarea class="fb-note" placeholder="Notes…" aria-label="Note: #44 — Sharable wishlist links"></textarea>
 </div>
 </div>
