@@ -8,7 +8,8 @@
  *     half a question.
  * Neither leaves the HTML invalid, so only reading the attributes back out finds them.
  *
- * THIS FILE RUNS THE SNIPPET SKILL.md SHIPS, lifted out of the markdown at test time.
+ * THIS FILE RUNS THE SNIPPET THE SKILL SHIPS (references/hand-built-page.md), lifted out of the
+ * markdown at test time.
  * An earlier version scored a hand-written reimplementation instead, which meant the
  * documented command could rot to nothing while the suite stayed green — the same
  * "the check and the thing checked are not the same thing" defect the skill is about.
@@ -22,17 +23,17 @@ import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SKILL = resolve(ROOT, "plugins/promptback/skills/promptback/SKILL.md");
+const SKILL = resolve(ROOT, "plugins/promptback/skills/promptback/references/hand-built-page.md");
 const DEMO = resolve(ROOT, "docs/demo-review-page.html");
 
 const skill = readFileSync(SKILL, "utf-8");
-const demo = readFileSync(DEMO, "utf-8");
+const demo = readFileSync(DEMO, "utf-8");  // built by build_page.py
 const tmp = mkdtempSync(join(tmpdir(), "promptback-"));
 
 /** The verification command SKILL.md documents, pulled out of its own code fence. */
 function documentedChecker() {
   const m = skill.match(/```bash\npython3 - review\.html <<'PY'\n([\s\S]*?)\nPY\n```/);
-  assert.ok(m, "SKILL.md no longer ships the `python3 - review.html <<'PY'` verification block");
+  assert.ok(m, "references/hand-built-page.md no longer ships the `python3 - review.html <<'PY'` verification block");
   const path = join(tmp, "check.py");
   writeFileSync(path, m[1]);
   return path;
@@ -81,7 +82,7 @@ before(() => {
 });
 
 describe("the shipped demo page", () => {
-  it("passes the checker SKILL.md documents", () => {
+  it("passes the checker the reference documents", () => {
     assert.equal(check(demo, "demo"), 0);
   });
   it("has an option list, a title and an id for every widget", () => {
@@ -128,7 +129,7 @@ describe("the documented checker catches what it claims to (revert-and-watch-it-
   });
 });
 
-describe("the guidance the checker depends on is still in SKILL.md", () => {
+describe("the guidance the checker depends on is still in the reference", () => {
   it("documents the escape for both quote characters, ampersand first", () => {
     assert.match(skill, /&amp;/, "the & -> &amp; step");
     assert.match(skill, /&#39;/, "the ' -> &#39; step for data-opts");
@@ -136,7 +137,7 @@ describe("the guidance the checker depends on is still in SKILL.md", () => {
   });
   it("keeps the self-check scoped in a function, not top-level consts", () => {
     const piece4 = skill.match(/\*\*4\. A self-check[\s\S]*?```js\n([\s\S]*?)```/);
-    assert.ok(piece4, "piece 4 is gone from SKILL.md");
+    assert.ok(piece4, "piece 4 is gone from the reference");
     assert.match(
       piece4[1],
       /^\(function\s*\(\)/,
