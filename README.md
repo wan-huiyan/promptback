@@ -96,7 +96,7 @@ Other tools are bigger and do much more. Checked against each project's own READ
 |---|---|---|---|---|
 | Main job | Get answers to a list of questions | Annotate plans, documents and diffs; an inbox for agent questions | Comment anywhere in an HTML report | Edit and comment on HTML or Markdown |
 | Choices per question | Yes, that is the whole page | Yes, in plans, Markdown documents and its inbox; its docs say not on HTML pages | Yes, through checklists and table columns with a list of options | Its README describes edits and comments, not choices |
-| What the person answering needs | A browser and the file | The app; its browser share links can carry comments, but its docs call that flow deprecated | A browser and the file | The tool running on their machine (Node) |
+| What the person answering needs | A browser and the file | The app; its browser share links can carry comments, but its docs say that flow is moving to deprecated support | A browser and the file | The tool running on their machine (Node) |
 | How answers get back | They paste one message | Sent to the agent; shared reviews are imported | Copy all, or an exported file | Sent to the waiting agent |
 
 So promptback is not the only way to collect choices in one file: commentable-html can too. Pick promptback when the whole task is "answer these questions" and you want a short page with nothing else on it. Pick the others to comment on or edit the document itself.
