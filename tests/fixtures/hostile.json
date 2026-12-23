@@ -1,0 +1,28 @@
+{
+  "id": "hostile",
+  "title": "Quotes \" ' </script><script>window.pwned=1</script> {{CONFIG}} 🎉",
+  "intro": "Line one with \"quotes\".\nLine two <!-- not a comment -->\n\nSecond paragraph </div> & done.",
+  "closing": "Read notes.md, then act. It's \"ready\" </script>.",
+  "questions": [
+    {
+      "id": "quotes",
+      "section": "Section \"A\" <b>",
+      "question": "Rename the \"legacy\" page's title?\nSecond line\u2028third",
+      "context": "You haven't run it.\n$& \\1 \\n {{TITLE}}\n\nAnother <img src=x onerror=\"window.pwned=1\">.",
+      "badge": "it's \"new\"",
+      "choices": [["ship", "Ship the bar's \"label\" </script> 🚀", "goes to everyone\nat once"], ["keep-fix", "Keep & fix &#39; &amp;"]]
+    },
+    {
+      "id": "constructor",
+      "question": "An id that is also a JavaScript word",
+      "choices": [["yes", "Yes"], ["no", "No"]]
+    },
+    {
+      "id": "long",
+      "question": "LONGWORDLONGWORDLONGWORDLONGWORDLONGWORDLONGWORDLONGWORDLONGWORDLONGWORDLONGWORDLONGWORDLONGWORDLONGWORDLONGWORD",
+      "context": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "badge": "BADGEBADGEBADGEBADGEBADGEBADGEBADGEBADGEBADGEBADGEBADGEBADGEBADGEBADGE",
+      "choices": [["go", "CHIPCHIPCHIPCHIPCHIPCHIPCHIPCHIPCHIPCHIPCHIPCHIPCHIPCHIPCHIPCHIPCHIPCHIPCHIPCHIPCHIPCHIP"]]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗳️</text></svg>">
+<style>
+:root{--base:#0e1116;--surface:#161b22;--surface2:#1d242e;--primary:#2dd4bf;--primary-dim:#134e48;--violet:#a78bfa;--text:#e8edf3;--mid:#aab4c0;--dim:#8b96a3;--border:rgba(255,255,255,.09);--good:#4ade80}
+*{box-sizing:border-box} body{margin:0;background:var(--base);color:var(--text);font:15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;padding:0 0 110px;overflow-wrap:anywhere}
+.wrap{max-width:920px;margin:0 auto;padding:34px 22px}
+h1{font-size:32px;letter-spacing:-.01em;line-height:1.2;margin:0 0 6px}
+h2{font-size:19px;margin:40px 0 4px;color:var(--primary)}
+.sub{color:var(--mid);max-width:800px;white-space:pre-wrap}
+.how{color:var(--dim);font-size:13px}
+.fb{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}
+.fb.answered{border-left-color:var(--good);box-shadow:0 0 0 1px rgba(74,222,128,.14)}
+.fb-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.fb-q{font-weight:700;font-size:15.5px;min-width:0}
+.badge{font:11px ui-monospace,monospace;color:var(--violet);border:1px solid rgba(167,139,250,.4);border-radius:999px;padding:2px 9px}
+.fb-ctx{color:var(--mid);font-size:13.5px} .fb-ctx p{margin:6px 0;white-space:pre-wrap}
+.fb-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.fb-meaning{margin:0 0 10px;padding-left:18px;color:var(--dim);font-size:12.5px}
+.chip{background:var(--surface2);color:var(--mid);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font:13px system-ui,sans-serif;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
+.chip:hover{border-color:var(--primary);color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--primary-dim);border-color:var(--primary);color:#fff}
+.fb-note{width:100%;min-height:40px;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font:13px system-ui,sans-serif;resize:vertical}
+.dock{position:fixed;left:0;right:0;bottom:0;background:rgba(14,17,22,.96);border-top:1px solid var(--border);backdrop-filter:blur(6px);z-index:9}
+.dock-in{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:14px 22px}
+.dock-count{color:var(--mid);font-size:13.5px} .dock-count b{color:var(--text)}
+#copyBtn{margin-left:auto;background:var(--primary);color:#06302b;border:0;border-radius:999px;padding:11px 22px;font:700 14px system-ui,sans-serif;cursor:pointer}
+#copyBtn:hover{filter:brightness(1.1)}
+.fb-broken{position:sticky;top:0;z-index:99;margin:0 0 12px;padding:12px 16px;border-radius:8px;background:#7f1d1d;color:#fff;font-weight:700;text-align:center}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);text-align:center;background:var(--good);color:#052e13;font-weight:700;padding:9px 18px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none}
+#manual{position:fixed;left:12px;right:12px;bottom:80px;max-width:876px;margin:0 auto;z-index:10;background:var(--surface);border:2px solid #f87171;border-radius:12px;padding:12px}
+#manual[hidden]{display:none}
+#manual p{margin:0 0 8px;font-weight:700}
+#manualText{width:100%;height:min(260px,45vh);background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font:12px ui-monospace,monospace}
+#manualClose{margin-top:8px}
+</style></head><body><div class="wrap">
+<h1>{{TITLE}}</h1>
+{{INTRO}}
+<p class="how">Pick an answer (click it again to undo) and add a note if you like. Your picks are saved in this browser. When you are done, press <b>Copy my answers</b> and paste the text into your reply.</p>
+<noscript><p class="fb-broken">This page needs JavaScript. Nothing can be answered or sent back without it.</p></noscript>
+{{QUESTIONS}}
+</div>
+<div id="manual" role="alert" hidden><p>Copying was blocked. Select all of the text below, copy it, and paste it into your reply.</p><textarea id="manualText" readonly></textarea><button id="manualClose" type="button" class="chip">Close</button></div>
+<div class="dock"><div class="dock-in"><span class="dock-count"><b id="fbCount">0</b> of {{TOTAL}} answered</span><button id="copyBtn" type="button">📋 Copy my answers</button></div></div>
+<div id="toast" role="status">Copied ✓ Paste it into your reply.</div>
+<script type="application/json" id="pb-config">{{CONFIG}}</script>
+<script>
+(function(){
+const CFG=JSON.parse(document.getElementById('pb-config').textContent);
+let store={}; try{const saved=JSON.parse(localStorage.getItem(CFG.key)); if(saved&&typeof saved==='object') store=saved}catch(e){}
+const items=[...document.querySelectorAll('.fb')];
+const slot=fb=>'q:'+fb.dataset.id;               // the prefix keeps ids like "constructor" safe
+const choices=fb=>JSON.parse(fb.dataset.opts);   // [value, label] or [value, label, meaning]
+function record(fb){
+  const r=store[slot(fb)]||{}, pick=choices(fb).find(c=>c[0]===r.decision);
+  return {pick, note:String(r.note||'').trim()};   // a saved pick that is no longer offered is ignored
+}
+function paint(){
+  let n=0;
+  items.forEach(fb=>{ const r=record(fb), on=!!(r.pick||r.note); fb.classList.toggle('answered',on); if(on) n++; });
+  document.getElementById('fbCount').textContent=n;
+}
+function save(fb,patch){
+  const k=slot(fb); store[k]={...store[k],...patch};
+  if(!store[k].decision && !String(store[k].note||'').trim()) delete store[k];
+  try{localStorage.setItem(CFG.key,JSON.stringify(store))}catch(e){}
+  paint();
+}
+items.forEach(fb=>{
+  const wrap=fb.querySelector('.fb-chips'), note=fb.querySelector('.fb-note'), rec=store[slot(fb)]||{};
+  choices(fb).forEach(([v,label])=>{
+    const b=document.createElement('button'); b.className='chip'; b.type='button'; b.dataset.v=v; b.textContent=label;
+    b.setAttribute('aria-pressed', rec.decision===v?'true':'false');
+    b.onclick=()=>{ const nv=(store[slot(fb)]||{}).decision===v?'':v;
+      wrap.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+      if(nv) b.setAttribute('aria-pressed','true'); save(fb,{decision:nv}); };
+    wrap.appendChild(b);
+  });
+  if(rec.note) note.value=rec.note;
+  note.oninput=()=>save(fb,{note:note.value});
+});
+paint();
+
+function buildPrompt(){
+  const L=['Feedback on '+CFG.title+'. Apply these decisions:',''];
+  let n=0;
+  items.forEach(fb=>{ const r=record(fb); if(!r.pick&&!r.note) return; n++;
+    L.push('- '+(r.pick?'['+r.pick[0].toUpperCase()+']':'[note]')+' '+fb.dataset.q);
+    if(r.pick) L.push('  chose: '+r.pick[1]+(r.pick[2]?' ('+r.pick[2]+')':''));
+    if(r.note) L.push('  note: '+r.note.split(/\r\n|\r|\n|\u2028|\u2029/).join('\n    '));
+  });
+  if(!n) L.push('(no items marked yet)');
+  if(CFG.closing) L.push('',CFG.closing);
+  return L.join('\n');
+}
+
+const toast=document.getElementById('toast'), manual=document.getElementById('manual');
+let timer;
+function copied(){ toast.style.opacity=1; clearTimeout(timer); timer=setTimeout(()=>toast.style.opacity=0,2400); }
+function byHand(text){
+  const box=document.getElementById('manualText');
+  box.value=text; manual.hidden=false; box.focus(); box.select();
+}
+/* Both copy routes can refuse without throwing: writeText returns a rejected promise and
+   execCommand returns false. Say "Copied" only when one of them reports success. */
+function oldCopy(text){
+  const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  let done=false;
+  try{ done=document.execCommand('copy')===true; }catch(e){ done=false; }
+  ta.remove();
+  if(done) copied(); else byHand(text);
+}
+document.getElementById('copyBtn').onclick=()=>{
+  const text=buildPrompt();
+  toast.style.opacity=0; manual.hidden=true;
+  let write;
+  try{ write=navigator.clipboard.writeText(text); }catch(e){ write=Promise.reject(e); }
+  write.then(copied,()=>oldCopy(text));
+};
+document.getElementById('manualClose').onclick=()=>{ manual.hidden=true; };
+})();
+</script>
+<script>
+/* The on-screen self-check, in its own block so a throw above cannot suppress it. */
+(function(){
+  const all=[...document.querySelectorAll('.fb')],
+        dead=all.filter(f=>!f.querySelector('.fb-chips .chip')),
+        noCopy=!document.getElementById('copyBtn')?.onclick;
+  const say=[dead.length&&`${dead.length} of ${all.length} items failed to load their options`,
+             noCopy&&'the copy button is not wired, so nothing can be sent back'].filter(Boolean);
+  if(say.length){ const b=document.createElement('div'); b.className='fb-broken';
+    b.textContent=`⚠ ${say.join(' · ')}. Don't review this page, send it back.`;
+    document.body.prepend(b); }
+})();
+</script></body></html>

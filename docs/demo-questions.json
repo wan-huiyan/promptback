@@ -1,0 +1,171 @@
+{
+  "id": "demo-backlog-review",
+  "title": "Q3 storefront backlog — review & decide",
+  "intro": "All open storefront issues were checked against the current release. Demo page: all data is made up.",
+  "closing": "Read docs/backlog-triage.md for full context before acting.",
+  "questions": [
+    {
+      "id": "d-legacy-checkout",
+      "section": "1 · Needs your decision",
+      "question": "#18 — Legacy checkout: delete or keep?",
+      "badge": "keystone — gates 3 others",
+      "context": "The v1 checkout is still linked under “Classic view” and renders a retired promo banner plus a shipping-cost table that no longer matches the rates service. Deleting it moots #21/#25/#29; keeping it means a one-day fix pass.",
+      "choices": [
+        [
+          "delete",
+          "🗑 Delete / unlink legacy"
+        ],
+        [
+          "keep-fix",
+          "📌 Keep + run the fix pass"
+        ],
+        [
+          "ask",
+          "💬 Discuss"
+        ]
+      ]
+    },
+    {
+      "id": "d-ab-variant",
+      "section": "1 · Needs your decision",
+      "question": "#42 — Checkout A/B test: ship variant B?",
+      "badge": "experiment",
+      "context": "Variant B shows +1.8pp conversion (n=48,200 sessions over 3 weeks) but a small increase in support tickets about the new address form. Shipping now locks the form change in for the holiday freeze.",
+      "choices": [
+        [
+          "ship",
+          "🚀 Ship variant B"
+        ],
+        [
+          "extend",
+          "⏳ Extend the test 2 weeks"
+        ],
+        [
+          "kill",
+          "❌ Kill the experiment"
+        ],
+        [
+          "ask",
+          "💬 Discuss"
+        ]
+      ]
+    },
+    {
+      "id": "d-vendor-search",
+      "section": "1 · Needs your decision",
+      "question": "#57 — Search vendor renewal: renew, renegotiate, or replace?",
+      "badge": "contract · due in 3 weeks",
+      "context": "Current vendor is fine but we use 4 of 11 paid features. The open-source alternative handled our catalog in a spike test; migration is ~3 engineer-weeks.",
+      "choices": [
+        [
+          "renew",
+          "✅ Renew as-is"
+        ],
+        [
+          "renegotiate",
+          "🤝 Renegotiate seats"
+        ],
+        [
+          "replace",
+          "🔄 Trial the open-source stack"
+        ],
+        [
+          "ask",
+          "💬 Discuss"
+        ]
+      ]
+    },
+    {
+      "id": "i-settings-redesign",
+      "section": "2 · Close candidates",
+      "question": "#23 — Redesign the settings page",
+      "badge": "superseded",
+      "context": "Filed against the old two-column layout; the account-hub rework (release 24.6) replaced the page entirely. Nothing in the issue survives on the new surface.",
+      "choices": [
+        [
+          "close",
+          "✅ Close"
+        ],
+        [
+          "keep",
+          "🚫 Keep open"
+        ],
+        [
+          "ask",
+          "💬 Discuss"
+        ]
+      ]
+    },
+    {
+      "id": "i-cart-race",
+      "section": "2 · Close candidates",
+      "question": "#36 — Cart badge count races on slow connections",
+      "badge": "already fixed",
+      "context": "Fixed by the optimistic-update revert in release 24.4 (the badge now reads from the server snapshot); reproduced-then-verified gone on staging with 3G throttling.",
+      "choices": [
+        [
+          "close",
+          "✅ Close"
+        ],
+        [
+          "keep",
+          "🚫 Keep open"
+        ],
+        [
+          "ask",
+          "💬 Discuss"
+        ]
+      ]
+    },
+    {
+      "id": "b-export-csv",
+      "section": "3 · Build queue",
+      "question": "#31 — Order-history CSV export endpoint",
+      "badge": "small · unblocked",
+      "context": "Top support ask last quarter (61 tickets). Half-day build against the existing orders view; needs a row cap decision (10k?) noted below if you have one.",
+      "choices": [
+        [
+          "go",
+          "🚀 Go"
+        ],
+        [
+          "later",
+          "⏸ Later"
+        ],
+        [
+          "drop",
+          "❌ Drop"
+        ],
+        [
+          "ask",
+          "💬 Discuss"
+        ]
+      ]
+    },
+    {
+      "id": "b-wishlist-share",
+      "section": "3 · Build queue",
+      "question": "#44 — Sharable wishlist links",
+      "badge": "medium",
+      "context": "Marketing wants it for the gifting season. Requires a public-token model for wishlists (privacy review needed) plus one new page.",
+      "choices": [
+        [
+          "go",
+          "🚀 Go"
+        ],
+        [
+          "later",
+          "⏸ Later"
+        ],
+        [
+          "drop",
+          "❌ Drop"
+        ],
+        [
+          "ask",
+          "💬 Discuss"
+        ]
+      ]
+    }
+  ]
+}
