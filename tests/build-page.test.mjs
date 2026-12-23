@@ -4,7 +4,7 @@
  */
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync, mkdtempSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, readdirSync, existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { resolve, dirname, join } from "node:path";
 import { tmpdir } from "node:os";
@@ -101,7 +101,7 @@ describe("a file that is read but unusable: exit 1 and no page", () => {
 });
 
 describe("a file that cannot be read: exit 2 and no page", () => {
-  const cases = { "missing": undefined, "empty": "", "cut short": '{"id":"r","title":"T","questions":[', "not UTF-8": Buffer.from([0xff, 0xfe, 0x00]) };
+  const cases = { "missing": undefined, "empty": "", "nested too deep": "[".repeat(100000), "cut short": '{"id":"r","title":"T","questions":[', "not UTF-8": Buffer.from([0xff, 0xfe, 0x00]) };
   for (const [name, input] of Object.entries(cases)) {
     it(name, () => {
       const r = run(input);
@@ -119,6 +119,14 @@ describe("files already on disk", () => {
     writeFileSync(src, before);
     assert.equal(spawnSync("python3", [BUILD, src, "-o", src]).status, 1);
     assert.equal(readFileSync(src, "utf-8"), before);
+  });
+  it("cleans up after itself when the page cannot be written", () => {
+    const folder = mkdtempSync(join(tmpdir(), "promptback-write-"));
+    mkdirSync(join(folder, "taken"));
+    const src = join(folder, "in.json");
+    writeFileSync(src, JSON.stringify(review()));
+    assert.equal(spawnSync("python3", [BUILD, src, "-o", join(folder, "taken")]).status, 2);
+    assert.deepEqual(readdirSync(folder).sort(), ["in.json", "taken"]);
   });
   it("leaves an older page alone when the new input is bad", () => {
     const src = join(tmp, "bad.json");

@@ -194,7 +194,7 @@ def main(argv=None):
     except Invalid as error:
         print(f"build_page: invalid: {error}", file=sys.stderr)
         return 1
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, RecursionError) as error:
         print(f"build_page: could not read: {error}", file=sys.stderr)
         return 2
     if os.path.exists(args.output) and os.path.samefile(args.output, args.questions):
@@ -207,6 +207,7 @@ def main(argv=None):
         return 1
 
     folder = os.path.dirname(os.path.abspath(args.output))
+    temp = None
     try:
         fd, temp = tempfile.mkstemp(dir=folder, suffix=".tmp")
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
@@ -216,6 +217,8 @@ def main(argv=None):
         os.chmod(temp, 0o666 & ~mask)
         os.replace(temp, args.output)
     except OSError as error:
+        if temp and os.path.exists(temp):
+            os.unlink(temp)
         print(f"build_page: could not write: {error}", file=sys.stderr)
         return 2
     print(f"build_page: wrote {args.output} ({len(data['questions'])} questions)")

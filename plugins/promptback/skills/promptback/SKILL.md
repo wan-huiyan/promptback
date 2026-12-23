@@ -108,7 +108,7 @@ A backlog-triage review page: ~50 questions across four sections — decision it
 each with custom chips ("🗑 Delete legacy" / "📌 Keep + fix" / "💬 Discuss"), then close
 candidates ("✅ Close" / "🚫 Keep open"), then two build queues ("🚀 Go" / "⏸ Later" /
 "❌ Drop"). The reviewer clicks through over coffee, adds notes where it matters, hits
-**Copy decisions as prompt**, and pastes one message back to their agent:
+**Copy my answers**, and pastes one message back to their agent:
 
 ```
 Feedback on the backlog triage. Apply these decisions:
