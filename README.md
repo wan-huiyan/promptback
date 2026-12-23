@@ -123,7 +123,7 @@ So promptback is not the only way to collect choices in one file: commentable-ht
 ## Related Skills
 
 - [skill-anonymizer](https://github.com/wan-huiyan/skill-anonymizer) — audits a skill for private data before publishing
-- [data-provenance-verifier](https://github.com/wan-huiyan/data-provenance-verifier) — provenance checks for skills that ship datasets
+- [observational-analysis-rigor](https://github.com/wan-huiyan/observational-analysis-rigor) — its data file check compares shipped datasets with their source
 
 *Formerly `interactive-feedback-report`; old GitHub links redirect here.*
 
