@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storefront backlog: 7 questions for you</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--mute:#5f5e59;--line:#dcd9d1;--acc:#2457c5;--on:#eaf0fd;--done:#2f7d4f}
+@media (prefers-color-scheme:dark){:root{--bg:#161618;--card:#202023;--ink:#ececee;--mute:#a7a6a2;--line:#3a3a3f;--acc:#8fb0ff;--on:#27324d;--done:#6fcf97}}
+*{box-sizing:border-box}
+html{scroll-padding:16px 0 90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px}
+h2{font-size:1.1rem;margin:32px 0 10px}
+h3{font-size:1.05rem;line-height:1.35;margin:0 0 4px}
+p{margin:0 0 10px}
+.mute{color:var(--mute);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:16px;margin:0 0 14px}
+.card.done{border-left-color:var(--done)}
+fieldset{border:0;margin:12px 0 0;padding:0;min-width:0}
+legend{font-weight:600;font-size:.9rem;padding:0;margin-bottom:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:6px;cursor:pointer}
+.opt input{margin:5px 0 0;flex:none;accent-color:var(--acc)}
+.opt:has(input:checked){border-color:var(--acc);background:var(--on)}
+label.note{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;padding:8px 14px}
+button.primary{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+button.link{border:0;padding:4px 0;color:var(--mute);text-decoration:underline;font-size:.85rem}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#out{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;height:340px}
+#bar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}
+#bar div{max-width:688px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between}
+#status{font-size:.85rem;min-width:0}
+#bar button{flex:none}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>Storefront backlog: 7 questions for you</h1>
+<p>Pick an answer for each question and add a note if you want. Then press <strong>Copy my answers</strong> and paste the message into your reply to whoever sent you this file. Nothing is sent automatically.</p>
+<p>You can leave questions unanswered; the message will say which ones.</p>
+<p class="mute">Q3 storefront backlog. All open storefront issues were checked against the current release. Demo page: all data is made up.</p>
+<noscript><p><strong>This page needs JavaScript. Open the file in a web browser such as Chrome, Safari, Edge or Firefox.</strong></p></noscript>
+<form id="form" autocomplete="off"></form>
+
+<h2>Your message</h2>
+<p class="mute">This updates as you answer. It is exactly what the Copy button copies.</p>
+<textarea id="out" readonly aria-label="Your message"></textarea>
+<p><button type="button" class="link" id="reset">Erase all my answers</button></p>
+<p class="mute" id="saved"></p>
+</main>
+<div id="bar"><div><span id="status" role="status" aria-live="polite"></span><button type="button" class="primary" id="copy">Copy my answers</button></div></div>
+
+<script>
+var DISCUSS = ["discuss", "Discuss", "Do not act yet; this needs a discussion first."];
+function close(){ return [["close","Close","Close the issue."],["open","Keep open","Leave the issue open."],DISCUSS]; }
+function build(go, later, drop){ return [["go","Go",go],["later","Later",later],["drop","Drop",drop],DISCUSS]; }
+var GROUPS = [
+ ["1. Needs your decision", [
+  {n:18, t:"Legacy checkout: delete or keep?", tag:"Keystone: this answer affects 3 other issues",
+   c:["The old (v1) checkout is still linked under \u201cClassic view\u201d. It shows a retired promo banner and a shipping-cost table that no longer matches the rates service.",
+      "Deleting it makes issues #21, #25 and #29 unnecessary. Keeping it means a one-day fix pass."],
+   o:[["delete","Delete / unlink legacy","Delete or unlink the legacy v1 checkout. This makes #21, #25 and #29 moot."],
+      ["keep","Keep + run the fix pass","Keep the legacy checkout and do the one-day fix pass. #21, #25 and #29 are not made moot."],DISCUSS]},
+  {n:42, t:"Checkout A/B test: ship variant B?", tag:"Experiment",
+   c:["Variant B shows +1.8 percentage points in conversion (48,200 sessions over 3 weeks), but a small increase in support tickets about the new address form.",
+      "Shipping now locks the form change in for the holiday freeze."],
+   o:[["ship","Ship variant B","Ship variant B. The address form change is then locked in for the holiday freeze."],
+      ["extend","Extend the test 2 weeks","Keep the A/B test running for 2 more weeks."],
+      ["kill","Kill the experiment","End the experiment without shipping variant B."],DISCUSS]},
+  {n:57, t:"Search vendor renewal: renew, renegotiate, or replace?", tag:"Contract, due in 3 weeks",
+   c:["The current vendor is fine, but we use 4 of its 11 paid features.",
+      "The open-source alternative handled our catalog in a short trial build (spike test). Migration is about 3 engineer-weeks."],
+   o:[["renew","Renew as-is","Renew the current search vendor contract unchanged."],
+      ["renegotiate","Renegotiate seats","Renegotiate the seats on the current vendor contract."],
+      ["trial","Trial the open-source stack","Trial the open-source search stack."],DISCUSS]}
+ ]],
+ ["2. Close candidates", [
+  {n:23, t:"Redesign the settings page", tag:"Superseded",
+   c:["Filed against the old two-column layout. The account-hub rework (release 24.6) replaced the page entirely, and nothing in the issue survives on the new page."],
+   o:close()},
+  {n:36, t:"Cart badge count races on slow connections", tag:"Already fixed",
+   c:["Fixed in release 24.4 by reverting the optimistic update: the badge now reads from the server snapshot.",
+      "The bug was reproduced, then verified gone on staging with 3G throttling."],
+   o:close()}
+ ]],
+ ["3. Build queue", [
+  {n:31, t:"Order-history CSV export endpoint", tag:"Small, unblocked",
+   c:["Top support ask last quarter (61 tickets). A half-day build against the existing orders view.",
+      "It needs a row cap (the most rows one export can contain). 10k is the figure floated; put your choice in the note."],
+   ask:"Note: what row cap? (10k suggested) Anything else?",
+   o:build("Build it now.","Not now; keep it in the queue.","Do not build it.")},
+  {n:44, t:"Sharable wishlist links", tag:"Medium",
+   c:["Marketing wants this for the gifting season. It requires a public-token model for wishlists (privacy review needed) plus one new page."],
+   o:build("Build it. A privacy review is needed for the public-token model.","Not now; keep it in the queue.","Do not build it.")}
+ ]]
+];
+var QS = [], KEY = "storefront-backlog-q3-review-v1", state = {}, copied = null, canSave = true;
+var form = document.getElementById("form"), out = document.getElementById("out"), statusEl = document.getElementById("status");
+
+function el(tag, attrs, text){
+  var e = document.createElement(tag);
+  for (var k in attrs || {}) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  return e;
+}
+try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+
+GROUPS.forEach(function(g){
+  form.appendChild(el("h2", null, g[0]));
+  g[1].forEach(function(q){
+    QS.push(q);
+    var s = state[q.n] || (state[q.n] = {a:"", note:""});
+    var card = el("section", {"class":"card", id:"q"+q.n});
+    card.appendChild(el("h3", null, "#" + q.n + "  " + q.t));
+    card.appendChild(el("p", {"class":"mute"}, q.tag));
+    q.c.forEach(function(p){ card.appendChild(el("p", null, p)); });
+    var fs = el("fieldset");
+    fs.appendChild(el("legend", null, "Your answer to #" + q.n));
+    q.o.forEach(function(o){
+      var lab = el("label", {"class":"opt"});
+      var r = el("input", {type:"radio", name:"q"+q.n, value:o[0]});
+      r.checked = s.a === o[0];
+      lab.appendChild(r); lab.appendChild(el("span", null, o[1]));
+      fs.appendChild(lab);
+    });
+    card.appendChild(fs);
+    var clear = el("button", {type:"button", "class":"link"}, "Clear this answer");
+    clear.onclick = function(){
+      fs.querySelectorAll("input").forEach(function(r){ r.checked = false; });
+      s.a = ""; update();
+    };
+    card.appendChild(clear);
+    card.appendChild(el("label", {"class":"note", "for":"n"+q.n}, q.ask || "Note (optional)"));
+    var ta = el("textarea", {id:"n"+q.n, rows:"2"});
+    ta.value = s.note;
+    card.appendChild(ta);
+    card.addEventListener("change", function(ev){ if (ev.target.type === "radio") { s.a = ev.target.value; update(); } });
+    ta.addEventListener("input", function(){ s.note = ta.value; update(); });
+    q.card = card; q.clear = clear; q.ta = ta;
+    form.appendChild(card);
+  });
+});
+
+function chosen(q){ return q.o.filter(function(o){ return o[0] === state[q.n].a; })[0]; }
+
+function message(){
+  var done = QS.filter(chosen).length;
+  var lines = [
+    "Storefront backlog review (Q3): my answers to " + done + " of " + QS.length + " questions.",
+    "Please act on the answered items as described. Do not act on items marked NO ANSWER or Discuss.",
+    "Lines starting with \">\" are my own notes; take them into account (they may qualify the answer).",
+    ""
+  ];
+  QS.forEach(function(q){
+    var o = chosen(q), note = state[q.n].note.trim();
+    lines.push("#" + q.n + " " + q.t);
+    if (o) { lines.push("Answer: " + o[1]); lines.push("Meaning: " + o[2]); }
+    else lines.push("Answer: NO ANSWER. Do not act.");
+    if (q.n === 31 && o && o[0] === "go" && !note) lines.push("Row cap: not specified (10k was floated, not confirmed). Check before fixing a cap.");
+    if (note) { lines.push("Note:"); note.split(/\r\n|\r|\n/).forEach(function(l){ lines.push("> " + l); }); }
+    lines.push("");
+  });
+  return lines.join("\n").trim();
+}
+
+function update(){
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { canSave = false; }
+  out.value = message();
+  var open = [];
+  QS.forEach(function(q){
+    var ok = !!chosen(q);
+    q.card.classList.toggle("done", ok);
+    q.clear.hidden = !ok;
+    q.ta.placeholder = state[q.n].a === "discuss" ? "What do you want to discuss?" : (q.n === 31 ? "e.g. cap at 10,000 rows" : "");
+    if (!ok) open.push(q.n);
+  });
+  statusEl.textContent = (QS.length - open.length) + " of " + QS.length + " answered";
+  if (open.length) {
+    statusEl.appendChild(document.createTextNode(". Still open: "));
+    open.forEach(function(n, i){
+      if (i) statusEl.appendChild(document.createTextNode(", "));
+      statusEl.appendChild(el("a", {href:"#q"+n}, "#"+n));
+    });
+  }
+  if (copied !== null) statusEl.appendChild(document.createTextNode(
+    copied === out.value ? ". Copied. Now paste it into your reply." : ". Changed since you copied: copy again."));
+  document.getElementById("saved").textContent = canSave
+    ? "Your answers are saved in this browser as you go."
+    : "This browser is not saving your answers, so copy the message before closing the page.";
+}
+
+function fallbackCopy(){
+  out.focus(); out.select(); out.setSelectionRange(0, out.value.length);
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  return ok;
+}
+function finish(ok, text){
+  if (ok) { copied = text; update(); return; }
+  out.focus(); out.select(); out.scrollIntoView({block:"center"});
+  statusEl.textContent = "Could not copy automatically. The message is selected: press Ctrl+C (Cmd+C on Mac), or long-press and Copy.";
+}
+document.getElementById("copy").onclick = function(){
+  var text = out.value;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ finish(true, text); }, function(){ finish(fallbackCopy(), text); });
+  } else finish(fallbackCopy(), text);
+};
+document.getElementById("reset").onclick = function(){
+  if (!confirm("Erase all your answers and notes?")) return;
+  QS.forEach(function(q){
+    state[q.n].a = ""; state[q.n].note = ""; q.ta.value = "";
+    q.card.querySelectorAll("input").forEach(function(r){ r.checked = false; });
+  });
+  copied = null; update();
+};
+form.onsubmit = function(e){ e.preventDefault(); };
+update();
+</script>
+</body>
+</html>

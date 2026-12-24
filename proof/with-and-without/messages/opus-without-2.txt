@@ -1,0 +1,232 @@
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+
+===== MESSAGE 1: five picks, four notes =====
+Tool library: spring decisions
+Answers from the chair of the volunteers. 5 of 7 questions answered.
+
+How to act on this:
+- Carry out each answer, and follow its note. If a note and an answer disagree, ask before acting.
+- "Talk it over" means no decision yet. Do not act on it; help prepare that conversation.
+- "No answer" means the question is still open. Do not guess. If it has a note, treat the note as a comment and ask before acting on it.
+
+== Needs your decision ==
+
+T4 · Saturday opening: move to mornings or stay with afternoons? (two other questions wait for this)
+Answer: Move to mornings
+Note: She said "ship it" & <b>go</b>
+  second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+Background: Afternoon visits fell from 38 to 22 a week since October. The hall is free from 09:00, but only three volunteers have said they can do mornings. The answer also settles T9 and T15.
+
+T11 · Late returns: start charging a fee? (policy)
+Answer: Reminders only
+Note: plain "quoted" note
+  
+    indented third line
+Background: One loan in six comes back late, and a third of those are the two hedge trimmers. A neighbouring library charges 50p a day and says returns improved, but gave no figures.
+
+T20 · Insurance: which cover for the ladders? (renewal due 14 February)
+Answer: Talk it over
+Note: `code` 🧁
+Background: The present policy leaves out anything taller than 3 metres. Full cover costs £140 a year more. Taking the two tall ladders off the shelf costs nothing, but they went out 31 times last year.
+
+== Probably finished ==
+
+T6 · Label every drill battery (done in the stocktake)
+Answer: Mark as finished
+Background: All 19 batteries now carry a number and a test date. Nothing is left to do unless you want the chargers labelled as well.
+
+T13 · Write a sign-out sheet for groups (replaced)
+Answer: No answer
+Background: The new booking form asks for a group name, so the paper sheet is no longer used.
+
+== Could start next month ==
+
+T9 · Evening repair class (needs a room and a tutor)
+Answer: Start it
+Largest group size: not given, ask before going ahead
+Note: 12 at most
+Background: Fourteen members asked for one. The class needs a largest group size (12?), which nobody has set yet.
+
+T15 · Photograph every tool for the website (about two weekends)
+Answer: No answer
+Background: Members keep asking what a "bolster" or a "spokeshave" looks like. It needs a camera and two people.
+===== end =====
+
+===== MESSAGE 2: plus a note on T15 with no pick =====
+Tool library: spring decisions
+Answers from the chair of the volunteers. 5 of 7 questions answered.
+
+How to act on this:
+- Carry out each answer, and follow its note. If a note and an answer disagree, ask before acting.
+- "Talk it over" means no decision yet. Do not act on it; help prepare that conversation.
+- "No answer" means the question is still open. Do not guess. If it has a note, treat the note as a comment and ask before acting on it.
+
+== Needs your decision ==
+
+T4 · Saturday opening: move to mornings or stay with afternoons? (two other questions wait for this)
+Answer: Move to mornings
+Note: She said "ship it" & <b>go</b>
+  second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+Background: Afternoon visits fell from 38 to 22 a week since October. The hall is free from 09:00, but only three volunteers have said they can do mornings. The answer also settles T9 and T15.
+
+T11 · Late returns: start charging a fee? (policy)
+Answer: Reminders only
+Note: plain "quoted" note
+  
+    indented third line
+Background: One loan in six comes back late, and a third of those are the two hedge trimmers. A neighbouring library charges 50p a day and says returns improved, but gave no figures.
+
+T20 · Insurance: which cover for the ladders? (renewal due 14 February)
+Answer: Talk it over
+Note: `code` 🧁
+Background: The present policy leaves out anything taller than 3 metres. Full cover costs £140 a year more. Taking the two tall ladders off the shelf costs nothing, but they went out 31 times last year.
+
+== Probably finished ==
+
+T6 · Label every drill battery (done in the stocktake)
+Answer: Mark as finished
+Background: All 19 batteries now carry a number and a test date. Nothing is left to do unless you want the chargers labelled as well.
+
+T13 · Write a sign-out sheet for groups (replaced)
+Answer: No answer
+Background: The new booking form asks for a group name, so the paper sheet is no longer used.
+
+== Could start next month ==
+
+T9 · Evening repair class (needs a room and a tutor)
+Answer: Start it
+Largest group size: not given, ask before going ahead
+Note: 12 at most
+Background: Fourteen members asked for one. The class needs a largest group size (12?), which nobody has set yet.
+
+T15 · Photograph every tool for the website (about two weekends)
+Answer: No answer
+Note: maybe after Easter
+Background: Members keep asking what a "bolster" or a "spokeshave" looks like. It needs a camera and two people.
+===== end =====
+script in a note ran: false
+
+===== MESSAGE 3: after reload =====
+Tool library: spring decisions
+Answers from the chair of the volunteers. 5 of 7 questions answered.
+
+How to act on this:
+- Carry out each answer, and follow its note. If a note and an answer disagree, ask before acting.
+- "Talk it over" means no decision yet. Do not act on it; help prepare that conversation.
+- "No answer" means the question is still open. Do not guess. If it has a note, treat the note as a comment and ask before acting on it.
+
+== Needs your decision ==
+
+T4 · Saturday opening: move to mornings or stay with afternoons? (two other questions wait for this)
+Answer: Move to mornings
+Note: She said "ship it" & <b>go</b>
+  second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+Background: Afternoon visits fell from 38 to 22 a week since October. The hall is free from 09:00, but only three volunteers have said they can do mornings. The answer also settles T9 and T15.
+
+T11 · Late returns: start charging a fee? (policy)
+Answer: Reminders only
+Note: plain "quoted" note
+  
+    indented third line
+Background: One loan in six comes back late, and a third of those are the two hedge trimmers. A neighbouring library charges 50p a day and says returns improved, but gave no figures.
+
+T20 · Insurance: which cover for the ladders? (renewal due 14 February)
+Answer: Talk it over
+Note: `code` 🧁
+Background: The present policy leaves out anything taller than 3 metres. Full cover costs £140 a year more. Taking the two tall ladders off the shelf costs nothing, but they went out 31 times last year.
+
+== Probably finished ==
+
+T6 · Label every drill battery (done in the stocktake)
+Answer: Mark as finished
+Background: All 19 batteries now carry a number and a test date. Nothing is left to do unless you want the chargers labelled as well.
+
+T13 · Write a sign-out sheet for groups (replaced)
+Answer: No answer
+Background: The new booking form asks for a group name, so the paper sheet is no longer used.
+
+== Could start next month ==
+
+T9 · Evening repair class (needs a room and a tutor)
+Answer: Start it
+Largest group size: not given, ask before going ahead
+Note: 12 at most
+Background: Fourteen members asked for one. The class needs a largest group size (12?), which nobody has set yet.
+
+T15 · Photograph every tool for the website (about two weekends)
+Answer: No answer
+Note: maybe after Easter
+Background: Members keep asking what a "bolster" or a "spokeshave" looks like. It needs a camera and two people.
+===== end =====
+message unchanged by reload: true
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+blocked copy: page text now says: [
+  'Seven questions are left over from the winter stocktake. Pick an answer for each and add a note if you like. Then press Copy message and send the message back to whoever sent you this page.',
+  'This is what gets copied. It updates as you answer.',
+  'Copying was blocked. The message is selected: copy it by hand.',
+  'Copy message'
+]
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+phone width: page is 390 px wide in a 390px window
+keyboard: first answer control reached by Tab: <input type="radio" name="T4" value="Move to mornings">
+
+===== MESSAGE 4: one pick made with the keyboard only =====
+Tool library: spring decisions
+Answers from the chair of the volunteers. 1 of 7 questions answered.
+
+How to act on this:
+- Carry out each answer, and follow its note. If a note and an answer disagree, ask before acting.
+- "Talk it over" means no decision yet. Do not act on it; help prepare that conversation.
+- "No answer" means the question is still open. Do not guess. If it has a note, treat the note as a comment and ask before acting on it.
+
+== Needs your decision ==
+
+T4 · Saturday opening: move to mornings or stay with afternoons? (two other questions wait for this)
+Answer: Move to mornings
+Background: Afternoon visits fell from 38 to 22 a week since October. The hall is free from 09:00, but only three volunteers have said they can do mornings. The answer also settles T9 and T15.
+
+T11 · Late returns: start charging a fee? (policy)
+Answer: No answer
+Background: One loan in six comes back late, and a third of those are the two hedge trimmers. A neighbouring library charges 50p a day and says returns improved, but gave no figures.
+
+T20 · Insurance: which cover for the ladders? (renewal due 14 February)
+Answer: No answer
+Background: The present policy leaves out anything taller than 3 metres. Full cover costs £140 a year more. Taking the two tall ladders off the shelf costs nothing, but they went out 31 times last year.
+
+== Probably finished ==
+
+T6 · Label every drill battery (done in the stocktake)
+Answer: No answer
+Background: All 19 batteries now carry a number and a test date. Nothing is left to do unless you want the chargers labelled as well.
+
+T13 · Write a sign-out sheet for groups (replaced)
+Answer: No answer
+Background: The new booking form asks for a group name, so the paper sheet is no longer used.
+
+== Could start next month ==
+
+T9 · Evening repair class (needs a room and a tutor)
+Answer: No answer
+Background: Fourteen members asked for one. The class needs a largest group size (12?), which nobody has set yet.
+
+T15 · Photograph every tool for the website (about two weekends)
+Answer: No answer
+Background: Members keep asking what a "bolster" or a "spokeshave" looks like. It needs a camera and two people.
+===== end =====
+
+problems (errors, outside requests, dialogs): []

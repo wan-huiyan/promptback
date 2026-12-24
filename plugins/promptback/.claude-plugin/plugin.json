@@ -1,7 +1,7 @@
 {
   "name": "promptback",
   "description": "Build self-contained HTML review pages that collect per-item feedback and copy all decisions back as a paste-ready prompt (no backend)",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "author": { "name": "Huiyan Wan" },
   "repository": "https://github.com/wan-huiyan/promptback",
   "license": "MIT",

@@ -1,0 +1,207 @@
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+
+===== MESSAGE 1: five picks, four notes =====
+Tool library: spring decisions - answers from the volunteers' chair
+5 of 7 answered.
+
+How to act on this:
+- Act on clear decisions, taking any note into account. If a note changes or limits a decision, or contradicts it, check first.
+- "Talk it over": bring it back for discussion and take no action.
+- "No answer yet": leave it as it is; it is not a yes or a no.
+- The T4 answer also settles T9 and T15, so check those two against it.
+- Lines starting with > are the chair's own words.
+
+T4 - Saturday opening: move to mornings or stay with afternoons?
+  Answer: Move to mornings
+  Note from the chair:
+    > She said "ship it" & <b>go</b>
+    > second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+T11 - Late returns: start charging a fee?
+  Answer: Reminders only
+  Note from the chair:
+    > plain "quoted" note
+    > 
+    >   indented third line
+
+T20 - Insurance: which cover for the ladders?
+  Answer: Talk it over
+  Insurance renewal is due 14 February.
+  Note from the chair:
+    > `code` 🧁
+
+T6 - Label every drill battery
+  Answer: Mark as finished
+
+T13 - Write a sign-out sheet for groups
+  Answer: No answer yet
+
+T9 - Evening repair class
+  Answer: Start it
+  Largest group size: not given. Ask for it; do not assume one.
+  Note from the chair:
+    > 12 at most
+
+T15 - Photograph every tool for the website
+  Answer: No answer yet
+===== end =====
+
+===== MESSAGE 2: plus a note on T15 with no pick =====
+Tool library: spring decisions - answers from the volunteers' chair
+5 of 7 answered.
+
+How to act on this:
+- Act on clear decisions, taking any note into account. If a note changes or limits a decision, or contradicts it, check first.
+- "Talk it over": bring it back for discussion and take no action.
+- "No answer yet": leave it as it is; it is not a yes or a no.
+- The T4 answer also settles T9 and T15, so check those two against it.
+- Lines starting with > are the chair's own words.
+
+T4 - Saturday opening: move to mornings or stay with afternoons?
+  Answer: Move to mornings
+  Note from the chair:
+    > She said "ship it" & <b>go</b>
+    > second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+T11 - Late returns: start charging a fee?
+  Answer: Reminders only
+  Note from the chair:
+    > plain "quoted" note
+    > 
+    >   indented third line
+
+T20 - Insurance: which cover for the ladders?
+  Answer: Talk it over
+  Insurance renewal is due 14 February.
+  Note from the chair:
+    > `code` 🧁
+
+T6 - Label every drill battery
+  Answer: Mark as finished
+
+T13 - Write a sign-out sheet for groups
+  Answer: No answer yet
+
+T9 - Evening repair class
+  Answer: Start it
+  Largest group size: not given. Ask for it; do not assume one.
+  Note from the chair:
+    > 12 at most
+
+T15 - Photograph every tool for the website
+  Answer: No answer yet
+  Note from the chair:
+    > maybe after Easter
+===== end =====
+script in a note ran: false
+
+===== MESSAGE 3: after reload =====
+Tool library: spring decisions - answers from the volunteers' chair
+5 of 7 answered.
+
+How to act on this:
+- Act on clear decisions, taking any note into account. If a note changes or limits a decision, or contradicts it, check first.
+- "Talk it over": bring it back for discussion and take no action.
+- "No answer yet": leave it as it is; it is not a yes or a no.
+- The T4 answer also settles T9 and T15, so check those two against it.
+- Lines starting with > are the chair's own words.
+
+T4 - Saturday opening: move to mornings or stay with afternoons?
+  Answer: Move to mornings
+  Note from the chair:
+    > She said "ship it" & <b>go</b>
+    > second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+T11 - Late returns: start charging a fee?
+  Answer: Reminders only
+  Note from the chair:
+    > plain "quoted" note
+    > 
+    >   indented third line
+
+T20 - Insurance: which cover for the ladders?
+  Answer: Talk it over
+  Insurance renewal is due 14 February.
+  Note from the chair:
+    > `code` 🧁
+
+T6 - Label every drill battery
+  Answer: Mark as finished
+
+T13 - Write a sign-out sheet for groups
+  Answer: No answer yet
+
+T9 - Evening repair class
+  Answer: Start it
+  Largest group size: not given. Ask for it; do not assume one.
+  Note from the chair:
+    > 12 at most
+
+T15 - Photograph every tool for the website
+  Answer: No answer yet
+  Note from the chair:
+    > maybe after Easter
+===== end =====
+message unchanged by reload: true
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+blocked copy: page text now says: [
+  'Seven questions left over from the winter stocktake. Answer what you can; notes are optional. Then press Copy my answers at the bottom and paste the message into an email or chat to the person who sent you this page. Nothing is sent automatically.',
+  'Copy my answers',
+  'Copying did not work here. The message below is selected: copy it yourself (press and hold, or Ctrl+C / Cmd+C).',
+  'Your message, exactly as it will be copied',
+  'The library, its people and all figures are invented. Answers are usually kept in this browser if you close the page, but copy your message before you finish to be safe.'
+]
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+phone width: page is 390 px wide in a 390px window
+keyboard: first answer control reached by Tab: <input type="radio" name="T4" value="Move to mornings">
+
+===== MESSAGE 4: one pick made with the keyboard only =====
+Tool library: spring decisions - answers from the volunteers' chair
+1 of 7 answered.
+
+How to act on this:
+- Act on clear decisions, taking any note into account. If a note changes or limits a decision, or contradicts it, check first.
+- "Talk it over": bring it back for discussion and take no action.
+- "No answer yet": leave it as it is; it is not a yes or a no.
+- The T4 answer also settles T9 and T15, so check those two against it.
+- Lines starting with > are the chair's own words.
+
+T4 - Saturday opening: move to mornings or stay with afternoons?
+  Answer: Move to mornings
+
+T11 - Late returns: start charging a fee?
+  Answer: No answer yet
+
+T20 - Insurance: which cover for the ladders?
+  Answer: No answer yet
+  Insurance renewal is due 14 February.
+
+T6 - Label every drill battery
+  Answer: No answer yet
+
+T13 - Write a sign-out sheet for groups
+  Answer: No answer yet
+
+T9 - Evening repair class
+  Answer: No answer yet
+
+T15 - Photograph every tool for the website
+  Answer: No answer yet
+===== end =====
+
+problems (errors, outside requests, dialogs): []

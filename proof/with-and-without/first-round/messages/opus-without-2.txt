@@ -1,0 +1,172 @@
+note boxes found for questions: 18 42 57 23 36 31 44
+  pick #18 Delete / unlink legacy: clicked by position: "Delete / unlink it#21, #25 and #29 are then no longer needed"
+  pick #23 Close: clicked
+  pick #31 Go: clicked
+  pick #42 Extend the test 2 weeks: clicked by position: "Extend the test by 2 weeks"
+  pick #57 Discuss: clicked
+
+===== MESSAGE 1: five picks, four notes =====
+Decisions on the Q3 storefront backlog
+5 of 7 questions answered.
+
+Please act on the answers below. Where the answer is “Discuss first” or “Not answered”, change nothing yet and list it as still open. Notes are in the reviewer's own words.
+
+1. #18 Legacy checkout: delete it or keep it?
+   Answer: Delete / unlink it
+   Follow-on: #21, #25 and #29 are no longer needed once this is done.
+   Note: She said "ship it" & <b>go</b>
+         second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+2. #42 Checkout A/B test: ship variant B?
+   Answer: Extend the test by 2 weeks
+   Note: plain "quoted" note
+         
+           indented third line
+
+3. #57 Search vendor contract: renew, renegotiate or replace?
+   Answer: Discuss first
+   Note: `code` 🧁
+
+4. #23 Redesign the settings page
+   Answer: Close it
+
+5. #36 Cart badge shows the wrong count on slow connections
+   Answer: Not answered
+
+6. #31 Export order history as CSV
+   Answer: Go
+   Row limit per export: not given (10,000 was suggested)
+   Note: cap at 10k
+
+7. #44 Shareable wishlist links
+   Answer: Not answered
+===== end =====
+
+===== MESSAGE 2: plus a note on #44 with no pick =====
+Decisions on the Q3 storefront backlog
+5 of 7 questions answered.
+
+Please act on the answers below. Where the answer is “Discuss first” or “Not answered”, change nothing yet and list it as still open. Notes are in the reviewer's own words.
+
+1. #18 Legacy checkout: delete it or keep it?
+   Answer: Delete / unlink it
+   Follow-on: #21, #25 and #29 are no longer needed once this is done.
+   Note: She said "ship it" & <b>go</b>
+         second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+2. #42 Checkout A/B test: ship variant B?
+   Answer: Extend the test by 2 weeks
+   Note: plain "quoted" note
+         
+           indented third line
+
+3. #57 Search vendor contract: renew, renegotiate or replace?
+   Answer: Discuss first
+   Note: `code` 🧁
+
+4. #23 Redesign the settings page
+   Answer: Close it
+
+5. #36 Cart badge shows the wrong count on slow connections
+   Answer: Not answered
+
+6. #31 Export order history as CSV
+   Answer: Go
+   Row limit per export: not given (10,000 was suggested)
+   Note: cap at 10k
+
+7. #44 Shareable wishlist links
+   Answer: Not answered
+   Note: maybe after the holidays
+===== end =====
+script in a note ran: false
+
+===== MESSAGE 3: after reload =====
+Decisions on the Q3 storefront backlog
+5 of 7 questions answered.
+
+Please act on the answers below. Where the answer is “Discuss first” or “Not answered”, change nothing yet and list it as still open. Notes are in the reviewer's own words.
+
+1. #18 Legacy checkout: delete it or keep it?
+   Answer: Delete / unlink it
+   Follow-on: #21, #25 and #29 are no longer needed once this is done.
+   Note: She said "ship it" & <b>go</b>
+         second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+2. #42 Checkout A/B test: ship variant B?
+   Answer: Extend the test by 2 weeks
+   Note: plain "quoted" note
+         
+           indented third line
+
+3. #57 Search vendor contract: renew, renegotiate or replace?
+   Answer: Discuss first
+   Note: `code` 🧁
+
+4. #23 Redesign the settings page
+   Answer: Close it
+
+5. #36 Cart badge shows the wrong count on slow connections
+   Answer: Not answered
+
+6. #31 Export order history as CSV
+   Answer: Go
+   Row limit per export: not given (10,000 was suggested)
+   Note: cap at 10k
+
+7. #44 Shareable wishlist links
+   Answer: Not answered
+   Note: maybe after the holidays
+===== end =====
+message unchanged by reload: true
+note boxes found for questions: 18 42 57 23 36 31 44
+  pick #18 Delete / unlink legacy: clicked by position: "Delete / unlink it#21, #25 and #29 are then no longer needed"
+  pick #23 Close: clicked
+  pick #31 Go: clicked
+  pick #42 Extend the test 2 weeks: clicked by position: "Extend the test by 2 weeks"
+  pick #57 Discuss: clicked
+blocked copy: page text now says: [
+  'Pick one answer for each and add a note where it helps. Then press Copy message and paste it into a reply to whoever sent you this page. You can skip a question; the message will say it is unanswered.',
+  'This is exactly what gets copied. It updates as you answer.',
+  'Your browser blocked copying. The message is selected: press Ctrl+C or Cmd+C.',
+  'Copy message'
+]
+note boxes found for questions: 18 42 57 23 36 31 44
+  pick #18 Delete / unlink legacy: clicked by position: "Delete / unlink it#21, #25 and #29 are then no longer needed"
+  pick #23 Close: clicked
+  pick #31 Go: clicked
+  pick #42 Extend the test 2 weeks: clicked by position: "Extend the test by 2 weeks"
+  pick #57 Discuss: clicked
+phone width: page is 390 px wide in a 390px window
+keyboard: first answer control reached by Tab: <input type="radio" name="r18" value="0">
+
+===== MESSAGE 4: one pick made with the keyboard only =====
+Decisions on the Q3 storefront backlog
+1 of 7 questions answered.
+
+Please act on the answers below. Where the answer is “Discuss first” or “Not answered”, change nothing yet and list it as still open. Notes are in the reviewer's own words.
+
+1. #18 Legacy checkout: delete it or keep it?
+   Answer: Delete / unlink it
+   Follow-on: #21, #25 and #29 are no longer needed once this is done.
+
+2. #42 Checkout A/B test: ship variant B?
+   Answer: Not answered
+
+3. #57 Search vendor contract: renew, renegotiate or replace?
+   Answer: Not answered
+
+4. #23 Redesign the settings page
+   Answer: Not answered
+
+5. #36 Cart badge shows the wrong count on slow connections
+   Answer: Not answered
+
+6. #31 Export order history as CSV
+   Answer: Not answered
+
+7. #44 Shareable wishlist links
+   Answer: Not answered
+===== end =====
+
+problems (errors, outside requests, dialogs): []

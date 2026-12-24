@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tool library: spring decisions</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗳️</text></svg>">
+<style>
+:root{--base:#0e1116;--surface:#161b22;--surface2:#1d242e;--primary:#2dd4bf;--primary-dim:#134e48;--violet:#a78bfa;--text:#e8edf3;--mid:#aab4c0;--dim:#8b96a3;--border:rgba(255,255,255,.09);--good:#4ade80}
+*{box-sizing:border-box} body{margin:0;background:var(--base);color:var(--text);font:15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;padding:0 0 110px;overflow-wrap:anywhere}
+.wrap{max-width:920px;margin:0 auto;padding:34px 22px}
+h1{font-size:32px;letter-spacing:-.01em;line-height:1.2;margin:0 0 6px}
+h2{font-size:19px;margin:40px 0 4px;color:var(--primary)}
+.sub{color:var(--mid);max-width:800px;white-space:pre-wrap}
+.how{color:var(--dim);font-size:13px}
+.fb{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}
+.fb.answered{border-left-color:var(--good);box-shadow:0 0 0 1px rgba(74,222,128,.14)}
+.fb-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.fb-q{font-weight:700;font-size:15.5px;min-width:0}
+.badge{font:11px ui-monospace,monospace;color:var(--violet);border:1px solid rgba(167,139,250,.4);border-radius:999px;padding:2px 9px}
+.fb-ctx{color:var(--mid);font-size:13.5px} .fb-ctx p{margin:6px 0;white-space:pre-wrap}
+.fb-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.fb-meaning{margin:0 0 10px;padding-left:18px;color:var(--dim);font-size:12.5px}
+.chip{background:var(--surface2);color:var(--mid);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font:13px system-ui,sans-serif;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
+.chip:hover{border-color:var(--primary);color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--primary-dim);border-color:var(--primary);color:#fff}
+.fb-note{width:100%;min-height:40px;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font:13px system-ui,sans-serif;resize:vertical}
+.dock{position:fixed;left:0;right:0;bottom:0;background:rgba(14,17,22,.96);border-top:1px solid var(--border);backdrop-filter:blur(6px);z-index:9}
+.dock-in{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:14px 22px}
+.dock-count{color:var(--mid);font-size:13.5px} .dock-count b{color:var(--text)}
+#copyBtn{margin-left:auto;background:var(--primary);color:#06302b;border:0;border-radius:999px;padding:11px 22px;font:700 14px system-ui,sans-serif;cursor:pointer}
+#copyBtn:hover{filter:brightness(1.1)}
+.fb-broken{position:sticky;top:0;z-index:99;margin:0 0 12px;padding:12px 16px;border-radius:8px;background:#7f1d1d;color:#fff;font-weight:700;text-align:center}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);text-align:center;background:var(--good);color:#052e13;font-weight:700;padding:9px 18px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none}
+#manual{position:fixed;left:12px;right:12px;bottom:80px;max-width:876px;margin:0 auto;z-index:10;background:var(--surface);border:2px solid #f87171;border-radius:12px;padding:12px}
+#manual[hidden]{display:none}
+#manual p{margin:0 0 8px;font-weight:700}
+#manualText{width:100%;height:min(260px,45vh);background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font:12px ui-monospace,monospace}
+#manualClose{margin-top:8px}
+/* light, larger type */
+:root{--base:#f6f3ec;--surface:#fff;--surface2:#faf8f3;--primary:#1f6046;--primary-dim:#1f6046;--violet:#7a4a12;--text:#22261f;--mid:#444a40;--dim:#5d6358;--border:#d3cdbf;--good:#2f7d5b}
+body{font-size:17px}.wrap{max-width:760px}.dock-in{max-width:760px}
+.fb{padding:20px}.fb-q{font-size:18px;line-height:1.35}.fb-ctx{font-size:16px}.how,.fb-meaning{font-size:15px}
+.badge{font:13px system-ui,sans-serif;border-color:#d9b98c}
+.chip{font-size:16px;padding:10px 16px;min-height:44px;border-color:#8f8a7c;color:var(--text)}
+.chip:focus-visible,#copyBtn:focus-visible,.fb-note:focus-visible{outline:3px solid #d98a1f;outline-offset:2px}
+.fb-note{font-size:16px;min-height:60px;border-color:#8f8a7c}
+.dock{background:rgba(255,255,255,.97)}#copyBtn{color:#fff;font-size:16px;min-height:44px}.dock-count{font-size:15px}
+#toast{color:#fff}
+@media(max-width:520px){.wrap{padding:24px 14px}h1{font-size:27px}.dock-in{padding:10px 12px;gap:8px;flex-wrap:wrap}.dock-count{flex:1}.dock-in .chip{padding:8px 12px;font-size:15px}#copyBtn{width:100%;margin:0}body{padding-bottom:150px}#toast{bottom:130px}#manual{bottom:125px}}
+</style></head><body><div class="wrap">
+<h1>Tool library: spring decisions</h1>
+<div class="sub"><p>Seven questions are left over from the winter stocktake. The first three need a real decision from you. The other four are quicker.</p></div>
+<p class="how">Pick an answer (click it again to undo) and add a note if you like. Your picks are saved in this browser. When you are done, press <b>Copy my answers</b> and paste the text into your reply.</p>
+<noscript><p class="fb-broken">This page needs JavaScript. Nothing can be answered or sent back without it.</p></noscript>
+<h2>Needs your decision</h2>
+<div class="fb" data-id="T4" data-q="T4 · Saturday opening: move to mornings or stay with afternoons?" data-opts='[[&quot;mornings&quot;, &quot;🌅 Move to mornings&quot;], [&quot;afternoons&quot;, &quot;🌇 Stay with afternoons&quot;], [&quot;ask&quot;, &quot;🗣 Talk it over&quot;]]'>
+  <div class="fb-head"><span class="fb-q">T4 · Saturday opening: move to mornings or stay with afternoons?</span><span class="badge">two other questions wait for this</span></div>
+  <div class="fb-ctx"><p>Afternoon visits fell from 38 to 22 a week since October. The hall is free from 09:00, but only three volunteers have said they can do mornings.</p><p>The answer also settles T9 (evening repair class) and T15 (photographs for the website).</p></div>
+  <div class="fb-chips"></div>
+  
+  <textarea class="fb-note" placeholder="Notes…" aria-label="Note: T4 · Saturday opening: move to mornings or stay with afternoons?"></textarea>
+</div>
+<div class="fb" data-id="T11" data-q="T11 · Late returns: start charging a fee?" data-opts='[[&quot;fee&quot;, &quot;💷 Charge a small fee&quot;], [&quot;reminders&quot;, &quot;📨 Reminders only&quot;], [&quot;leave&quot;, &quot;🙅 Leave it as it is&quot;], [&quot;ask&quot;, &quot;🗣 Talk it over&quot;]]'>
+  <div class="fb-head"><span class="fb-q">T11 · Late returns: start charging a fee?</span><span class="badge">policy</span></div>
+  <div class="fb-ctx"><p>One loan in six comes back late, and a third of those are the two hedge trimmers. A neighbouring library charges 50p a day and says returns improved, but gave no figures.</p><p>If you choose a fee, please write the amount in the note.</p></div>
+  <div class="fb-chips"></div>
+  
+  <textarea class="fb-note" placeholder="Notes…" aria-label="Note: T11 · Late returns: start charging a fee?"></textarea>
+</div>
+<div class="fb" data-id="T20" data-q="T20 · Insurance: which cover for the ladders?" data-opts='[[&quot;full-cover&quot;, &quot;🪜 Pay for full cover&quot;, &quot;£140 a year more&quot;], [&quot;retire&quot;, &quot;📦 Retire the tall ladders&quot;, &quot;the two tall ladders come off the shelf&quot;], [&quot;ask&quot;, &quot;🗣 Talk it over&quot;]]'>
+  <div class="fb-head"><span class="fb-q">T20 · Insurance: which cover for the ladders?</span><span class="badge">renewal due 14 February</span></div>
+  <div class="fb-ctx"><p>The present policy leaves out anything taller than 3 metres. Full cover costs £140 a year more. Taking the two tall ladders off the shelf costs nothing, but they went out 31 times last year.</p></div>
+  <div class="fb-chips"></div>
+  <ul class="fb-meaning"><li>🪜 Pay for full cover: £140 a year more</li><li>📦 Retire the tall ladders: the two tall ladders come off the shelf</li></ul>
+  <textarea class="fb-note" placeholder="Notes…" aria-label="Note: T20 · Insurance: which cover for the ladders?"></textarea>
+</div>
+<h2>Probably finished</h2>
+<div class="fb" data-id="T6" data-q="T6 · Label every drill battery" data-opts='[[&quot;finished&quot;, &quot;☑️ Mark as finished&quot;, &quot;the chargers stay unlabelled&quot;], [&quot;reopen&quot;, &quot;↩️ Reopen it&quot;, &quot;label the chargers as well&quot;], [&quot;ask&quot;, &quot;🗣 Talk it over&quot;]]'>
+  <div class="fb-head"><span class="fb-q">T6 · Label every drill battery</span><span class="badge">done in the stocktake</span></div>
+  <div class="fb-ctx"><p>All 19 batteries now carry a number and a test date. Nothing is left to do unless you want the chargers labelled as well.</p></div>
+  <div class="fb-chips"></div>
+  <ul class="fb-meaning"><li>☑️ Mark as finished: the chargers stay unlabelled</li><li>↩️ Reopen it: label the chargers as well</li></ul>
+  <textarea class="fb-note" placeholder="Notes…" aria-label="Note: T6 · Label every drill battery"></textarea>
+</div>
+<div class="fb" data-id="T13" data-q="T13 · Write a sign-out sheet for groups" data-opts='[[&quot;finished&quot;, &quot;☑️ Mark as finished&quot;, &quot;no paper sheet&quot;], [&quot;reopen&quot;, &quot;↩️ Reopen it&quot;, &quot;write the paper sheet after all&quot;], [&quot;ask&quot;, &quot;🗣 Talk it over&quot;]]'>
+  <div class="fb-head"><span class="fb-q">T13 · Write a sign-out sheet for groups</span><span class="badge">replaced</span></div>
+  <div class="fb-ctx"><p>The new booking form asks for a group name, so the paper sheet is no longer used.</p></div>
+  <div class="fb-chips"></div>
+  <ul class="fb-meaning"><li>☑️ Mark as finished: no paper sheet</li><li>↩️ Reopen it: write the paper sheet after all</li></ul>
+  <textarea class="fb-note" placeholder="Notes…" aria-label="Note: T13 · Write a sign-out sheet for groups"></textarea>
+</div>
+<h2>Could start next month</h2>
+<div class="fb" data-id="T9" data-q="T9 · Evening repair class" data-opts='[[&quot;start&quot;, &quot;🔨 Start it&quot;], [&quot;wait&quot;, &quot;🕰 Wait for summer&quot;], [&quot;drop&quot;, &quot;🚮 Drop the idea&quot;], [&quot;ask&quot;, &quot;🗣 Talk it over&quot;]]'>
+  <div class="fb-head"><span class="fb-q">T9 · Evening repair class</span><span class="badge">needs a room and a tutor</span></div>
+  <div class="fb-ctx"><p>Fourteen members asked for one. The class needs a largest group size (12?), which nobody has set yet.</p><p>If you choose to start it, please write the group size in the note. This question waits for T4, so answer T4 first.</p></div>
+  <div class="fb-chips"></div>
+  
+  <textarea class="fb-note" placeholder="Notes…" aria-label="Note: T9 · Evening repair class"></textarea>
+</div>
+<div class="fb" data-id="T15" data-q="T15 · Photograph every tool for the website" data-opts='[[&quot;start&quot;, &quot;🔨 Start it&quot;], [&quot;wait&quot;, &quot;🕰 Wait for summer&quot;], [&quot;drop&quot;, &quot;🚮 Drop the idea&quot;], [&quot;ask&quot;, &quot;🗣 Talk it over&quot;]]'>
+  <div class="fb-head"><span class="fb-q">T15 · Photograph every tool for the website</span><span class="badge">about two weekends</span></div>
+  <div class="fb-ctx"><p>Members keep asking what a &quot;bolster&quot; or a &quot;spokeshave&quot; looks like. It needs a camera and two people.</p><p>This question waits for T4, so answer T4 first.</p></div>
+  <div class="fb-chips"></div>
+  
+  <textarea class="fb-note" placeholder="Notes…" aria-label="Note: T15 · Photograph every tool for the website"></textarea>
+</div>
+</div>
+<div id="manual" role="alert" hidden><p>Copying was blocked. Select all of the text below, copy it, and paste it into your reply.</p><textarea id="manualText" readonly></textarea><button id="manualClose" type="button" class="chip">Close</button></div>
+<div class="dock"><div class="dock-in"><span class="dock-count"><b id="fbCount">0</b> of 7 answered</span><button id="nextBtn" type="button" class="chip" hidden>Next unanswered</button><button id="copyBtn" type="button">📋 Copy my answers</button></div></div>
+<div id="toast" role="status">Copied ✓ Paste it into your reply.</div>
+<script type="application/json" id="pb-config">{"key": "promptback:tool-library-spring:v1", "title": "Tool library: spring decisions", "closing": "These are the answers of the chair of the volunteers. T4 comes first: its answer also settles T9 and T15. If those answers do not fit together, or a chosen fee or class has no amount or group size in its note, ask before acting."}</script>
+<script>
+(function(){
+const CFG=JSON.parse(document.getElementById('pb-config').textContent);
+let store={}; try{const saved=JSON.parse(localStorage.getItem(CFG.key)); if(saved&&typeof saved==='object') store=saved}catch(e){}
+const items=[...document.querySelectorAll('.fb')];
+const slot=fb=>'q:'+fb.dataset.id;               // the prefix keeps ids like "constructor" safe
+const choices=fb=>JSON.parse(fb.dataset.opts);   // [value, label] or [value, label, meaning]
+function record(fb){
+  const r=store[slot(fb)]||{}, pick=choices(fb).find(c=>c[0]===r.decision);
+  return {pick, note:String(r.note||'').trim()};   // a saved pick that is no longer offered is ignored
+}
+function paint(){
+  let n=0;
+  items.forEach(fb=>{ const on=!!record(fb).pick; fb.classList.toggle('answered',on); if(on) n++; });   // a note alone is not an answer
+  document.getElementById('fbCount').textContent=n;
+  document.getElementById('nextBtn').hidden=n===items.length;
+}
+function save(fb,patch){
+  const k=slot(fb); store[k]={...store[k],...patch};
+  if(!store[k].decision && !String(store[k].note||'').trim()) delete store[k];
+  try{localStorage.setItem(CFG.key,JSON.stringify(store))}catch(e){}
+  paint();
+}
+items.forEach(fb=>{
+  const wrap=fb.querySelector('.fb-chips'), note=fb.querySelector('.fb-note'), rec=store[slot(fb)]||{};
+  choices(fb).forEach(([v,label])=>{
+    const b=document.createElement('button'); b.className='chip'; b.type='button'; b.dataset.v=v; b.textContent=label;
+    b.setAttribute('aria-pressed', rec.decision===v?'true':'false');
+    b.onclick=()=>{ const nv=(store[slot(fb)]||{}).decision===v?'':v;
+      wrap.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+      if(nv) b.setAttribute('aria-pressed','true'); save(fb,{decision:nv}); };
+    wrap.appendChild(b);
+  });
+  if(rec.note) note.value=rec.note;
+  note.oninput=()=>save(fb,{note:note.value});
+});
+paint();
+
+function buildPrompt(){
+  const decided=[], discuss=[], noteOnly=[], open=[];
+  items.forEach(fb=>{ const r=record(fb), ask=r.pick&&r.pick[0].toLowerCase()==='ask';   // "ask" means: talk to me first
+    const x=['- '+(r.pick?'['+r.pick[0].toUpperCase()+'] ':r.note?'[note] ':'')+fb.dataset.q];
+    if(r.pick) x.push('  chose: '+r.pick[1]+(r.pick[2]?' ('+r.pick[2]+')':''));
+    if(r.note) x.push('  note: '+r.note.split(/\r\n|\r|\n|\u2028|\u2029/).join('\n    '));
+    (ask?discuss:r.pick?decided:r.note?noteOnly:open).push(...x);
+  });
+  const L=['Feedback on '+CFG.title+'. '+(decided.length?'Apply these decisions:':'No decisions to apply yet.')];
+  if(decided.length) L.push('',...decided);
+  if(discuss.length) L.push('','To discuss. Do not act on these yet:',...discuss);
+  if(noteOnly.length) L.push('','A note but no decision. Do not assume one:',...noteOnly);
+  if(open.length) L.push('','Not answered. Do not assume an answer:',...open);
+  if(CFG.closing) L.push('',CFG.closing);
+  return L.join('\n');
+}
+
+const toast=document.getElementById('toast'), manual=document.getElementById('manual');
+let timer;
+function copied(){ toast.style.opacity=1; clearTimeout(timer); timer=setTimeout(()=>toast.style.opacity=0,2400); }
+function byHand(text){
+  const box=document.getElementById('manualText');
+  box.value=text; manual.hidden=false; box.focus(); box.select();
+}
+/* Both copy routes can refuse without throwing: writeText returns a rejected promise and
+   execCommand returns false. Say "Copied" only when one of them reports success. */
+function oldCopy(text){
+  const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  let done=false;
+  try{ done=document.execCommand('copy')===true; }catch(e){ done=false; }
+  ta.remove();
+  if(done) copied(); else byHand(text);
+}
+document.getElementById('copyBtn').onclick=()=>{
+  const text=buildPrompt();
+  toast.style.opacity=0; manual.hidden=true;
+  let write;
+  try{ write=navigator.clipboard.writeText(text); }catch(e){ write=Promise.reject(e); }
+  write.then(copied,()=>oldCopy(text));
+};
+document.getElementById('nextBtn').onclick=()=>{
+  const fb=items.find(x=>!record(x).pick); if(!fb) return;
+  fb.scrollIntoView({block:'center'}); fb.querySelector('.chip').focus({preventScroll:true});
+};
+document.getElementById('manualClose').onclick=()=>{ manual.hidden=true; };
+})();
+</script>
+<script>
+/* The on-screen self-check, in its own block so a throw above cannot suppress it. */
+(function(){
+  const all=[...document.querySelectorAll('.fb')],
+        dead=all.filter(f=>!f.querySelector('.fb-chips .chip')),
+        noCopy=!document.getElementById('copyBtn')?.onclick;
+  const say=[dead.length&&`${dead.length} of ${all.length} items failed to load their options`,
+             noCopy&&'the copy button is not wired, so nothing can be sent back'].filter(Boolean);
+  if(say.length){ const b=document.createElement('div'); b.className='fb-broken';
+    b.textContent=`⚠ ${say.join(' · ')}. Don't review this page, send it back.`;
+    document.body.prepend(b); }
+})();
+</script></body></html>

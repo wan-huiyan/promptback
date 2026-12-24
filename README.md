@@ -10,6 +10,10 @@ For when the person who has to decide does not have Claude and will not install 
 
 *The same page is one file in this repo, [`docs/demo-review-page.html`](docs/demo-review-page.html).*
 
+![A made-up review: picks are clicked, one note is typed, "Copy my answers" is pressed, and the copied message is pasted into a reply box](docs/demo-recording.gif)
+
+*A made-up review, about 20 seconds, recorded from the demo page by [a script](scripts/record_demo.cjs) in a headless browser. The reply box is a stand-in; the text in it arrived by a real paste.*
+
 This is what came back from that page after three picks and one note (copied out of the browser):
 
 ```
@@ -35,6 +39,21 @@ Read docs/backlog-triage.md for full context before acting.
 ## Beside just asking Claude
 
 A plain request can build such a page too. In one side-by-side the plain page was better on the point that matters most: it listed the questions nobody had answered, and promptback left them out. Version 2.3.0 fixes that. What promptback gives you is the same tested page every time. [Both pages, both messages and the full table](proof/beside-plain-claude/).
+
+We then tested 2.3.0 on new questions: three pages with the skill and three without, on two models, each scored on ten checks by markers who were not told which was which.
+
+| Model | With the skill | Without |
+|---|---|---|
+| Opus 5.6 | 9.2 of 10 | 8.5 |
+| Sonnet 5.6 | 8.8 | 8.1 |
+
+**About level**, and the checks lean towards the skill: version 2.3.0 was changed to do better on them.
+
+- **Better with it:** choices come back word for word, emoji included.
+- **Better without it, on Opus:** the message repeats some background, so it makes sense without the page. promptback sends the title and the pick.
+- **The rest of the gap is partly our test.** Every plain page said the largest group size was missing although the note gave it, because the test left the page's separate box empty. Three of the skill's six pages contradicted the note as well. 2.3.1 changes the instruction that led to that; it has not been tested again.
+
+[Every page, message and score](proof/with-and-without/).
 
 ## What is checked
 
@@ -142,6 +161,7 @@ So promptback is not the only way to collect choices in one file: commentable-ht
 
 ## Version History
 
+- **2.3.1** (2026-12-24) — A choice's explanation must stay true whatever the reviewer's note says. In a test, three of six pages put an explanation next to a pick that the note below it contradicted, such as "none is set yet". Not tested again yet.
 - **2.3.0** (2026-12-24) — **The message now says what was not answered.** Skipped questions are listed under "Not answered. Do not assume an answer"; before, they were left out without a word. A note without a pick is no longer counted as an answer, and "Discuss" (any choice whose value is `ask`) has its own heading instead of sitting under "Apply these decisions". A "Next unanswered" button jumps to what is left. Found by comparing the page with one plain Claude made
 - **2.2.0** (2026-12-23) — **The skill now ships the page.** A template and `scripts/build_page.py` turn a JSON file of questions into one HTML file, so no model hand-writes HTML. Fixes issue 2: a refused `execCommand('copy')` returns `false` without throwing, and the old fallback then reported success. The page now says "Copied" only when a copy route succeeds, and otherwise shows the text. The hand-written recipe moved to `references/hand-built-page.md` with the same fix. New builder tests and a Chromium check.
 - **2.1.0** (2026-08-07) — **Escape every widget attribute, and verify by reading them back out.** An apostrophe in a `data-opts` label closes that single-quoted attribute early and the widget loop throws: measured on the demo page, 4 of 7 widgets survive if it hits the fifth, 0 of 7 if it hits the first, and the copy button dies either way. A raw `"` in `data-q` is quieter — the title truncates with no error, and a decision comes back attached to half a question. New: the escape rule for both, a verification step that parses the attributes and checks their shape, a fourth page piece that warns the reviewer on screen when a widget rendered no chips, and the reusable lesson that a page-level checker returns CLEAN on a page whose every widget is dead. Also fixed: a Node test harness's fake clipboard is silently discarded on Node 22+, and the README's git-clone install named a path with no `SKILL.md` in it.

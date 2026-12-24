@@ -1,0 +1,143 @@
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+
+===== MESSAGE 1: five picks, four notes =====
+Feedback on Tool library: spring decisions. Apply these decisions:
+
+- [MORNINGS] T4 · Saturday opening: move to mornings or stay with afternoons?
+  chose: 🌅 Move to mornings
+  note: She said "ship it" & <b>go</b>
+    second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+- [REMINDERS] T11 · Late returns: start charging a fee?
+  chose: 📨 Reminders only (no fee)
+  note: plain "quoted" note
+    
+      indented third line
+- [FINISHED] T6 · Label every drill battery
+  chose: ☑️ Mark as finished
+- [START] T9 · Evening repair class
+  chose: 🔨 Start it (next month)
+  note: 12 at most
+
+To discuss. Do not act on these yet:
+- [ASK] T20 · Insurance: which cover for the ladders?
+  chose: 🗣 Talk it over
+  note: `code` 🧁
+
+Not answered. Do not assume an answer:
+- T13 · Write a sign-out sheet for groups
+- T15 · Photograph every tool for the website
+
+T9 and T15 depend on T4. If T4 has no decision above, do not act on T9 or T15 yet.
+===== end =====
+
+===== MESSAGE 2: plus a note on T15 with no pick =====
+Feedback on Tool library: spring decisions. Apply these decisions:
+
+- [MORNINGS] T4 · Saturday opening: move to mornings or stay with afternoons?
+  chose: 🌅 Move to mornings
+  note: She said "ship it" & <b>go</b>
+    second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+- [REMINDERS] T11 · Late returns: start charging a fee?
+  chose: 📨 Reminders only (no fee)
+  note: plain "quoted" note
+    
+      indented third line
+- [FINISHED] T6 · Label every drill battery
+  chose: ☑️ Mark as finished
+- [START] T9 · Evening repair class
+  chose: 🔨 Start it (next month)
+  note: 12 at most
+
+To discuss. Do not act on these yet:
+- [ASK] T20 · Insurance: which cover for the ladders?
+  chose: 🗣 Talk it over
+  note: `code` 🧁
+
+A note but no decision. Do not assume one:
+- [note] T15 · Photograph every tool for the website
+  note: maybe after Easter
+
+Not answered. Do not assume an answer:
+- T13 · Write a sign-out sheet for groups
+
+T9 and T15 depend on T4. If T4 has no decision above, do not act on T9 or T15 yet.
+===== end =====
+script in a note ran: false
+
+===== MESSAGE 3: after reload =====
+Feedback on Tool library: spring decisions. Apply these decisions:
+
+- [MORNINGS] T4 · Saturday opening: move to mornings or stay with afternoons?
+  chose: 🌅 Move to mornings
+  note: She said "ship it" & <b>go</b>
+    second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+- [REMINDERS] T11 · Late returns: start charging a fee?
+  chose: 📨 Reminders only (no fee)
+  note: plain "quoted" note
+    
+      indented third line
+- [FINISHED] T6 · Label every drill battery
+  chose: ☑️ Mark as finished
+- [START] T9 · Evening repair class
+  chose: 🔨 Start it (next month)
+  note: 12 at most
+
+To discuss. Do not act on these yet:
+- [ASK] T20 · Insurance: which cover for the ladders?
+  chose: 🗣 Talk it over
+  note: `code` 🧁
+
+A note but no decision. Do not assume one:
+- [note] T15 · Photograph every tool for the website
+  note: maybe after Easter
+
+Not answered. Do not assume an answer:
+- T13 · Write a sign-out sheet for groups
+
+T9 and T15 depend on T4. If T4 has no decision above, do not act on T9 or T15 yet.
+===== end =====
+message unchanged by reload: true
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+blocked copy: page text now says: [
+  'Pick an answer (click it again to undo) and add a note if you like. Your picks are saved in this browser. When you are done, press Copy my answers and paste the text into your reply.',
+  'Copying was blocked. Select all of the text below, copy it, and paste it into your reply.',
+  '📋 Copy my answers',
+  'Copied ✓ Paste it into your reply.'
+]
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+phone width: page is 390 px wide in a 390px window
+keyboard: first answer control reached by Tab: <button class="chip" type="button" data-v="mornings" aria-pressed="false">🌅 Move to morni
+
+===== MESSAGE 4: one pick made with the keyboard only =====
+Feedback on Tool library: spring decisions. Apply these decisions:
+
+- [MORNINGS] T4 · Saturday opening: move to mornings or stay with afternoons?
+  chose: 🌅 Move to mornings
+
+Not answered. Do not assume an answer:
+- T11 · Late returns: start charging a fee?
+- T20 · Insurance: which cover for the ladders?
+- T6 · Label every drill battery
+- T13 · Write a sign-out sheet for groups
+- T9 · Evening repair class
+- T15 · Photograph every tool for the website
+
+T9 and T15 depend on T4. If T4 has no decision above, do not act on T9 or T15 yet.
+===== end =====
+
+problems (errors, outside requests, dialogs): []

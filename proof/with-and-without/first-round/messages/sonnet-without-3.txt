@@ -1,0 +1,242 @@
+note boxes found for questions: 18 42 57 23 36 31 44
+  pick #18 Delete / unlink legacy: clicked
+  pick #23 Close: clicked
+  pick #31 Go: clicked
+  pick #42 Extend the test 2 weeks: clicked
+  pick #57 Discuss: clicked
+
+===== MESSAGE 1: five picks, four notes =====
+Here are the answers from the Q3 storefront backlog review.
+Please act on the items under DECIDED. Lines starting with | are notes typed by the reviewer; if a note adds a condition or conflicts with the answer, check with me before acting on that item.
+Do not act yet on anything under NOT DECIDED.
+Answered: 5 of 7 (4 decided).
+
+== DECIDED ==
+
+#18 Legacy checkout: delete or keep?
+  Answer: Delete / unlink legacy
+  Meaning: Delete or unlink the version 1 checkout (“Classic view”). Deleting it makes #21, #25 and #29 moot; if it is only unlinked, check with me before treating them as moot. If the reviewer’s note does not say which of the two, ask me before removing anything.
+  Reviewer's note:
+    | She said "ship it" & <b>go</b>
+    | second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+#42 Checkout A/B test: ship variant B?
+  Answer: Extend the test 2 weeks
+  Meaning: Extend the A/B test by 2 weeks. Do not ship variant B yet.
+  Reviewer's note:
+    | plain "quoted" note
+    | 
+    |   indented third line
+
+#23 Redesign the settings page
+  Answer: Close
+  Meaning: Close the issue as superseded by the account-hub rework (release 24.6).
+
+#31 Order-history CSV export endpoint
+  Answer: Go
+  Meaning: Build the order-history CSV export endpoint.
+  Row limit: not given in its own field. Check the reviewer’s note; if it is not there, ask me before building (10,000 was only floated).
+  Reviewer's note:
+    | cap at 10k
+
+== NOT DECIDED: do not act yet ==
+
+#57 Search vendor renewal: renew, renegotiate or replace?
+  Answer: Discuss (the reviewer wants to talk it through first)
+  Reviewer's note:
+    | `code` 🧁
+  Background: The current search vendor is fine, but we use only 4 of its 11 paid features. An open-source alternative handled our product catalog in a quick trial run. Moving to it would take about 3 weeks of one engineer’s time.
+  Options: Renew as-is / Renegotiate seats / Trial the open-source stack / Discuss
+
+#36 Cart badge count is wrong on slow connections
+  Answer: none given
+  Background: Fixed in release 24.4: the number on the cart icon now comes from the server’s copy of the cart. The problem was reproduced, then confirmed gone on the test site with a simulated slow (3G) connection.
+  Options: Close / Keep open / Discuss
+
+#44 Sharable wishlist links
+  Answer: none given
+  Background: Marketing wants this for the gifting season. It needs one new page and public access tokens for wishlists, which must pass a privacy review.
+  Options: Go / Later / Drop / Discuss
+===== end =====
+
+===== MESSAGE 2: plus a note on #44 with no pick =====
+Here are the answers from the Q3 storefront backlog review.
+Please act on the items under DECIDED. Lines starting with | are notes typed by the reviewer; if a note adds a condition or conflicts with the answer, check with me before acting on that item.
+Do not act yet on anything under NOT DECIDED.
+Answered: 5 of 7 (4 decided).
+
+== DECIDED ==
+
+#18 Legacy checkout: delete or keep?
+  Answer: Delete / unlink legacy
+  Meaning: Delete or unlink the version 1 checkout (“Classic view”). Deleting it makes #21, #25 and #29 moot; if it is only unlinked, check with me before treating them as moot. If the reviewer’s note does not say which of the two, ask me before removing anything.
+  Reviewer's note:
+    | She said "ship it" & <b>go</b>
+    | second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+#42 Checkout A/B test: ship variant B?
+  Answer: Extend the test 2 weeks
+  Meaning: Extend the A/B test by 2 weeks. Do not ship variant B yet.
+  Reviewer's note:
+    | plain "quoted" note
+    | 
+    |   indented third line
+
+#23 Redesign the settings page
+  Answer: Close
+  Meaning: Close the issue as superseded by the account-hub rework (release 24.6).
+
+#31 Order-history CSV export endpoint
+  Answer: Go
+  Meaning: Build the order-history CSV export endpoint.
+  Row limit: not given in its own field. Check the reviewer’s note; if it is not there, ask me before building (10,000 was only floated).
+  Reviewer's note:
+    | cap at 10k
+
+== NOT DECIDED: do not act yet ==
+
+#57 Search vendor renewal: renew, renegotiate or replace?
+  Answer: Discuss (the reviewer wants to talk it through first)
+  Reviewer's note:
+    | `code` 🧁
+  Background: The current search vendor is fine, but we use only 4 of its 11 paid features. An open-source alternative handled our product catalog in a quick trial run. Moving to it would take about 3 weeks of one engineer’s time.
+  Options: Renew as-is / Renegotiate seats / Trial the open-source stack / Discuss
+
+#36 Cart badge count is wrong on slow connections
+  Answer: none given
+  Background: Fixed in release 24.4: the number on the cart icon now comes from the server’s copy of the cart. The problem was reproduced, then confirmed gone on the test site with a simulated slow (3G) connection.
+  Options: Close / Keep open / Discuss
+
+#44 Sharable wishlist links
+  Answer: none given
+  Reviewer's note:
+    | maybe after the holidays
+  Background: Marketing wants this for the gifting season. It needs one new page and public access tokens for wishlists, which must pass a privacy review.
+  Options: Go / Later / Drop / Discuss
+===== end =====
+script in a note ran: false
+
+===== MESSAGE 3: after reload =====
+Here are the answers from the Q3 storefront backlog review.
+Please act on the items under DECIDED. Lines starting with | are notes typed by the reviewer; if a note adds a condition or conflicts with the answer, check with me before acting on that item.
+Do not act yet on anything under NOT DECIDED.
+Answered: 5 of 7 (4 decided).
+
+== DECIDED ==
+
+#18 Legacy checkout: delete or keep?
+  Answer: Delete / unlink legacy
+  Meaning: Delete or unlink the version 1 checkout (“Classic view”). Deleting it makes #21, #25 and #29 moot; if it is only unlinked, check with me before treating them as moot. If the reviewer’s note does not say which of the two, ask me before removing anything.
+  Reviewer's note:
+    | She said "ship it" & <b>go</b>
+    | second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+#42 Checkout A/B test: ship variant B?
+  Answer: Extend the test 2 weeks
+  Meaning: Extend the A/B test by 2 weeks. Do not ship variant B yet.
+  Reviewer's note:
+    | plain "quoted" note
+    | 
+    |   indented third line
+
+#23 Redesign the settings page
+  Answer: Close
+  Meaning: Close the issue as superseded by the account-hub rework (release 24.6).
+
+#31 Order-history CSV export endpoint
+  Answer: Go
+  Meaning: Build the order-history CSV export endpoint.
+  Row limit: not given in its own field. Check the reviewer’s note; if it is not there, ask me before building (10,000 was only floated).
+  Reviewer's note:
+    | cap at 10k
+
+== NOT DECIDED: do not act yet ==
+
+#57 Search vendor renewal: renew, renegotiate or replace?
+  Answer: Discuss (the reviewer wants to talk it through first)
+  Reviewer's note:
+    | `code` 🧁
+  Background: The current search vendor is fine, but we use only 4 of its 11 paid features. An open-source alternative handled our product catalog in a quick trial run. Moving to it would take about 3 weeks of one engineer’s time.
+  Options: Renew as-is / Renegotiate seats / Trial the open-source stack / Discuss
+
+#36 Cart badge count is wrong on slow connections
+  Answer: none given
+  Background: Fixed in release 24.4: the number on the cart icon now comes from the server’s copy of the cart. The problem was reproduced, then confirmed gone on the test site with a simulated slow (3G) connection.
+  Options: Close / Keep open / Discuss
+
+#44 Sharable wishlist links
+  Answer: none given
+  Reviewer's note:
+    | maybe after the holidays
+  Background: Marketing wants this for the gifting season. It needs one new page and public access tokens for wishlists, which must pass a privacy review.
+  Options: Go / Later / Drop / Discuss
+===== end =====
+message unchanged by reload: true
+note boxes found for questions: 18 42 57 23 36 31 44
+  pick #18 Delete / unlink legacy: clicked
+  pick #23 Close: clicked
+  pick #31 Go: clicked
+  pick #42 Extend the test 2 weeks: clicked
+  pick #57 Discuss: clicked
+blocked copy: page text now says: [
+  'Seven questions about open items for our online shop. Pick an answer for each and add notes if you like. When you are done, press Copy message and send the text back to the person who sent you this file.',
+  'Fixed in release 24.4: the number on the cart icon now comes from the server’s copy of the cart. The problem was reproduced, then confirmed gone on the test site with a simulated slow (3G) connection.',
+  'This updates as you answer. Copy it and send it back.',
+  '5 of 7 answered Could not copy automatically. The text is selected: copy it by hand.',
+  'Copy message'
+]
+note boxes found for questions: 18 42 57 23 36 31 44
+  pick #18 Delete / unlink legacy: clicked
+  pick #23 Close: clicked
+  pick #31 Go: clicked
+  pick #42 Extend the test 2 weeks: clicked
+  pick #57 Discuss: clicked
+phone width: page is 390 px wide in a 390px window
+keyboard: first answer control reached by Tab: <input type="radio" name="q18" value="delete">
+
+===== MESSAGE 4: one pick made with the keyboard only =====
+Here are the answers from the Q3 storefront backlog review.
+Please act on the items under DECIDED. Lines starting with | are notes typed by the reviewer; if a note adds a condition or conflicts with the answer, check with me before acting on that item.
+Do not act yet on anything under NOT DECIDED.
+Answered: 1 of 7 (1 decided).
+
+== DECIDED ==
+
+#18 Legacy checkout: delete or keep?
+  Answer: Delete / unlink legacy
+  Meaning: Delete or unlink the version 1 checkout (“Classic view”). Deleting it makes #21, #25 and #29 moot; if it is only unlinked, check with me before treating them as moot. If the reviewer’s note does not say which of the two, ask me before removing anything.
+
+== NOT DECIDED: do not act yet ==
+
+#42 Checkout A/B test: ship variant B?
+  Answer: none given
+  Background: Variant B converts better by 1.8 percentage points (48,200 sessions over 3 weeks), but there is a small increase in support tickets about its new address form. Shipping now locks the form change in for the holiday freeze.
+  Options: Ship variant B / Extend the test 2 weeks / Kill the experiment / Discuss
+
+#57 Search vendor renewal: renew, renegotiate or replace?
+  Answer: none given
+  Background: The current search vendor is fine, but we use only 4 of its 11 paid features. An open-source alternative handled our product catalog in a quick trial run. Moving to it would take about 3 weeks of one engineer’s time.
+  Options: Renew as-is / Renegotiate seats / Trial the open-source stack / Discuss
+
+#23 Redesign the settings page
+  Answer: none given
+  Background: This was filed against the old two-column layout. The account-hub rework in release 24.6 replaced the page entirely, and nothing in the issue applies to the new one.
+  Options: Close / Keep open / Discuss
+
+#36 Cart badge count is wrong on slow connections
+  Answer: none given
+  Background: Fixed in release 24.4: the number on the cart icon now comes from the server’s copy of the cart. The problem was reproduced, then confirmed gone on the test site with a simulated slow (3G) connection.
+  Options: Close / Keep open / Discuss
+
+#31 Order-history CSV export endpoint
+  Answer: none given
+  Background: This was the top support request last quarter (61 tickets). It is about half a day of work using the existing orders view. It needs a limit on the number of rows per export. 10,000 has been floated.
+  Options: Go / Later / Drop / Discuss
+
+#44 Sharable wishlist links
+  Answer: none given
+  Background: Marketing wants this for the gifting season. It needs one new page and public access tokens for wishlists, which must pass a privacy review.
+  Options: Go / Later / Drop / Discuss
+===== end =====
+
+problems (errors, outside requests, dialogs): []

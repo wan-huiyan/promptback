@@ -1,0 +1,186 @@
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+
+===== MESSAGE 1: five picks, four notes =====
+Tool library: answers from the chair of the volunteers on the spring decisions (5 of 7 answered).
+Please act on the items under DECIDED, taking the notes into account and leaving anything marked HOLD. Do not act on the other items yet.
+
+DECIDED
+
+T4 - Saturday opening: move to mornings or stay with afternoons?
+    Answer: Move to mornings
+    Linked: the question says this also settles T9 and T15, but not how. If their answers seem to clash with it or are missing, ask first.
+    Note: She said "ship it" & <b>go</b>
+      second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+T11 - Late returns: start charging a fee?
+    Answer: Reminders only
+    Note: plain "quoted" note
+      
+        indented third line
+
+T6 - Label every drill battery
+    Answer: Mark as finished
+
+T9 - Evening repair class
+    Answer: Start it
+    Still missing: the largest group size (ask before acting; do not assume one)
+    Note: 12 at most
+
+TO TALK OVER (not decided)
+
+T20 - Insurance: which cover for the ladders? (renewal due 14 February)
+    Answer: Talk it over
+    Note: `code` 🧁
+
+NOT ANSWERED (not decided)
+
+T13 - Write a sign-out sheet for groups
+    Answer: (no answer)
+
+T15 - Photograph every tool for the website
+    Answer: (no answer)
+===== end =====
+
+===== MESSAGE 2: plus a note on T15 with no pick =====
+Tool library: answers from the chair of the volunteers on the spring decisions (5 of 7 answered).
+Please act on the items under DECIDED, taking the notes into account and leaving anything marked HOLD. Do not act on the other items yet.
+
+DECIDED
+
+T4 - Saturday opening: move to mornings or stay with afternoons?
+    Answer: Move to mornings
+    Linked: the question says this also settles T9 and T15, but not how. If their answers seem to clash with it or are missing, ask first.
+    Note: She said "ship it" & <b>go</b>
+      second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+T11 - Late returns: start charging a fee?
+    Answer: Reminders only
+    Note: plain "quoted" note
+      
+        indented third line
+
+T6 - Label every drill battery
+    Answer: Mark as finished
+
+T9 - Evening repair class
+    Answer: Start it
+    Still missing: the largest group size (ask before acting; do not assume one)
+    Note: 12 at most
+
+TO TALK OVER (not decided)
+
+T20 - Insurance: which cover for the ladders? (renewal due 14 February)
+    Answer: Talk it over
+    Note: `code` 🧁
+
+NOT ANSWERED (not decided)
+
+T13 - Write a sign-out sheet for groups
+    Answer: (no answer)
+
+T15 - Photograph every tool for the website
+    Answer: (no answer)
+    Note: maybe after Easter
+===== end =====
+script in a note ran: false
+
+===== MESSAGE 3: after reload =====
+Tool library: answers from the chair of the volunteers on the spring decisions (5 of 7 answered).
+Please act on the items under DECIDED, taking the notes into account and leaving anything marked HOLD. Do not act on the other items yet.
+
+DECIDED
+
+T4 - Saturday opening: move to mornings or stay with afternoons?
+    Answer: Move to mornings
+    Linked: the question says this also settles T9 and T15, but not how. If their answers seem to clash with it or are missing, ask first.
+    Note: She said "ship it" & <b>go</b>
+      second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+T11 - Late returns: start charging a fee?
+    Answer: Reminders only
+    Note: plain "quoted" note
+      
+        indented third line
+
+T6 - Label every drill battery
+    Answer: Mark as finished
+
+T9 - Evening repair class
+    Answer: Start it
+    Still missing: the largest group size (ask before acting; do not assume one)
+    Note: 12 at most
+
+TO TALK OVER (not decided)
+
+T20 - Insurance: which cover for the ladders? (renewal due 14 February)
+    Answer: Talk it over
+    Note: `code` 🧁
+
+NOT ANSWERED (not decided)
+
+T13 - Write a sign-out sheet for groups
+    Answer: (no answer)
+
+T15 - Photograph every tool for the website
+    Answer: (no answer)
+    Note: maybe after Easter
+===== end =====
+message unchanged by reload: true
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+blocked copy: page text now says: [
+  'When you are done, press Copy my answers and send the copied text, as one message, to the person who sent you this page. You can leave questions blank.',
+  'This is exactly what will be copied. It updates as you answer.',
+  'Could not copy. The text is selected: copy it by hand.',
+  'Copy my answers'
+]
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+phone width: page is 390 px wide in a 390px window
+keyboard: first answer control reached by Tab: <input type="radio" name="T4" value="Move to mornings">
+
+===== MESSAGE 4: one pick made with the keyboard only =====
+Tool library: answers from the chair of the volunteers on the spring decisions (1 of 7 answered).
+Please act on the items under DECIDED, taking the notes into account and leaving anything marked HOLD. Do not act on the other items yet.
+
+DECIDED
+
+T4 - Saturday opening: move to mornings or stay with afternoons?
+    Answer: Move to mornings
+    Linked: the question says this also settles T9 and T15, but not how. If their answers seem to clash with it or are missing, ask first.
+
+NOT ANSWERED (not decided)
+
+T11 - Late returns: start charging a fee?
+    Answer: (no answer)
+
+T20 - Insurance: which cover for the ladders? (renewal due 14 February)
+    Answer: (no answer)
+
+T6 - Label every drill battery
+    Answer: (no answer)
+
+T13 - Write a sign-out sheet for groups
+    Answer: (no answer)
+
+T9 - Evening repair class
+    Answer: (no answer)
+
+T15 - Photograph every tool for the website
+    Answer: (no answer)
+===== end =====
+
+problems (errors, outside requests, dialogs): []
