@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storefront backlog: 7 decisions</title>
+<style>
+:root{--bg:#f6f6f4;--card:#fff;--ink:#1c1d20;--mute:#5d616b;--line:#d9dad6;--acc:#2450c8;--tint:#eaf0ff}
+@media (prefers-color-scheme:dark){:root{--bg:#141518;--card:#1d1f23;--ink:#ececee;--mute:#a4a8b1;--line:#34373d;--acc:#8facff;--tint:#232c46}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+main{max-width:720px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px}
+h2{font-size:1.15rem;margin:36px 0 12px}
+p{margin:0 0 12px}
+.mute,.tag,.hint{color:var(--mute)}
+.hint,.tag{font-size:.875rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:0 0 14px}
+h3{font-size:1.05rem;line-height:1.35;margin:0 0 2px}
+fieldset{border:0;margin:14px 0 4px;padding:0;min-width:0}
+legend{font-weight:600;font-size:.875rem;padding:0;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px;cursor:pointer}
+.opts label:has(input:checked){border-color:var(--acc);background:var(--tint);box-shadow:inset 0 0 0 1px var(--acc)}
+input[type=radio]{accent-color:var(--acc);margin:0}
+.field{display:block;font-size:.875rem;font-weight:600;margin-top:10px}
+textarea,input[type=text]{display:block;width:100%;margin-top:4px;padding:9px 10px;font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
+textarea{resize:vertical;min-height:64px}
+button{font:inherit;cursor:pointer;border-radius:8px;min-height:44px}
+.clear{background:none;border:0;padding:0 4px;color:var(--acc);font-size:.875rem;text-decoration:underline;min-height:32px}
+#copy{background:var(--acc);color:var(--card);border:0;padding:10px 20px;font-weight:600}
+#reset{background:none;border:1px solid var(--line);color:var(--ink);padding:8px 14px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#status{font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Storefront backlog: 7 decisions</h1>
+<p>Pick an answer for each question and add notes if you like. Then press <strong>Copy my reply</strong> at the bottom and send that message back to whoever sent you this file. Nothing is sent automatically.</p>
+<p class="mute">Q3 backlog. All open storefront issues were checked against the current release. Demo page: all data is made up.</p>
+<noscript><p><strong>This page needs JavaScript to build your reply. Save the file and open it in a web browser.</strong></p></noscript>
+
+<label class="field">Your name (optional)<input type="text" id="who" autocomplete="off"></label>
+
+<h2>1. Needs your decision</h2>
+
+<section class="card" data-id="18" data-title="Legacy checkout: delete or keep?">
+<h3>#18 Legacy checkout: delete or keep?</h3>
+<p class="tag">Keystone: three other issues depend on this answer</p>
+<p>The v1 checkout is still linked under &ldquo;Classic view&rdquo;. It shows a retired promo banner and a shipping-cost table that no longer matches the rates service.</p>
+<p>Deleting it makes #21, #25 and #29 moot (no longer needed). Keeping it means a one-day fix pass.</p>
+<fieldset><legend>Your answer to #18</legend><div class="opts">
+<label><input type="radio" name="q18" data-say="Delete / unlink the legacy checkout." data-then="Per the backlog, deleting it makes #21, #25 and #29 moot. They were not described to the reviewer, so confirm before closing them.">Delete / unlink legacy</label>
+<label><input type="radio" name="q18" data-say="Keep the legacy checkout and run the fix pass." data-then="Estimated at one day. #21, #25 and #29 are not made moot.">Keep and run the fix pass</label>
+<label><input type="radio" name="q18" data-discuss>Discuss</label>
+</div></fieldset>
+</section>
+
+<section class="card" data-id="42" data-title="Checkout A/B test: ship variant B?">
+<h3>#42 Checkout A/B test: ship variant B?</h3>
+<p class="tag">Experiment</p>
+<p>Variant B shows +1.8pp conversion (1.8 percentage points higher) over 48,200 sessions in 3 weeks, but a small increase in support tickets about the new address form.</p>
+<p>Shipping now locks the form change in for the holiday freeze.</p>
+<fieldset><legend>Your answer to #42</legend><div class="opts">
+<label><input type="radio" name="q42" data-say="Ship variant B." data-then="This locks the new address form in for the holiday freeze.">Ship variant B</label>
+<label><input type="radio" name="q42" data-say="Extend the test by 2 weeks.">Extend the test 2 weeks</label>
+<label><input type="radio" name="q42" data-say="Kill the experiment.">Kill the experiment</label>
+<label><input type="radio" name="q42" data-discuss>Discuss</label>
+</div></fieldset>
+</section>
+
+<section class="card" data-id="57" data-title="Search vendor renewal: renew, renegotiate, or replace?">
+<h3>#57 Search vendor renewal: renew, renegotiate, or replace?</h3>
+<p class="tag">Contract, due in 3 weeks</p>
+<p>The current vendor is fine, but we use 4 of its 11 paid features. The open-source alternative handled our catalog in a spike test (a quick trial build). Migration is about 3 engineer-weeks.</p>
+<fieldset><legend>Your answer to #57</legend><div class="opts">
+<label><input type="radio" name="q57" data-say="Renew the search vendor contract as-is." data-then="The contract was listed as due in 3 weeks; no exact date was given.">Renew as-is</label>
+<label><input type="radio" name="q57" data-say="Renegotiate seats with the search vendor." data-then="The contract was listed as due in 3 weeks; no exact date was given.">Renegotiate seats</label>
+<label><input type="radio" name="q57" data-say="Trial the open-source search stack." data-then="The backlog puts a full migration at about 3 engineer-weeks. The contract was listed as due in 3 weeks.">Trial the open-source stack</label>
+<label><input type="radio" name="q57" data-discuss>Discuss</label>
+</div></fieldset>
+</section>
+
+<h2>2. Close candidates</h2>
+
+<section class="card" data-id="23" data-title="Redesign the settings page">
+<h3>#23 Redesign the settings page</h3>
+<p class="tag">Superseded</p>
+<p>Filed against the old two-column layout. The account-hub rework (release 24.6) replaced the page entirely, and nothing in the issue survives on the new page.</p>
+<fieldset><legend>Your answer to #23</legend><div class="opts">
+<label><input type="radio" name="q23" data-say="Close the issue.">Close</label>
+<label><input type="radio" name="q23" data-say="Keep the issue open.">Keep open</label>
+<label><input type="radio" name="q23" data-discuss>Discuss</label>
+</div></fieldset>
+</section>
+
+<section class="card" data-id="36" data-title="Cart badge count races on slow connections">
+<h3>#36 Cart badge count races on slow connections</h3>
+<p class="tag">Already fixed</p>
+<p>Fixed in release 24.4 by reverting the optimistic update (the badge now reads the count from the server). The bug was reproduced, then verified gone on staging with 3G throttling.</p>
+<fieldset><legend>Your answer to #36</legend><div class="opts">
+<label><input type="radio" name="q36" data-say="Close the issue.">Close</label>
+<label><input type="radio" name="q36" data-say="Keep the issue open.">Keep open</label>
+<label><input type="radio" name="q36" data-discuss>Discuss</label>
+</div></fieldset>
+</section>
+
+<h2>3. Build queue</h2>
+
+<section class="card" data-id="31" data-title="Order-history CSV export endpoint">
+<h3>#31 Order-history CSV export endpoint</h3>
+<p class="tag">Small, unblocked</p>
+<p>Top support ask last quarter (61 tickets). A half-day build against the existing orders view. It needs a decision on a row cap (the most rows one export can contain).</p>
+<fieldset><legend>Your answer to #31</legend><div class="opts">
+<label><input type="radio" name="q31" data-say="Go: build it.">Go</label>
+<label><input type="radio" name="q31" data-say="Later: do not build it yet.">Later</label>
+<label><input type="radio" name="q31" data-say="Drop it.">Drop</label>
+<label><input type="radio" name="q31" data-discuss>Discuss</label>
+</div></fieldset>
+<label class="field">Row cap for #31 (optional)<input type="text" id="cap" autocomplete="off" aria-describedby="caphint"></label>
+<p class="hint" id="caphint">The backlog floats 10k as a possibility. Leave blank if you have no view.</p>
+</section>
+
+<section class="card" data-id="44" data-title="Sharable wishlist links">
+<h3>#44 Sharable wishlist links</h3>
+<p class="tag">Medium</p>
+<p>Marketing wants it for the gifting season. It needs one new page and a public-token model for wishlists (a secret link that lets people view a list), which requires a privacy review.</p>
+<fieldset><legend>Your answer to #44</legend><div class="opts">
+<label><input type="radio" name="q44" data-say="Go: build it." data-then="The public-token model needs a privacy review.">Go</label>
+<label><input type="radio" name="q44" data-say="Later: do not build it yet.">Later</label>
+<label><input type="radio" name="q44" data-say="Drop it.">Drop</label>
+<label><input type="radio" name="q44" data-discuss>Discuss</label>
+</div></fieldset>
+</section>
+
+<h2>Your reply</h2>
+<p>This is the exact message that will be copied. It updates as you answer.</p>
+<p id="progress" aria-live="polite"></p>
+<div class="row"><button type="button" id="copy">Copy my reply</button><button type="button" id="reset">Clear everything</button></div>
+<p id="status" role="status"></p>
+<pre id="out" tabindex="0" aria-label="Your reply message"></pre>
+</main>
+
+<script>
+(function(){
+var KEY='storefront-review-q3-v1';
+var cards=[].slice.call(document.querySelectorAll('section[data-id]'));
+var who=document.getElementById('who'),cap=document.getElementById('cap'),out=document.getElementById('out'),
+    status=document.getElementById('status'),progress=document.getElementById('progress');
+
+cards.forEach(function(c){
+  var id=c.dataset.id;
+  c.querySelectorAll('input[type=radio]').forEach(function(r,i){r.value=String(i);});
+  var clear=document.createElement('button');
+  clear.type='button';clear.className='clear';clear.textContent='Clear answer';
+  clear.setAttribute('aria-label','Clear answer to #'+id);
+  clear.onclick=function(){c.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;});update();};
+  c.querySelector('fieldset').appendChild(clear);
+  var l=document.createElement('label');
+  l.className='field';l.textContent='Notes on #'+id+' (optional)';
+  var t=document.createElement('textarea');t.id='note'+id;t.rows=2;
+  l.appendChild(t);c.appendChild(l);
+});
+
+function quote(s){return s.trim().split(/\r\n|\r|\n/).map(function(x){return '     > '+x;}).join('\n');}
+
+function build(){
+  var done=[],talk=[],open=[],missing=[],answered=0;
+  cards.forEach(function(c){
+    var id=c.dataset.id,r=c.querySelector('input:checked'),note=document.getElementById('note'+id).value.trim();
+    var head='#'+id+' '+c.dataset.title, lines=[head], bucket;
+    if(!r){bucket=open;missing.push('#'+id);lines.push('   No answer given.');}
+    else if(r.hasAttribute('data-discuss')){bucket=talk;answered++;lines.push('   Wants to discuss before deciding.');}
+    else{bucket=done;answered++;lines.push('   Decision: '+r.dataset.say);if(r.dataset.then)lines.push('   Context: '+r.dataset.then);}
+    if(id==='31'){
+      var v=cap.value.trim().replace(/\s+/g,' ');
+      if(v)lines.push('   Row cap (as typed): '+v);
+      else if(r&&r.value==='0')lines.push('   Row cap: not decided. Ask before settling on one (the backlog floated 10k).');
+    }
+    if(note)lines.push('   Reviewer\'s note:\n'+quote(note));
+    bucket.push(lines.join('\n'));
+  });
+  var name=who.value.trim();
+  var m=['Storefront backlog review (Q3): answers to 7 open questions',
+    'Reviewer: '+(name||'(name not given)'),
+    'Date: '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),
+    'Answered: '+answered+' of '+cards.length,
+    '',
+    'Please act on the items under DECIDED, taking the reviewer\'s notes into account. Do not act on anything under TO DISCUSS or NOT ANSWERED; list those back as still open. If a note conflicts with its decision or adds a condition you cannot meet, ask first.'];
+  function add(title,list){if(list.length)m.push('',title+' ('+list.length+')','',list.join('\n\n'));}
+  add('DECIDED',done);add('TO DISCUSS',talk);add('NOT ANSWERED',open);
+  return {text:m.join('\n'),answered:answered,missing:missing};
+}
+
+function save(){
+  var d={who:who.value,cap:cap.value,q:{}};
+  cards.forEach(function(c){
+    var id=c.dataset.id,r=c.querySelector('input:checked');
+    d.q[id]={a:r?r.value:null,n:document.getElementById('note'+id).value};
+  });
+  try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}
+}
+function load(){
+  try{
+    var d=JSON.parse(localStorage.getItem(KEY));if(!d)return;
+    who.value=d.who||'';cap.value=d.cap||'';
+    cards.forEach(function(c){
+      var id=c.dataset.id,s=d.q[id];if(!s)return;
+      document.getElementById('note'+id).value=s.n||'';
+      c.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=r.value===s.a;});
+    });
+  }catch(e){}
+}
+function render(){
+  var b=build();
+  out.textContent=b.text;
+  progress.textContent=b.answered+' of '+cards.length+' answered.'+(b.missing.length?' Still open: '+b.missing.join(', ')+'. You can copy anyway.':'');
+}
+var copied=false;
+function update(){
+  render();save();
+  if(copied){status.textContent='Your answers changed. Copy again before sending.';copied=false;}
+  else status.textContent='';
+}
+document.addEventListener('input',update);
+
+function ok(){copied=true;status.textContent='Copied. Now paste it into a message and send it back.';}
+function fallback(text){
+  var t=document.createElement('textarea');
+  t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.top='0';t.style.opacity='0';
+  document.body.appendChild(t);t.select();
+  var done=false;try{done=document.execCommand('copy');}catch(e){}
+  t.remove();
+  if(done){ok();return;}
+  var range=document.createRange();range.selectNodeContents(out);
+  var sel=getSelection();sel.removeAllRanges();sel.addRange(range);
+  out.focus();
+  status.textContent='Automatic copy did not work. The message below is selected: copy it by hand, then send it back.';
+}
+document.getElementById('copy').onclick=function(){
+  var text=build().text;
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,function(){fallback(text);});
+  else fallback(text);
+};
+document.getElementById('reset').onclick=function(){
+  if(!confirm('Clear all answers and notes?'))return;
+  who.value='';cap.value='';
+  document.querySelectorAll('textarea').forEach(function(t){t.value='';});
+  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;});
+  update();
+};
+load();render();
+})();
+</script>
+</body>
+</html>

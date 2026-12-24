@@ -1,0 +1,260 @@
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+
+===== MESSAGE 1: five picks, four notes =====
+TOOL LIBRARY: SPRING DECISIONS
+Reply from the volunteers' chair. 5 of 7 answered.
+
+How to act on this:
+- Act only on the answers below, taking any note into account.
+- "Talk it over" means do not act yet; list it for discussion.
+- "NOT ANSWERED" means no decision. It is not agreement.
+- Read "Check before acting" near the end first.
+
+== Needs your decision ==
+
+T4 · Saturday opening: move to mornings or stay with afternoons?
+  Context: two other questions wait for this
+  Answer: Move to mornings
+  Note: She said "ship it" & <b>go</b>
+    second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+T11 · Late returns: start charging a fee?
+  Context: policy
+  Answer: Reminders only
+  Note: plain "quoted" note
+    
+      indented third line
+
+T20 · Insurance: which cover for the ladders?
+  Context: renewal due 14 February
+  Answer: Talk it over
+  Note: `code` 🧁
+
+== Probably finished ==
+
+T6 · Label every drill battery
+  Context: done in the stocktake
+  Answer: Mark as finished
+
+T13 · Write a sign-out sheet for groups
+  Context: replaced
+  Answer: NOT ANSWERED
+
+== Could start next month ==
+
+T9 · Evening repair class
+  Context: needs a room and a tutor
+  Answer: Start it
+  Note: 12 at most
+
+T15 · Photograph every tool for the website
+  Context: about two weekends
+  Answer: NOT ANSWERED
+
+== Not answered ==
+T13, T15
+
+== Check before acting ==
+- T9: no largest group size was given. Ask before setting one (12 was only a suggestion).
+
+End of reply.
+===== end =====
+
+===== MESSAGE 2: plus a note on T15 with no pick =====
+TOOL LIBRARY: SPRING DECISIONS
+Reply from the volunteers' chair. 5 of 7 answered.
+
+How to act on this:
+- Act only on the answers below, taking any note into account.
+- "Talk it over" means do not act yet; list it for discussion.
+- "NOT ANSWERED" means no decision. It is not agreement.
+- Read "Check before acting" near the end first.
+
+== Needs your decision ==
+
+T4 · Saturday opening: move to mornings or stay with afternoons?
+  Context: two other questions wait for this
+  Answer: Move to mornings
+  Note: She said "ship it" & <b>go</b>
+    second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+T11 · Late returns: start charging a fee?
+  Context: policy
+  Answer: Reminders only
+  Note: plain "quoted" note
+    
+      indented third line
+
+T20 · Insurance: which cover for the ladders?
+  Context: renewal due 14 February
+  Answer: Talk it over
+  Note: `code` 🧁
+
+== Probably finished ==
+
+T6 · Label every drill battery
+  Context: done in the stocktake
+  Answer: Mark as finished
+
+T13 · Write a sign-out sheet for groups
+  Context: replaced
+  Answer: NOT ANSWERED
+
+== Could start next month ==
+
+T9 · Evening repair class
+  Context: needs a room and a tutor
+  Answer: Start it
+  Note: 12 at most
+
+T15 · Photograph every tool for the website
+  Context: about two weekends
+  Answer: NOT ANSWERED
+  Note: maybe after Easter
+
+== Not answered ==
+T13, T15
+
+== Check before acting ==
+- T9: no largest group size was given. Ask before setting one (12 was only a suggestion).
+
+End of reply.
+===== end =====
+script in a note ran: false
+
+===== MESSAGE 3: after reload =====
+TOOL LIBRARY: SPRING DECISIONS
+Reply from the volunteers' chair. 5 of 7 answered.
+
+How to act on this:
+- Act only on the answers below, taking any note into account.
+- "Talk it over" means do not act yet; list it for discussion.
+- "NOT ANSWERED" means no decision. It is not agreement.
+- Read "Check before acting" near the end first.
+
+== Needs your decision ==
+
+T4 · Saturday opening: move to mornings or stay with afternoons?
+  Context: two other questions wait for this
+  Answer: Move to mornings
+  Note: She said "ship it" & <b>go</b>
+    second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+T11 · Late returns: start charging a fee?
+  Context: policy
+  Answer: Reminders only
+  Note: plain "quoted" note
+    
+      indented third line
+
+T20 · Insurance: which cover for the ladders?
+  Context: renewal due 14 February
+  Answer: Talk it over
+  Note: `code` 🧁
+
+== Probably finished ==
+
+T6 · Label every drill battery
+  Context: done in the stocktake
+  Answer: Mark as finished
+
+T13 · Write a sign-out sheet for groups
+  Context: replaced
+  Answer: NOT ANSWERED
+
+== Could start next month ==
+
+T9 · Evening repair class
+  Context: needs a room and a tutor
+  Answer: Start it
+  Note: 12 at most
+
+T15 · Photograph every tool for the website
+  Context: about two weekends
+  Answer: NOT ANSWERED
+  Note: maybe after Easter
+
+== Not answered ==
+T13, T15
+
+== Check before acting ==
+- T9: no largest group size was given. Ask before setting one (12 was only a suggestion).
+
+End of reply.
+===== end =====
+message unchanged by reload: true
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+blocked copy: page text now says: [
+  'Seven questions left over from the winter stocktake. Pick an answer for each and add a note if you like. It is fine to skip any. When you have finished, press Copy my answers at the bottom and send that message back to the person who sent you this file.',
+  'Copy my answers',
+  'Copying did not work here. The message below is selected: copy it yourself (Ctrl+C, Cmd+C, or press and hold, then Copy).'
+]
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+phone width: page is 390 px wide in a 390px window
+keyboard: first answer control reached by Tab: <input type="radio" name="T4" value="Move to mornings">
+
+===== MESSAGE 4: one pick made with the keyboard only =====
+TOOL LIBRARY: SPRING DECISIONS
+Reply from the volunteers' chair. 1 of 7 answered.
+
+How to act on this:
+- Act only on the answers below, taking any note into account.
+- "Talk it over" means do not act yet; list it for discussion.
+- "NOT ANSWERED" means no decision. It is not agreement.
+
+== Needs your decision ==
+
+T4 · Saturday opening: move to mornings or stay with afternoons?
+  Context: two other questions wait for this
+  Answer: Move to mornings
+
+T11 · Late returns: start charging a fee?
+  Context: policy
+  Answer: NOT ANSWERED
+
+T20 · Insurance: which cover for the ladders?
+  Context: renewal due 14 February
+  Answer: NOT ANSWERED
+
+== Probably finished ==
+
+T6 · Label every drill battery
+  Context: done in the stocktake
+  Answer: NOT ANSWERED
+
+T13 · Write a sign-out sheet for groups
+  Context: replaced
+  Answer: NOT ANSWERED
+
+== Could start next month ==
+
+T9 · Evening repair class
+  Context: needs a room and a tutor
+  Answer: NOT ANSWERED
+
+T15 · Photograph every tool for the website
+  Context: about two weekends
+  Answer: NOT ANSWERED
+
+== Not answered ==
+T11, T20, T6, T13, T9, T15
+
+End of reply.
+===== end =====
+
+problems (errors, outside requests, dialogs): []

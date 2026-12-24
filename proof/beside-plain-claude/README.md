@@ -19,7 +19,7 @@ One script opened both from disk at phone and desktop width, answered five of th
 | No sideways scrolling, console errors or outside requests; works by keyboard | yes | yes |
 
 **The plain page was better on the point that matters most: it said what had not been answered.**
-Version 2.3.0 fixes the first three rows, with tests. The comparison has not been run again since.
+Version 2.3.0 fixes the first three rows, with tests. It was [run again with fresh pages](../with-and-without/) on two models.
 The fourth row stays: the message points to a file for the background instead.
 
 What promptback adds is that the page is the same every time, and tested. The plain page is a new program on each request.

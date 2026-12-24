@@ -1,0 +1,143 @@
+note boxes found for questions: 18 42 57 23 36 31 44
+  pick #18 Delete / unlink legacy: clicked
+  pick #23 Close: clicked
+  pick #31 Go: clicked
+  pick #42 Extend the test 2 weeks: clicked
+  pick #57 Discuss: clicked
+
+===== MESSAGE 1: five picks, four notes =====
+Feedback on Q3 storefront backlog. Apply these decisions:
+
+- [DELETE] #18 — Legacy checkout: delete or keep?
+  chose: 🗑 Delete / unlink legacy (makes #21, #25 and #29 moot; say in the note if you mean delete or only unlink)
+  note: She said "ship it" & <b>go</b>
+    second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+- [EXTEND] #42 — Checkout A/B test: ship variant B?
+  chose: ⏳ Extend the test 2 weeks
+  note: plain "quoted" note
+    
+      indented third line
+- [CLOSE] #23 — Redesign the settings page
+  chose: ✅ Close
+- [GO] #31 — Order-history CSV export endpoint
+  chose: 🚀 Go (half-day build; the row cap is whatever the note says, and still open if it says nothing)
+  note: cap at 10k
+
+To discuss. Do not act on these yet:
+- [ASK] #57 — Search vendor renewal: renew, renegotiate, or replace?
+  chose: 💬 Discuss
+  note: `code` 🧁
+
+Not answered. Do not assume an answer:
+- #36 — Cart badge count races on slow connections
+- #44 — Sharable wishlist links
+
+Read each note before acting: it may add a condition or change what the pick means.
+===== end =====
+
+===== MESSAGE 2: plus a note on #44 with no pick =====
+Feedback on Q3 storefront backlog. Apply these decisions:
+
+- [DELETE] #18 — Legacy checkout: delete or keep?
+  chose: 🗑 Delete / unlink legacy (makes #21, #25 and #29 moot; say in the note if you mean delete or only unlink)
+  note: She said "ship it" & <b>go</b>
+    second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+- [EXTEND] #42 — Checkout A/B test: ship variant B?
+  chose: ⏳ Extend the test 2 weeks
+  note: plain "quoted" note
+    
+      indented third line
+- [CLOSE] #23 — Redesign the settings page
+  chose: ✅ Close
+- [GO] #31 — Order-history CSV export endpoint
+  chose: 🚀 Go (half-day build; the row cap is whatever the note says, and still open if it says nothing)
+  note: cap at 10k
+
+To discuss. Do not act on these yet:
+- [ASK] #57 — Search vendor renewal: renew, renegotiate, or replace?
+  chose: 💬 Discuss
+  note: `code` 🧁
+
+A note but no decision. Do not assume one:
+- [note] #44 — Sharable wishlist links
+  note: maybe after the holidays
+
+Not answered. Do not assume an answer:
+- #36 — Cart badge count races on slow connections
+
+Read each note before acting: it may add a condition or change what the pick means.
+===== end =====
+script in a note ran: false
+
+===== MESSAGE 3: after reload =====
+Feedback on Q3 storefront backlog. Apply these decisions:
+
+- [DELETE] #18 — Legacy checkout: delete or keep?
+  chose: 🗑 Delete / unlink legacy (makes #21, #25 and #29 moot; say in the note if you mean delete or only unlink)
+  note: She said "ship it" & <b>go</b>
+    second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+- [EXTEND] #42 — Checkout A/B test: ship variant B?
+  chose: ⏳ Extend the test 2 weeks
+  note: plain "quoted" note
+    
+      indented third line
+- [CLOSE] #23 — Redesign the settings page
+  chose: ✅ Close
+- [GO] #31 — Order-history CSV export endpoint
+  chose: 🚀 Go (half-day build; the row cap is whatever the note says, and still open if it says nothing)
+  note: cap at 10k
+
+To discuss. Do not act on these yet:
+- [ASK] #57 — Search vendor renewal: renew, renegotiate, or replace?
+  chose: 💬 Discuss
+  note: `code` 🧁
+
+A note but no decision. Do not assume one:
+- [note] #44 — Sharable wishlist links
+  note: maybe after the holidays
+
+Not answered. Do not assume an answer:
+- #36 — Cart badge count races on slow connections
+
+Read each note before acting: it may add a condition or change what the pick means.
+===== end =====
+message unchanged by reload: true
+note boxes found for questions: 18 42 57 23 36 31 44
+  pick #18 Delete / unlink legacy: clicked
+  pick #23 Close: clicked
+  pick #31 Go: clicked
+  pick #42 Extend the test 2 weeks: clicked
+  pick #57 Discuss: clicked
+blocked copy: page text now says: [
+  'Pick an answer (click it again to undo) and add a note if you like. Your picks are saved in this browser. When you are done, press Copy my answers and paste the text into your reply.',
+  'Copying was blocked. Select all of the text below, copy it, and paste it into your reply.',
+  '📋 Copy my answers',
+  'Copied ✓ Paste it into your reply.'
+]
+note boxes found for questions: 18 42 57 23 36 31 44
+  pick #18 Delete / unlink legacy: clicked
+  pick #23 Close: clicked
+  pick #31 Go: clicked
+  pick #42 Extend the test 2 weeks: clicked
+  pick #57 Discuss: clicked
+phone width: page is 390 px wide in a 390px window
+keyboard: first answer control reached by Tab: <button class="chip" type="button" data-v="delete" aria-pressed="false">🗑 Delete / unlink
+
+===== MESSAGE 4: one pick made with the keyboard only =====
+Feedback on Q3 storefront backlog. Apply these decisions:
+
+- [DELETE] #18 — Legacy checkout: delete or keep?
+  chose: 🗑 Delete / unlink legacy (makes #21, #25 and #29 moot; say in the note if you mean delete or only unlink)
+
+Not answered. Do not assume an answer:
+- #42 — Checkout A/B test: ship variant B?
+- #57 — Search vendor renewal: renew, renegotiate, or replace?
+- #23 — Redesign the settings page
+- #36 — Cart badge count races on slow connections
+- #31 — Order-history CSV export endpoint
+- #44 — Sharable wishlist links
+
+Read each note before acting: it may add a condition or change what the pick means.
+===== end =====
+
+problems (errors, outside requests, dialogs): []

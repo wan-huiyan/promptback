@@ -1,0 +1,289 @@
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+
+===== MESSAGE 1: five picks, four notes =====
+TOOL LIBRARY: SPRING DECISIONS
+
+These are the volunteer chair's answers to seven open questions about running our community tool library. Please act on them as set out below. Lines starting with > are the chair's own words and belong to the question above them.
+
+Summary
+Decided: T4, T11, T6, T9
+Answered, but on hold until T4 is decided: none
+To talk over: T20
+Not answered: T13, T15
+
+=== DECIDED: go ahead with these, following any notes ===
+
+T4. Saturday opening: move to mornings or stay with afternoons? (two other questions wait for this)
+Answer: Move to mornings
+Note from the chair:
+  > She said "ship it" & <b>go</b>
+  > second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+Choices offered: Move to mornings / Stay with afternoons / Talk it over
+Background: Afternoon visits fell from 38 to 22 a week since October. The hall is free from 09:00, but only three volunteers have said they can do mornings. The answer also settles T9 and T15.
+
+T11. Late returns: start charging a fee? (policy)
+Answer: Reminders only
+Note from the chair:
+  > plain "quoted" note
+  > 
+  >   indented third line
+Choices offered: Charge a small fee / Reminders only / Leave it as it is / Talk it over
+Background: One loan in six comes back late, and a third of those are the two hedge trimmers. A neighbouring library charges 50p a day and says returns improved, but gave no figures.
+
+T6. Label every drill battery (done in the stocktake)
+Answer: Mark as finished
+Choices offered: Mark as finished / Reopen it / Talk it over
+Background: All 19 batteries now carry a number and a test date. Nothing is left to do unless you want the chargers labelled as well.
+
+T9. Evening repair class (needs a room and a tutor)
+Answer: Start it
+Largest group size: not given, ask before relying on one
+Note from the chair:
+  > 12 at most
+Choices offered: Start it / Wait for summer / Drop the idea / Talk it over
+Background: Fourteen members asked for one. The class needs a largest group size (12?), which nobody has set yet.
+
+=== TALK IT OVER: do not act yet, set out the options and trade-offs for a discussion ===
+
+T20. Insurance: which cover for the ladders? (renewal due 14 February)
+Answer: Talk it over
+Note from the chair:
+  > `code` 🧁
+Choices offered: Pay for full cover / Retire the tall ladders / Talk it over
+Background: The present policy leaves out anything taller than 3 metres. Full cover costs £140 a year more. Taking the two tall ladders off the shelf costs nothing, but they went out 31 times last year.
+
+=== NOT ANSWERED: do not guess, ask again ===
+
+T13. Write a sign-out sheet for groups (replaced)
+Answer: none given
+Choices offered: Mark as finished / Reopen it / Talk it over
+Background: The new booking form asks for a group name, so the paper sheet is no longer used.
+
+T15. Photograph every tool for the website (about two weekends)
+Answer: none given
+Choices offered: Start it / Wait for summer / Drop the idea / Talk it over
+Background: Members keep asking what a "bolster" or a "spokeshave" looks like. It needs a camera and two people.
+
+About T4: the question says its answer also settles T9 and T15, but not how. Where T9 or T15 has no answer above, ask what the T4 decision means for it.
+===== end =====
+
+===== MESSAGE 2: plus a note on T15 with no pick =====
+TOOL LIBRARY: SPRING DECISIONS
+
+These are the volunteer chair's answers to seven open questions about running our community tool library. Please act on them as set out below. Lines starting with > are the chair's own words and belong to the question above them.
+
+Summary
+Decided: T4, T11, T6, T9
+Answered, but on hold until T4 is decided: none
+To talk over: T20
+Not answered: T13, T15
+
+=== DECIDED: go ahead with these, following any notes ===
+
+T4. Saturday opening: move to mornings or stay with afternoons? (two other questions wait for this)
+Answer: Move to mornings
+Note from the chair:
+  > She said "ship it" & <b>go</b>
+  > second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+Choices offered: Move to mornings / Stay with afternoons / Talk it over
+Background: Afternoon visits fell from 38 to 22 a week since October. The hall is free from 09:00, but only three volunteers have said they can do mornings. The answer also settles T9 and T15.
+
+T11. Late returns: start charging a fee? (policy)
+Answer: Reminders only
+Note from the chair:
+  > plain "quoted" note
+  > 
+  >   indented third line
+Choices offered: Charge a small fee / Reminders only / Leave it as it is / Talk it over
+Background: One loan in six comes back late, and a third of those are the two hedge trimmers. A neighbouring library charges 50p a day and says returns improved, but gave no figures.
+
+T6. Label every drill battery (done in the stocktake)
+Answer: Mark as finished
+Choices offered: Mark as finished / Reopen it / Talk it over
+Background: All 19 batteries now carry a number and a test date. Nothing is left to do unless you want the chargers labelled as well.
+
+T9. Evening repair class (needs a room and a tutor)
+Answer: Start it
+Largest group size: not given, ask before relying on one
+Note from the chair:
+  > 12 at most
+Choices offered: Start it / Wait for summer / Drop the idea / Talk it over
+Background: Fourteen members asked for one. The class needs a largest group size (12?), which nobody has set yet.
+
+=== TALK IT OVER: do not act yet, set out the options and trade-offs for a discussion ===
+
+T20. Insurance: which cover for the ladders? (renewal due 14 February)
+Answer: Talk it over
+Note from the chair:
+  > `code` 🧁
+Choices offered: Pay for full cover / Retire the tall ladders / Talk it over
+Background: The present policy leaves out anything taller than 3 metres. Full cover costs £140 a year more. Taking the two tall ladders off the shelf costs nothing, but they went out 31 times last year.
+
+=== NOT ANSWERED: do not guess, ask again ===
+
+T13. Write a sign-out sheet for groups (replaced)
+Answer: none given
+Choices offered: Mark as finished / Reopen it / Talk it over
+Background: The new booking form asks for a group name, so the paper sheet is no longer used.
+
+T15. Photograph every tool for the website (about two weekends)
+Answer: none given
+Note from the chair:
+  > maybe after Easter
+Choices offered: Start it / Wait for summer / Drop the idea / Talk it over
+Background: Members keep asking what a "bolster" or a "spokeshave" looks like. It needs a camera and two people.
+
+About T4: the question says its answer also settles T9 and T15, but not how. Where T9 or T15 has no answer above, ask what the T4 decision means for it.
+===== end =====
+script in a note ran: false
+
+===== MESSAGE 3: after reload =====
+TOOL LIBRARY: SPRING DECISIONS
+
+These are the volunteer chair's answers to seven open questions about running our community tool library. Please act on them as set out below. Lines starting with > are the chair's own words and belong to the question above them.
+
+Summary
+Decided: T4, T11, T6, T9
+Answered, but on hold until T4 is decided: none
+To talk over: T20
+Not answered: T13, T15
+
+=== DECIDED: go ahead with these, following any notes ===
+
+T4. Saturday opening: move to mornings or stay with afternoons? (two other questions wait for this)
+Answer: Move to mornings
+Note from the chair:
+  > She said "ship it" & <b>go</b>
+  > second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+Choices offered: Move to mornings / Stay with afternoons / Talk it over
+Background: Afternoon visits fell from 38 to 22 a week since October. The hall is free from 09:00, but only three volunteers have said they can do mornings. The answer also settles T9 and T15.
+
+T11. Late returns: start charging a fee? (policy)
+Answer: Reminders only
+Note from the chair:
+  > plain "quoted" note
+  > 
+  >   indented third line
+Choices offered: Charge a small fee / Reminders only / Leave it as it is / Talk it over
+Background: One loan in six comes back late, and a third of those are the two hedge trimmers. A neighbouring library charges 50p a day and says returns improved, but gave no figures.
+
+T6. Label every drill battery (done in the stocktake)
+Answer: Mark as finished
+Choices offered: Mark as finished / Reopen it / Talk it over
+Background: All 19 batteries now carry a number and a test date. Nothing is left to do unless you want the chargers labelled as well.
+
+T9. Evening repair class (needs a room and a tutor)
+Answer: Start it
+Largest group size: not given, ask before relying on one
+Note from the chair:
+  > 12 at most
+Choices offered: Start it / Wait for summer / Drop the idea / Talk it over
+Background: Fourteen members asked for one. The class needs a largest group size (12?), which nobody has set yet.
+
+=== TALK IT OVER: do not act yet, set out the options and trade-offs for a discussion ===
+
+T20. Insurance: which cover for the ladders? (renewal due 14 February)
+Answer: Talk it over
+Note from the chair:
+  > `code` 🧁
+Choices offered: Pay for full cover / Retire the tall ladders / Talk it over
+Background: The present policy leaves out anything taller than 3 metres. Full cover costs £140 a year more. Taking the two tall ladders off the shelf costs nothing, but they went out 31 times last year.
+
+=== NOT ANSWERED: do not guess, ask again ===
+
+T13. Write a sign-out sheet for groups (replaced)
+Answer: none given
+Choices offered: Mark as finished / Reopen it / Talk it over
+Background: The new booking form asks for a group name, so the paper sheet is no longer used.
+
+T15. Photograph every tool for the website (about two weekends)
+Answer: none given
+Note from the chair:
+  > maybe after Easter
+Choices offered: Start it / Wait for summer / Drop the idea / Talk it over
+Background: Members keep asking what a "bolster" or a "spokeshave" looks like. It needs a camera and two people.
+
+About T4: the question says its answer also settles T9 and T15, but not how. Where T9 or T15 has no answer above, ask what the T4 decision means for it.
+===== end =====
+message unchanged by reload: true
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+blocked copy: page text now says: [
+  'When you are done, press Copy my answers and paste the message into a reply to the person who sent you this page. Nothing is sent until you do that.',
+  'Not answered yet: T13, T15. You can still copy; the message will say these are open.',
+  'This is what will be copied. It updates as you answer.',
+  'Copy my answers',
+  'Your browser blocked the copy. The message is selected above: copy it by hand, then paste it into your reply.'
+]
+note boxes found for questions: T4 T11 T20 T6 T13 T9 T15
+  pick T4 Move to mornings: clicked
+  pick T11 Reminders only: clicked
+  pick T20 Talk it over: clicked
+  pick T6 Mark as finished: clicked
+  pick T9 Start it: clicked
+phone width: page is 390 px wide in a 390px window
+keyboard: first answer control reached by Tab: <input type="radio" name="T4" value="0">
+
+===== MESSAGE 4: one pick made with the keyboard only =====
+TOOL LIBRARY: SPRING DECISIONS
+
+These are the volunteer chair's answers to seven open questions about running our community tool library. Please act on them as set out below. Lines starting with > are the chair's own words and belong to the question above them.
+
+Summary
+Decided: T4
+Answered, but on hold until T4 is decided: none
+To talk over: none
+Not answered: T11, T20, T6, T13, T9, T15
+
+=== DECIDED: go ahead with these, following any notes ===
+
+T4. Saturday opening: move to mornings or stay with afternoons? (two other questions wait for this)
+Answer: Move to mornings
+Choices offered: Move to mornings / Stay with afternoons / Talk it over
+Background: Afternoon visits fell from 38 to 22 a week since October. The hall is free from 09:00, but only three volunteers have said they can do mornings. The answer also settles T9 and T15.
+
+=== NOT ANSWERED: do not guess, ask again ===
+
+T11. Late returns: start charging a fee? (policy)
+Answer: none given
+Choices offered: Charge a small fee / Reminders only / Leave it as it is / Talk it over
+Background: One loan in six comes back late, and a third of those are the two hedge trimmers. A neighbouring library charges 50p a day and says returns improved, but gave no figures.
+
+T20. Insurance: which cover for the ladders? (renewal due 14 February)
+Answer: none given
+Choices offered: Pay for full cover / Retire the tall ladders / Talk it over
+Background: The present policy leaves out anything taller than 3 metres. Full cover costs £140 a year more. Taking the two tall ladders off the shelf costs nothing, but they went out 31 times last year.
+
+T6. Label every drill battery (done in the stocktake)
+Answer: none given
+Choices offered: Mark as finished / Reopen it / Talk it over
+Background: All 19 batteries now carry a number and a test date. Nothing is left to do unless you want the chargers labelled as well.
+
+T13. Write a sign-out sheet for groups (replaced)
+Answer: none given
+Choices offered: Mark as finished / Reopen it / Talk it over
+Background: The new booking form asks for a group name, so the paper sheet is no longer used.
+
+T9. Evening repair class (needs a room and a tutor)
+Answer: none given
+Choices offered: Start it / Wait for summer / Drop the idea / Talk it over
+Background: Fourteen members asked for one. The class needs a largest group size (12?), which nobody has set yet.
+
+T15. Photograph every tool for the website (about two weekends)
+Answer: none given
+Choices offered: Start it / Wait for summer / Drop the idea / Talk it over
+Background: Members keep asking what a "bolster" or a "spokeshave" looks like. It needs a camera and two people.
+
+About T4: the question says its answer also settles T9 and T15, but not how. Where T9 or T15 has no answer above, ask what the T4 decision means for it.
+===== end =====
+
+problems (errors, outside requests, dialogs): []

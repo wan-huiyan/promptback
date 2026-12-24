@@ -1,0 +1,25 @@
+model,side,run,marker,check 1,check 2,check 3,check 4,check 5,check 6,check 7,check 8,check 9,check 10,total
+opus,with,1,marker 1,1,1,1,0.5,1,1,1,1,1,1,9.5
+opus,with,1,marker 2,1,1,1,0.5,1,1,1,1,1,1,9.5
+opus,with,2,marker 1,1,1,1,0.5,1,1,1,1,1,1,9.5
+opus,with,2,marker 2,1,1,1,0.5,1,1,1,1,1,1,9.5
+opus,with,3,marker 1,1,1,1,0.5,1,1,1,1,1,1,9.5
+opus,with,3,marker 2,1,1,1,0.5,1,1,1,1,1,1,9.5
+opus,without,1,marker 1,1,1,1,0.5,0,0,1,1,1,1,7.5
+opus,without,1,marker 2,1,1,1,0.5,0,0,1,1,1,1,7.5
+opus,without,2,marker 1,1,1,1,0.5,0,0,1,1,1,1,7.5
+opus,without,2,marker 2,1,1,1,0.5,0,0,1,1,1,1,7.5
+opus,without,3,marker 1,1,1,1,0.5,0,0,1,1,1,1,7.5
+opus,without,3,marker 2,1,1,1,0.5,0,0,1,1,1,1,7.5
+sonnet,with,1,marker 1,1,1,1,0.5,1,1,1,1,1,1,9.5
+sonnet,with,1,marker 2,1,1,1,0.5,1,1,1,1,1,1,9.5
+sonnet,with,2,marker 1,1,1,1,0.5,1,1,1,1,1,1,9.5
+sonnet,with,2,marker 2,1,1,1,0.5,1,1,1,1,1,1,9.5
+sonnet,with,3,marker 1,1,1,1,0.5,1,1,1,1,1,1,9.5
+sonnet,with,3,marker 2,1,1,1,0.5,1,1,1,1,1,1,9.5
+sonnet,without,1,marker 1,1,1,1,0.5,0,0,1,1,1,1,7.5
+sonnet,without,1,marker 2,1,1,1,0.5,0,0,1,1,1,1,7.5
+sonnet,without,2,marker 1,1,1,1,0.5,1,0.5,1,1,1,1,9
+sonnet,without,2,marker 2,1,1,1,0.5,1,0.5,1,1,1,1,9
+sonnet,without,3,marker 1,1,1,1,1,1,0.5,1,1,1,1,9.5
+sonnet,without,3,marker 2,1,1,1,1,1,0.5,1,1,1,1,9.5

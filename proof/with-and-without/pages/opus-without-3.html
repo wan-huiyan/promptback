@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tool library: spring decisions</title>
+<style>
+:root{color-scheme:light dark;--bg:#e9eeea;--card:#fff;--ink:#17241f;--soft:#50615a;--line:#c3cec8;--edge:#7b8b83;--green:#17573f;--on:#fff;--pick:#dcefe4;--tag:#f6cf4b;--tagink:#2b2200}
+@media(prefers-color-scheme:dark){:root{--bg:#121a17;--card:#1b2621;--ink:#e8efeb;--soft:#a7b7af;--line:#34433c;--edge:#74867d;--green:#8bd6b1;--on:#0d2419;--pick:#21402f;--tag:#e3bb3a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding:20px 0 150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif;padding-bottom:130px}
+main{max-width:720px;margin:0 auto;padding:44px 18px 20px}
+h1{font-size:clamp(2rem,7vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:1.4rem;margin:52px 0 14px}
+h3{font-size:1.2rem;line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}
+.intro{max-width:58ch}
+.saved{color:var(--soft);font-size:.94rem;margin-top:10px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;margin:0 0 16px}
+.head{display:flex;gap:14px;align-items:flex-start}
+.tag{flex:none;background:var(--tag);color:var(--tagink);font-weight:700;font-size:.9rem;line-height:1;padding:7px 10px 7px 22px;border-radius:14px 4px 4px 14px;position:relative;margin-top:1px}
+.tag:before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--card)}
+.when{color:var(--soft);font-size:.95rem;margin-top:3px}
+.facts{margin:14px 0 0;max-width:62ch}
+.dep{margin-top:12px;padding-top:12px;border-top:1px dashed var(--edge);font-size:.96rem}
+a{color:var(--green)}
+fieldset{border:0;margin:18px 0 0;padding:0;min-width:0}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 13px;border:1px solid var(--edge);border-radius:8px;cursor:pointer;line-height:1.3}
+.opt:hover{border-color:var(--green)}
+.opt:has(:checked){background:var(--pick);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);font-weight:600}
+.opt input{accent-color:var(--green);width:18px;height:18px;margin:0;flex:none}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.field{display:block;margin-top:16px;font-size:.96rem;font-weight:600}
+.field span{font-weight:400;color:var(--soft)}
+.field input,.field textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;font-weight:400;color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:10px 12px}
+.field textarea{resize:vertical;min-height:52px}
+.field.short input{max-width:180px}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+.link{background:none;border:0;color:var(--green);text-decoration:underline;padding:10px 0 0;font-size:.94rem}
+#msg{width:100%;height:340px;margin-top:14px;padding:14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:8px}
+.bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--edge);padding:10px 18px calc(10px + env(safe-area-inset-bottom))}
+.in{max-width:684px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.jump{display:flex;gap:5px}
+.jump a{min-width:40px;height:36px;display:grid;place-items:center;border:1px solid var(--edge);border-radius:6px;color:var(--ink);text-decoration:none;font-size:.85rem;font-weight:600}
+.jump a.done{background:var(--green);border-color:var(--green);color:var(--on)}
+#copy{margin-left:auto;background:var(--green);color:var(--on);border:0;border-radius:8px;min-height:46px;padding:0 20px;font-weight:700}
+#status{flex-basis:100%;font-size:.92rem;color:var(--soft)}
+@media(max-width:560px){main{padding-top:30px}.q{padding:18px 15px}.opts{grid-template-columns:1fr}.jump{width:100%}.jump a{flex:1;min-width:0}#status{flex:1 1 0}#copy{order:3}body{padding-bottom:150px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Tool library: spring decisions</h1>
+<p class="intro">Seven questions are left over from the winter stocktake. Pick an answer for each and add a note where you want to. Then press <b>Copy my answers</b> and paste the message into an email or chat to the person who sent you this.</p>
+<p class="saved" id="saved"></p>
+<p id="nojs"><br><b>The questions are not showing because this is only a preview.</b> Save the file, then open it in a web browser such as Chrome, Safari or Edge.</p>
+<div id="list"></div>
+<section id="end" hidden>
+<h2>Your message</h2>
+<p>This is what gets copied. It updates as you answer, and nothing is sent until you send it yourself.</p>
+<label class="field" for="name">Your name <span>(optional)</span><input id="name" autocomplete="name"></label>
+<textarea id="msg" readonly aria-label="Message to send back"></textarea>
+<button class="link" id="reset" type="button">Clear all my answers</button>
+</section>
+</main>
+<div class="bar" id="bar" hidden><div class="in">
+<nav class="jump" id="jump" aria-label="Go to a question"></nav>
+<button id="copy" type="button">Copy my answers</button>
+<div id="status" role="status"></div>
+</div></div>
+<script>
+const TALK=['🗣','Talk it over'],FIN=[['☑️','Mark as finished'],['↩️','Reopen it'],TALK],GO=[['🔨','Start it'],['🕰','Wait for summer'],['🚮','Drop the idea'],TALK];
+const Q=[
+{sec:'Needs your decision',id:'T4',t:'Saturday opening: move to mornings or stay with afternoons?',w:'Two other questions wait for this',f:'Afternoon visits fell from 38 to 22 a week since October. The hall is free from 09:00, but only three volunteers have said they can do mornings.',settles:1,c:[['🌅','Move to mornings'],['🌇','Stay with afternoons'],TALK]},
+{id:'T11',t:'Late returns: start charging a fee?',w:'Policy',f:'One loan in six comes back late, and a third of those are the two hedge trimmers. A neighbouring library charges 50p a day and says returns improved, but gave no figures.',c:[['💷','Charge a small fee'],['📨','Reminders only'],['🙅','Leave it as it is'],TALK],x:{l:'How much?',k:'Fee',p:'e.g. 50p a day',only:'Charge a small fee'}},
+{id:'T20',t:'Insurance: which cover for the ladders?',w:'Renewal due 14 February',f:'The present policy leaves out anything taller than 3 metres. Full cover costs £140 a year more. Taking the two tall ladders off the shelf costs nothing, but they went out 31 times last year.',c:[['🪜','Pay for full cover'],['📦','Retire the tall ladders'],TALK]},
+{sec:'Probably finished',id:'T6',t:'Label every drill battery',w:'Done in the stocktake',f:'All 19 batteries now carry a number and a test date. Nothing is left to do unless you want the chargers labelled as well. If you do, choose “Reopen it”.',c:FIN},
+{id:'T13',t:'Write a sign-out sheet for groups',w:'Replaced',f:'The new booking form asks for a group name, so the paper sheet is no longer used.',c:FIN},
+{sec:'Could start next month',id:'T9',t:'Evening repair class',w:'Needs a room and a tutor',f:'Fourteen members asked for one. The class needs a largest group size, which nobody has set yet. Twelve has been suggested.',dep:1,c:GO,x:{l:'Largest group size',k:'Largest group size',p:'e.g. 12'}},
+{id:'T15',t:'Photograph every tool for the website',w:'About two weekends',f:'Members keep asking what a “bolster” or a “spokeshave” looks like. It needs a camera and two people.',dep:1,c:GO}];
+const KEY='tool-library-spring-decisions-v1',$=i=>document.getElementById(i);
+let S={a:{},n:{},x:{},name:''},copied=null,canSave=true;
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.a)S={...S,...o}}catch(e){}
+$('nojs').remove();
+$('list').innerHTML=Q.map(q=>`${q.sec?`<h2>${q.sec}</h2>`:''}<article class="q" id="${q.id}">
+<div class="head"><span class="tag">${q.id}</span><div><h3>${q.t}</h3><p class="when">${q.w}</p></div></div>
+<p class="facts">${q.f}</p>
+${q.settles?'<p class="dep"><a href="#T9">T9, the repair class</a>, and <a href="#T15">T15, the tool photos</a>, depend on this. Please answer those two as well.</p>':''}
+${q.dep?`<p class="dep" id="dep-${q.id}"></p>`:''}
+<fieldset><legend>${q.id}: ${q.t}</legend><div class="opts">${q.c.map(c=>`<label class="opt"><input type="radio" name="${q.id}" value="${c[1]}"><span aria-hidden="true">${c[0]}</span><span>${c[1]}</span></label>`).join('')}</div></fieldset>
+<button type="button" class="link" data-clear="${q.id}" hidden>Clear this answer</button>
+${q.x?`<label class="field short" id="xw-${q.id}">${q.x.l} <span>(optional)</span><input id="x-${q.id}" placeholder="${q.x.p}"></label>`:''}
+<label class="field">Note <span>(optional)</span><textarea id="n-${q.id}" rows="1"></textarea></label>
+</article>`).join('');
+$('jump').innerHTML=Q.map(q=>`<a href="#${q.id}">${q.id}</a>`).join('');
+$('end').hidden=$('bar').hidden=false;
+const settled=()=>S.a.T4&&S.a.T4!==TALK[1];
+const extra=q=>q.x&&(!q.x.only||S.a[q.id]===q.x.only)?(S.x[q.id]||'').trim():'';
+function message(){
+ const n=Q.filter(q=>S.a[q.id]).length,who=S.name.trim(),L=[
+ 'TOOL LIBRARY: SPRING DECISIONS',
+ `Answers from ${who?who+', ':''}the chair of the volunteers. ${n} of ${Q.length} questions answered.`,'',
+ 'How to use this: act on each answer below, and read its note first, because a note can change or limit the answer. "Talk it over" means do nothing yet and put it on the list to discuss. "No answer" means still open: do not guess.'];
+ for(const q of Q){
+  L.push('',`${q.id} · ${q.t} (${q.w})`,`Background: ${q.f}`,`Answer: ${S.a[q.id]||'No answer'}`);
+  if(extra(q))L.push(`${q.x.k}: ${extra(q)}`);
+  else if(q.x&&S.a[q.id]===(q.x.only||'Start it'))L.push(`${q.x.k}: not given, please ask`);
+  const t=(S.n[q.id]||'').trim();if(t)L.push('Note: '+t.replace(/\n/g,'\n      '));
+  if(q.settles)L.push('Affects: T9 and T15 depend on this. Use the answers given under them; do not work them out from this one.');
+  if(q.dep)L.push(settled()?`Depends on: T4, answered "${S.a.T4}". `+(S.a[q.id]?'Check that this fits with it.':'The chair did not say what that means here. Ask before acting.'):'Depends on: T4, which is still open. Do not start this until T4 is decided.');
+ }
+ return L.join('\n');
+}
+function draw(){
+ let n=0;
+ for(const q of Q){const v=S.a[q.id];if(v)n++;
+  document.querySelectorAll(`input[name=${q.id}]`).forEach(r=>r.checked=r.value===v);
+  document.querySelector(`[data-clear=${q.id}]`).hidden=!v;
+  if(q.x&&q.x.only)$('xw-'+q.id).hidden=v!==q.x.only;
+  if(q.dep)$('dep-'+q.id).innerHTML=settled()?`This depends on <a href="#T4">T4, Saturday opening</a>, where you chose “${S.a.T4}”. Pick the answer that fits with that.`:`This one waits for <a href="#T4">T4, Saturday opening</a>. You can still say what you would like.`;
+  const j=document.querySelector(`.jump a[href="#${q.id}"]`);j.classList.toggle('done',!!v);j.setAttribute('aria-label',`${q.id}, ${v?'answered':'not answered'}`);
+ }
+ const m=message();$('msg').value=m;
+ $('status').textContent=copied===null?(n===Q.length?'All 7 answered':`${n} of 7 answered`):copied===m?(n<Q.length?`Copied. ${Q.length-n} still unanswered, which the message says.`:'Copied. Now paste it into an email or chat.'):'Changed since you copied. Copy it again.';
+ $('saved').textContent=canSave?'Your answers are kept in this browser, so you can close the page and come back.':'This browser cannot keep your answers, so please finish before you close the page.';
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));canSave=true}catch(e){canSave=false}draw()}
+function fill(){for(const q of Q){$('n-'+q.id).value=S.n[q.id]||'';if(q.x)$('x-'+q.id).value=S.x[q.id]||''}$('name').value=S.name}
+const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.type==='radio')S.a[t.name]=t.value;
+ else if(t.id==='name')S.name=t.value;
+ else if(t.id.startsWith('n-')){S.n[t.id.slice(2)]=t.value;grow(t)}
+ else if(t.id.startsWith('x-'))S.x[t.id.slice(2)]=t.value;
+ else return;save()});
+document.addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.clear;if(id){delete S.a[id];save();document.querySelector(`input[name=${id}]`).focus()}});
+$('reset').onclick=()=>{if(confirm('Clear all your answers and notes?')){S={a:{},n:{},x:{},name:''};copied=null;fill();save();scrollTo(0,0)}};
+$('copy').onclick=async()=>{const m=message();let ok=false;
+ try{await navigator.clipboard.writeText(m);ok=true}catch(e){const b=$('msg');b.focus({preventScroll:true});b.select();try{ok=document.execCommand('copy')}catch(_){}}
+ if(ok){copied=m;draw();$('copy').focus({preventScroll:true})}
+ else{$('msg').scrollIntoView({block:'center'});$('msg').select();$('status').textContent='Your browser blocked copying. The message is selected: copy it with Ctrl+C, or Cmd+C on a Mac.'}};
+fill();save();document.querySelectorAll('.q textarea').forEach(grow);
+</script>
+</body>
+</html>

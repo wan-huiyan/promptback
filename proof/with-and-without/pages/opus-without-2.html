@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tool library: spring decisions</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef2f1;--card:#fff;--ink:#17252b;--mute:#51626a;--line:#c5d0d1;--edge:#71838a;--pick:#14557b;--on:#fff;--tag:#f4c430;--soft:#e3eef4}
+@media(prefers-color-scheme:dark){:root{--bg:#10191d;--card:#19252a;--ink:#e7eeee;--mute:#a5b5ba;--line:#34454c;--edge:#7b8f96;--pick:#8cc8ea;--on:#0c1c26;--soft:#21343e}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-padding:16px 0 110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:auto;padding:40px 20px 130px}
+h1{font-size:clamp(30px,6vw,40px);line-height:1.12;margin:0 0 12px;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:22px;margin:44px 0 14px}p{margin:0 0 12px;max-width:62ch}
+a,.link{color:var(--pick);text-underline-offset:3px}
+fieldset{min-width:0;margin:0 0 16px;padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+fieldset:focus{outline:none}fieldset:focus-visible{outline:3px solid var(--pick)}
+legend{float:left;width:100%;padding:0;margin:0 0 6px;display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:19px;line-height:1.35}
+legend+*{clear:both}
+.tag{flex:none;background:var(--tag);color:#17252b;font-size:15px;line-height:26px;padding:0 9px 0 22px;border-radius:13px 4px 4px 13px;position:relative;font-variant-numeric:tabular-nums}
+.tag:before{content:"";position:absolute;left:8px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--card)}
+.st{color:var(--mute);font-size:15px}.dep{background:var(--soft);padding:9px 12px;border-radius:6px;font-size:15px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.ch label{display:flex;gap:8px;align-items:center;min-height:46px;padding:8px 14px;border:1px solid var(--edge);border-radius:8px;cursor:pointer}
+.ch label:hover{background:var(--soft)}
+.ch input{accent-color:var(--pick);width:18px;height:18px;margin:0;flex:none}
+.ch label:has(:checked){background:var(--pick);border-color:var(--pick);color:var(--on);font-weight:600}
+.ch label:has(:checked) input{accent-color:var(--on)}
+.ch label:has(:focus-visible){outline:3px solid var(--pick);outline-offset:2px}.ch input:focus{outline:none}
+.nl,.ex label{font-size:15px;font-weight:600}.nl{display:block;margin-bottom:4px}
+.ex{margin:0 0 14px}.ex .st{display:block;margin-top:4px}.ex input{width:7em;margin:0 6px}
+textarea,.ex input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--edge);border-radius:7px;padding:9px 11px}
+textarea{display:block;width:100%;resize:vertical}textarea::placeholder{color:var(--mute);opacity:1}
+textarea:focus-visible,.ex input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+button{font:inherit;cursor:pointer}.link{background:none;border:0;padding:8px 0 0;text-decoration:underline;font-size:15px}
+#msg{font-size:15px;height:320px}
+.bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+.bar div{max-width:680px;margin:auto;display:flex;gap:16px;align-items:center;justify-content:space-between}
+.bar p{margin:0;font-size:15px;line-height:1.35}.bar b{font-size:17px}
+.go{flex:none;background:var(--pick);color:var(--on);border:0;border-radius:8px;padding:12px 18px;font-weight:600}
+footer{margin-top:28px;color:var(--mute);font-size:14px}
+@media(max-width:520px){main{padding:28px 14px 130px}fieldset{padding:16px}.ch{flex-direction:column}.bar{padding-inline:14px}}
+</style></head><body><main>
+<h1>Tool library: spring decisions</h1>
+<p>Seven questions are left over from the winter stocktake. Pick an answer for each and add a note if you like. Then press <b>Copy message</b> and send the message back to whoever sent you this page.</p>
+<p class="st" id="saved">Nothing is sent until you do that yourself.</p>
+<noscript><p class="dep">The buttons are not working here. Please save this file and open it in a web browser such as Chrome, Safari, Edge or Firefox.</p></noscript>
+<section><h2>Needs your decision</h2>
+<fieldset id="T4" tabindex="-1"><legend><span class="tag">T4</span><span class="t">Saturday opening: move to mornings or stay with afternoons?</span></legend>
+<p class="st">Please answer this first: <a href="#T9">T9</a> and <a href="#T15">T15</a> wait for it</p>
+<p>Afternoon visits fell from 38 to 22 a week since October. The hall is free from 09:00, but only three volunteers have said they can do mornings. The answer also settles T9 and T15.</p>
+<div class="ch"><label><input type="radio" name="T4" value="Move to mornings"><span aria-hidden="true">🌅</span> Move to mornings</label><label><input type="radio" name="T4" value="Stay with afternoons"><span aria-hidden="true">🌇</span> Stay with afternoons</label><label><input type="radio" name="T4" value="Talk it over"><span aria-hidden="true">🗣</span> Talk it over</label></div>
+<label class="nl" for="T4-n">Note (optional)</label><textarea id="T4-n" rows="2" placeholder=""></textarea>
+<button type="button" class="link" data-clear="T4" hidden>Clear my choice</button>
+</fieldset>
+<fieldset id="T11" tabindex="-1"><legend><span class="tag">T11</span><span class="t">Late returns: start charging a fee?</span></legend>
+<p class="st">Policy</p>
+<p>One loan in six comes back late, and a third of those are the two hedge trimmers. A neighbouring library charges 50p a day and says returns improved, but gave no figures.</p>
+<div class="ch"><label><input type="radio" name="T11" value="Charge a small fee"><span aria-hidden="true">💷</span> Charge a small fee</label><label><input type="radio" name="T11" value="Reminders only"><span aria-hidden="true">📨</span> Reminders only</label><label><input type="radio" name="T11" value="Leave it as it is"><span aria-hidden="true">🙅</span> Leave it as it is</label><label><input type="radio" name="T11" value="Talk it over"><span aria-hidden="true">🗣</span> Talk it over</label></div>
+<div class="ex" id="T11-xw" hidden><label for="T11-x">Fee per day</label> <input id="T11-x" type="text" aria-describedby="T11-h"> <span id="T11-h" class="st">The neighbour charges 50p</span></div>
+<label class="nl" for="T11-n">Note (optional)</label><textarea id="T11-n" rows="2" placeholder=""></textarea>
+<button type="button" class="link" data-clear="T11" hidden>Clear my choice</button>
+</fieldset>
+<fieldset id="T20" tabindex="-1"><legend><span class="tag">T20</span><span class="t">Insurance: which cover for the ladders?</span></legend>
+<p class="st">Renewal due 14 February</p>
+<p>The present policy leaves out anything taller than 3 metres. Full cover costs £140 a year more. Taking the two tall ladders off the shelf costs nothing, but they went out 31 times last year.</p>
+<div class="ch"><label><input type="radio" name="T20" value="Pay for full cover"><span aria-hidden="true">🪜</span> Pay for full cover</label><label><input type="radio" name="T20" value="Retire the tall ladders"><span aria-hidden="true">📦</span> Retire the tall ladders</label><label><input type="radio" name="T20" value="Talk it over"><span aria-hidden="true">🗣</span> Talk it over</label></div>
+<label class="nl" for="T20-n">Note (optional)</label><textarea id="T20-n" rows="2" placeholder=""></textarea>
+<button type="button" class="link" data-clear="T20" hidden>Clear my choice</button>
+</fieldset>
+</section>
+<section><h2>Probably finished</h2>
+<fieldset id="T6" tabindex="-1"><legend><span class="tag">T6</span><span class="t">Label every drill battery</span></legend>
+<p class="st">Done in the stocktake</p>
+<p>All 19 batteries now carry a number and a test date. Nothing is left to do unless you want the chargers labelled as well.</p>
+<div class="ch"><label><input type="radio" name="T6" value="Mark as finished"><span aria-hidden="true">☑️</span> Mark as finished</label><label><input type="radio" name="T6" value="Reopen it"><span aria-hidden="true">↩️</span> Reopen it</label><label><input type="radio" name="T6" value="Talk it over"><span aria-hidden="true">🗣</span> Talk it over</label></div>
+<label class="nl" for="T6-n">Note (optional)</label><textarea id="T6-n" rows="2" placeholder="For example: label the chargers as well"></textarea>
+<button type="button" class="link" data-clear="T6" hidden>Clear my choice</button>
+</fieldset>
+<fieldset id="T13" tabindex="-1"><legend><span class="tag">T13</span><span class="t">Write a sign-out sheet for groups</span></legend>
+<p class="st">Replaced</p>
+<p>The new booking form asks for a group name, so the paper sheet is no longer used.</p>
+<div class="ch"><label><input type="radio" name="T13" value="Mark as finished"><span aria-hidden="true">☑️</span> Mark as finished</label><label><input type="radio" name="T13" value="Reopen it"><span aria-hidden="true">↩️</span> Reopen it</label><label><input type="radio" name="T13" value="Talk it over"><span aria-hidden="true">🗣</span> Talk it over</label></div>
+<label class="nl" for="T13-n">Note (optional)</label><textarea id="T13-n" rows="2" placeholder=""></textarea>
+<button type="button" class="link" data-clear="T13" hidden>Clear my choice</button>
+</fieldset>
+</section>
+<section><h2>Could start next month</h2>
+<fieldset id="T9" tabindex="-1"><legend><span class="tag">T9</span><span class="t">Evening repair class</span></legend>
+<p class="st">Needs a room and a tutor</p>
+<p>Fourteen members asked for one. The class needs a largest group size (12?), which nobody has set yet.</p>
+<p class="dep" id="T9-dep">This one waits for <a href="#T4">T4, Saturday opening</a>.</p>
+<div class="ch"><label><input type="radio" name="T9" value="Start it"><span aria-hidden="true">🔨</span> Start it</label><label><input type="radio" name="T9" value="Wait for summer"><span aria-hidden="true">🕰</span> Wait for summer</label><label><input type="radio" name="T9" value="Drop the idea"><span aria-hidden="true">🚮</span> Drop the idea</label><label><input type="radio" name="T9" value="Talk it over"><span aria-hidden="true">🗣</span> Talk it over</label></div>
+<div class="ex" id="T9-xw" hidden><label for="T9-x">Largest group size</label> <input id="T9-x" type="text" inputmode="numeric" aria-describedby="T9-h"> <span id="T9-h" class="st">The notes suggest 12</span></div>
+<label class="nl" for="T9-n">Note (optional)</label><textarea id="T9-n" rows="2" placeholder=""></textarea>
+<button type="button" class="link" data-clear="T9" hidden>Clear my choice</button>
+</fieldset>
+<fieldset id="T15" tabindex="-1"><legend><span class="tag">T15</span><span class="t">Photograph every tool for the website</span></legend>
+<p class="st">About two weekends</p>
+<p>Members keep asking what a &quot;bolster&quot; or a &quot;spokeshave&quot; looks like. It needs a camera and two people.</p>
+<p class="dep" id="T15-dep">This one waits for <a href="#T4">T4, Saturday opening</a>.</p>
+<div class="ch"><label><input type="radio" name="T15" value="Start it"><span aria-hidden="true">🔨</span> Start it</label><label><input type="radio" name="T15" value="Wait for summer"><span aria-hidden="true">🕰</span> Wait for summer</label><label><input type="radio" name="T15" value="Drop the idea"><span aria-hidden="true">🚮</span> Drop the idea</label><label><input type="radio" name="T15" value="Talk it over"><span aria-hidden="true">🗣</span> Talk it over</label></div>
+<label class="nl" for="T15-n">Note (optional)</label><textarea id="T15-n" rows="2" placeholder=""></textarea>
+<button type="button" class="link" data-clear="T15" hidden>Clear my choice</button>
+</fieldset>
+</section>
+<section id="end"><h2>Your message</h2>
+<p id="lead">This is what gets copied. It updates as you answer.</p>
+<textarea id="msg" readonly aria-label="Your message"></textarea></section>
+<footer>The library, its people and all figures are invented.</footer>
+</main>
+<div class="bar"><div><p><b id="count">0 of 7 answered</b><br><span id="state" role="status"></span></p><button class="go" id="copy" type="button">Copy message</button></div></div>
+<script>
+const Q=[{"id": "T4", "title": "Saturday opening: move to mornings or stay with afternoons?", "status": "two other questions wait for this", "body": "Afternoon visits fell from 38 to 22 a week since October. The hall is free from 09:00, but only three volunteers have said they can do mornings. The answer also settles T9 and T15.", "section": "Needs your decision", "dep": false, "extra": null}, {"id": "T11", "title": "Late returns: start charging a fee?", "status": "policy", "body": "One loan in six comes back late, and a third of those are the two hedge trimmers. A neighbouring library charges 50p a day and says returns improved, but gave no figures.", "section": "Needs your decision", "dep": false, "extra": ["Charge a small fee", "Fee per day"]}, {"id": "T20", "title": "Insurance: which cover for the ladders?", "status": "renewal due 14 February", "body": "The present policy leaves out anything taller than 3 metres. Full cover costs £140 a year more. Taking the two tall ladders off the shelf costs nothing, but they went out 31 times last year.", "section": "Needs your decision", "dep": false, "extra": null}, {"id": "T6", "title": "Label every drill battery", "status": "done in the stocktake", "body": "All 19 batteries now carry a number and a test date. Nothing is left to do unless you want the chargers labelled as well.", "section": "Probably finished", "dep": false, "extra": null}, {"id": "T13", "title": "Write a sign-out sheet for groups", "status": "replaced", "body": "The new booking form asks for a group name, so the paper sheet is no longer used.", "section": "Probably finished", "dep": false, "extra": null}, {"id": "T9", "title": "Evening repair class", "status": "needs a room and a tutor", "body": "Fourteen members asked for one. The class needs a largest group size (12?), which nobody has set yet.", "section": "Could start next month", "dep": true, "extra": ["Start it", "Largest group size"]}, {"id": "T15", "title": "Photograph every tool for the website", "status": "about two weekends", "body": "Members keep asking what a \"bolster\" or a \"spokeshave\" looks like. It needs a camera and two people.", "section": "Could start next month", "dep": true, "extra": null}];
+const KEY='tool-library-spring-decisions',$=i=>document.getElementById(i);
+let copied=null;
+const pick=i=>document.querySelector(`input[name="${i}"]:checked`)?.value||'';
+const note=i=>$(i+'-n').value.trim();
+const xval=q=>q.extra&&pick(q.id)===q.extra[0]?$(q.id+'-x').value.trim():'';
+const settled=()=>pick('T4')&&pick('T4')!=='Talk it over';
+function message(){
+  const open=Q.filter(q=>!pick(q.id)),n=Q.length-open.length;
+  let o=['Tool library: spring decisions','Answers from the chair of the volunteers. '+n+' of '+Q.length+' questions answered.','',
+  'How to act on this:','- Carry out each answer, and follow its note. If a note and an answer disagree, ask before acting.','- "Talk it over" means no decision yet. Do not act on it; help prepare that conversation.','- "No answer" means the question is still open. Do not guess. If it has a note, treat the note as a comment and ask before acting on it.'];
+  if(!settled())o.push('- T4 is not decided yet, and T9 and T15 wait for it. Treat any answers to T9 and T15 as provisional.');
+  let sec='';
+  for(const q of Q){
+    if(q.section!==sec){sec=q.section;o.push('','== '+sec+' ==')}
+    o.push('',q.id+' · '+q.title+' ('+q.status+')','Answer: '+(pick(q.id)||'No answer'));
+    if(q.extra&&pick(q.id)===q.extra[0])o.push(q.extra[1]+': '+(xval(q)||'not given, ask before going ahead'));
+    if(note(q.id))o.push('Note: '+note(q.id).replace(/\n/g,'\n  '));
+    o.push('Background: '+q.body);
+  }
+  return o.join('\n');
+}
+function draw(){
+  const open=Q.filter(q=>!pick(q.id)),m=message();
+  $('msg').value=m;$('count').textContent=(Q.length-open.length)+' of '+Q.length+' answered';
+  for(const q of Q){
+    document.querySelector(`[data-clear="${q.id}"]`).hidden=!pick(q.id);
+    if(q.extra)$(q.id+'-xw').hidden=pick(q.id)!==q.extra[0];
+    if(q.dep){const d=$(q.id+'-dep'),a='<a href="#T4">T4, Saturday opening</a>';
+      d.innerHTML=settled()?`This one waited for ${a}. You chose: ${pick('T4')}.`:pick('T4')?`This one waits for ${a}, which you want to talk over. You can still say what you would prefer.`:`This one waits for ${a}. Please answer that first.`}
+  }
+  const s=$('state'),links=open.map(q=>`<a href="#${q.id}">${q.id}</a>`).join(', ');
+  if(copied===m)s.innerHTML=open.length?`Copied, with ${open.length} still open: `+links:'Copied. Now paste it into a message to send back.';
+  else if(copied!==null)s.textContent='You changed something. Copy it again.';
+  else if(open.length)s.innerHTML='Still open: '+links;
+  else s.textContent='All done. Copy the message and send it back.';
+}
+function save(){try{const d={};for(const q of Q)d[q.id]=[pick(q.id),$(q.id+'-n').value,q.extra?$(q.id+'-x').value:''];
+  localStorage.setItem(KEY,JSON.stringify(d));$('saved').textContent='Nothing is sent until you do that yourself. Your answers are kept in this browser, so you can close the page and come back.'}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');for(const q of Q){const v=d[q.id];if(!v)continue;
+  document.querySelectorAll(`input[name="${q.id}"]`).forEach(r=>r.checked=r.value===v[0]);$(q.id+'-n').value=v[1]||'';if(q.extra)$(q.id+'-x').value=v[2]||''}}catch(e){}
+document.addEventListener('input',e=>{if(e.target.id!=='msg'){save();draw()}});
+document.addEventListener('click',e=>{const i=e.target.dataset?.clear;if(!i)return;
+  document.querySelectorAll(`input[name="${i}"]`).forEach(r=>r.checked=false);save();draw();$(i).focus()});
+$('copy').addEventListener('click',async()=>{
+  const m=message(),t=$('msg');let ok=false;
+  try{await navigator.clipboard.writeText(m);ok=true}catch(e){t.focus({preventScroll:true});t.select();try{ok=document.execCommand('copy')}catch(e){}if(ok)$('copy').focus({preventScroll:true})}
+  if(ok){copied=m;draw()}
+  else{$('end').scrollIntoView();t.focus();t.select();$('state').textContent='Copying was blocked. The message is selected: copy it by hand.'}
+});
+draw();
+</script></body></html>

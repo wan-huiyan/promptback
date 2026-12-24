@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storefront backlog: 7 questions for you</title>
+<style>
+:root{color-scheme:light dark;
+--bg:#f3f5f7;--card:#fff;--ink:#17212b;--soft:#52606d;--line:#d5dce3;--edge:#7b8894;--accent:#0b5c8a;--on:#fff;--tint:#e4f0f7;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{
+--bg:#11171d;--card:#1a222a;--ink:#e8edf2;--soft:#a5b1bd;--line:#303b46;--edge:#74828f;--accent:#7cc4ec;--on:#0c1a24;--tint:#1d3442;--warn:#f0b45f}}
+*{box-sizing:border-box}
+html{scroll-padding:24px 0 120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:740px;margin:0 auto;padding:44px 20px 130px}
+h1{font-size:32px;line-height:1.2;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:21px;line-height:1.3;margin:48px 0 14px}
+p{margin:0 0 12px}
+.soft{color:var(--soft);font-size:15px}
+fieldset{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 18px;padding:22px;min-width:0}
+.q{font-size:19px;line-height:1.35;font-weight:650;margin:0 0 4px}
+.meta{color:var(--soft);font-size:15px;margin:0 0 10px}
+.opts{display:grid;gap:8px;margin:18px 0}
+.opt{display:flex;gap:11px;align-items:center;border:1px solid var(--edge);border-radius:8px;padding:10px 13px;cursor:pointer;min-height:46px}
+.opt:hover{background:var(--bg)}
+.opt:has(input:checked){background:var(--tint);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.opt input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--accent)}
+.opt:has(input:focus-visible),button:focus-visible,textarea:focus-visible,.txt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.field{display:block;font-size:15px;font-weight:600;margin:14px 0 5px}
+.field span{font-weight:400;color:var(--soft)}
+textarea,.txt{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:9px 12px}
+textarea{resize:vertical;display:block}
+.txt{max-width:260px;display:block}
+button{font:inherit;font-size:16px;border-radius:8px;cursor:pointer;padding:10px 16px;min-height:44px;border:1px solid var(--edge);background:var(--card);color:inherit}
+.main{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:650}
+.plain{border:0;background:none;padding:6px 0;color:var(--accent);font-size:15px;text-decoration:underline}
+#msg{min-height:320px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:11px 20px calc(11px + env(safe-area-inset-bottom))}
+.bar>div{max-width:700px;margin:auto;display:flex;align-items:center;gap:10px}
+#status{flex:1;min-width:0;font-size:15px;line-height:1.35}
+#status b{display:block}
+[hidden]{display:none!important}
+@media(max-width:520px){main{padding-top:28px}h1{font-size:27px}fieldset{padding:18px 15px}.bar{padding-left:12px;padding-right:12px}button{padding:10px 12px}#status{font-size:14px;flex-basis:100%}#status b{display:inline;margin-right:6px}.bar>div{flex-wrap:wrap;gap:8px}.bar button{flex:1}}
+</style>
+</head>
+<body>
+<main>
+<h1>Seven storefront questions need your answer</h1>
+<p>These are the open issues in the Q3 storefront backlog, checked against the current release. Pick one answer for each and add a note where it helps.</p>
+<p>When you finish, press <strong>Copy message</strong> and send the copied text back to the person who sent you this file. Nothing is sent for you.</p>
+<p class="soft"><span id="saved"></span> Demo page: all data is made up.</p>
+<noscript><p><strong>This page needs JavaScript to collect your answers. Please open it in a normal web browser.</strong></p></noscript>
+<div id="form"></div>
+<section id="out">
+<h2>Your message</h2>
+<label class="field" for="who">Your name <span>(optional, goes at the top)</span></label>
+<input class="txt" id="who" autocomplete="name">
+<p class="soft" id="left" style="margin-top:18px"></p>
+<label class="field" for="msg">This is the text that gets copied</label>
+<textarea id="msg" readonly></textarea>
+<p style="margin-top:10px"><button class="plain" id="reset" type="button">Clear all my answers</button></p>
+</section>
+</main>
+<div class="bar"><div>
+<div id="status" role="status"></div>
+<button id="next" type="button">Next question</button>
+<button id="copy" class="main" type="button">Copy message</button>
+</div></div>
+<script>
+// Each option: [label, what it means for whoever acts on the message]
+const DISCUSS=["Discuss first","No decision yet. Do not act on this one until it has been talked through."];
+const close=why=>[["Close it","Close the issue: "+why],["Keep it open","Leave the issue open."],DISCUSS];
+const build=what=>[["Go","Build it: "+what],["Later","Keep it in the backlog. Do not start it now."],["Drop it","Do not build it. Take it out of the build queue."],DISCUSS];
+const GROUPS=[
+["Decisions to make",[
+{id:18,t:"Legacy checkout: delete or keep?",m:"Answer this one first: three other issues depend on it",
+ b:["The old (v1) checkout is still linked under “Classic view”. It shows a retired promo banner and a shipping-cost table that no longer matches the rates service.","Deleting it makes #21, #25 and #29 unnecessary. Keeping it means a one-day round of fixes."],
+ hint:"if you want it unlinked but not deleted, say so here",
+ o:[["Delete or unlink it","Remove the v1 checkout (“Classic view”). #21, #25 and #29 are then no longer needed."],["Keep it and do the fixes","Keep the v1 checkout and do the one-day fix pass (retired promo banner, outdated shipping-cost table). #21, #25 and #29 were waiting on this decision, so review them next."],DISCUSS]},
+{id:42,t:"Checkout A/B test: ship variant B?",m:"Experiment",
+ b:["Variant B raised conversion by 1.8 percentage points over 3 weeks and 48,200 sessions. It also brought a small increase in support tickets about its new address form.","Shipping now locks the form change in for the holiday freeze."],
+ o:[["Ship variant B","Ship variant B, including the new address form, which is then locked in for the holiday freeze."],["Extend the test by 2 weeks","Keep the test running for 2 more weeks. Do not ship variant B yet."],["End the experiment","Stop the test and do not ship variant B."],DISCUSS]},
+{id:57,t:"Search vendor contract: renew, renegotiate or replace?",m:"Contract, due in 3 weeks",
+ b:["The current vendor is fine, but we use only 4 of the 11 features we pay for.","An open-source alternative handled our catalog in a quick trial. Moving to it would take about 3 weeks of one engineer’s time."],
+ o:[["Renew as it is","Renew the current search vendor contract unchanged."],["Renegotiate the seats","Stay with the current vendor, but renegotiate seats before renewing."],["Trial the open-source option","Set up a trial of the open-source search stack. A full migration is estimated at about 3 engineer-weeks."],DISCUSS]}]],
+["Issues we could close",[
+{id:23,t:"Redesign the settings page",m:"Replaced by later work",
+ b:["This was filed against the old two-column layout. The account-hub rework in release 24.6 replaced that page completely, and nothing in the issue applies to the new one."],
+ o:close("the account-hub rework (release 24.6) replaced the page.")},
+{id:36,t:"Cart badge shows the wrong count on slow connections",m:"Already fixed",
+ b:["Fixed in release 24.4: the badge now takes its count from the server. We reproduced the bug, then confirmed on staging, at slowed-down 3G speed, that it is gone."],
+ o:close("fixed in release 24.4 and confirmed on staging with 3G throttling.")}]],
+["Work we could build",[
+{id:31,t:"Export order history as a CSV file",m:"Small, ready to start",
+ b:["This was the top support request last quarter, with 61 tickets. It is about half a day’s work on top of the existing orders view.","It needs a limit on how many rows one export can hold."],
+ extra:"Row limit",o:build("a CSV export endpoint on the existing orders view, about half a day.")},
+{id:44,t:"Wishlist links that can be shared",m:"Medium",
+ b:["Marketing wants this for the gifting season. It needs one new page and a way to open a wishlist through a public link, which has to go through a privacy review."],
+ o:build("public-token links for wishlists plus one new page. The privacy review is needed as part of this.")}]]];
+const QS=GROUPS.flatMap(g=>g[1]),KEY="storefront-q3-review-v1",$=s=>document.querySelector(s);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+let S={a:{},n:{},x:"",who:""},copied=null,canSave=true;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.a&&s.n)S={...S,...s}}catch(e){canSave=false}
+
+for(const [title,qs] of GROUPS){
+  const sec=el("section",{},el("h2",{textContent:title}));
+  for(const q of qs){
+    const f=el("fieldset",{id:"q"+q.id});f.setAttribute("aria-labelledby","t"+q.id);
+    f.append(el("h3",{className:"q",id:"t"+q.id,textContent:q.t}),el("p",{className:"meta",textContent:`#${q.id} · ${q.m}`}),...q.b.map(x=>el("p",{textContent:x})));
+    const box=el("div",{className:"opts"});
+    q.o.forEach(([label],i)=>{
+      const r=el("input",{type:"radio",name:"r"+q.id,value:i,checked:S.a[q.id]===i});
+      r.onchange=()=>{S.a[q.id]=i;update()};
+      box.append(el("label",{className:"opt"},r,el("span",{textContent:label})));
+    });
+    f.append(box);
+    if(q.extra){
+      const i=el("input",{className:"txt",id:"x",value:S.x,placeholder:"For example 10,000"});
+      i.oninput=()=>{S.x=i.value;update()};
+      const l=el("label",{className:"field",htmlFor:"x"},q.extra+" ",el("span",{textContent:"(if you have one in mind)"}));
+      f.append(l,i);
+    }
+    const n=el("textarea",{id:"n"+q.id,rows:2,value:S.n[q.id]||""});
+    n.oninput=()=>{S.n[q.id]=n.value;update()};
+    f.append(el("label",{className:"field",htmlFor:"n"+q.id},"Note ",el("span",{textContent:`(optional${q.hint?"; "+q.hint:""})`})),n);
+    const c=el("button",{type:"button",className:"plain",id:"c"+q.id,textContent:"Clear this answer"});
+    c.onclick=()=>{delete S.a[q.id];f.querySelectorAll("[type=radio]").forEach(r=>r.checked=false);update();f.querySelector("[type=radio]").focus()};
+    f.append(c);sec.append(f);
+  }
+  $("#form").append(sec);
+}
+$("#who").value=S.who;$("#who").oninput=e=>{S.who=e.target.value;update()};
+
+const open=()=>QS.filter(q=>S.a[q.id]===undefined);
+function message(){
+  const who=S.who.trim(),o=open(),L=[];
+  L.push(`Q3 storefront backlog: review answers${who?" from "+who:""}`,`${QS.length-o.length} of ${QS.length} questions answered.`,"",
+  "Please act on these answers. A note adds to or changes the answer above it, so follow the note where they differ. Leave anything marked “Discuss first” or “Not answered” as it is, and list those at the end as still open.");
+  for(const [title,qs] of GROUPS){
+    L.push("",title.toUpperCase());
+    for(const q of qs){
+      const i=S.a[q.id],n=(S.n[q.id]||"").trim();
+      L.push("",`#${q.id} ${q.t}`,"Answer: "+(i===undefined?"Not answered":q.o[i][0]));
+      if(i!==undefined)L.push("Meaning: "+q.o[i][1]);
+      if(q.extra){const x=S.x.trim();if(x)L.push("Row limit: "+x);else if(i===0)L.push("Row limit: not given. Ask before choosing one.")}
+      if(n)L.push("Note: "+n.replace(/\r?\n/g,"\n  "));
+    }
+  }
+  return L.join("\n");
+}
+function update(save=true){
+  if(save)try{localStorage.setItem(KEY,JSON.stringify(S));canSave=true}catch(e){canSave=false}
+  $("#saved").textContent=canSave?"Your answers are kept in this browser, so you can close the page and come back.":"This browser can’t keep your answers, so copy the message before you close the page.";
+  const o=open(),done=QS.length-o.length,m=message();
+  for(const q of QS)$("#c"+q.id).hidden=S.a[q.id]===undefined;
+  $("#msg").value=m;
+  $("#left").textContent=o.length?`Still open: ${o.map(q=>"#"+q.id).join(", ")}. You can send it like this; they will be marked “Not answered”.`:"All seven questions are answered.";
+  $("#next").hidden=!o.length;
+  say(`${done} of ${QS.length} answered`,copied===null?"":copied===m?"Copied. Paste it in a reply.":"Changed since you copied. Copy again.");
+}
+let last="";
+function say(a,b){if(a+b===last)return;last=a+b;$("#status").replaceChildren(el("b",{textContent:a}),b)}
+$("#next").onclick=()=>{
+  const o=open();if(!o.length)return;
+  const at=QS.findIndex(q=>$("#q"+q.id).contains(document.activeElement));
+  const q=o.find(q=>QS.indexOf(q)>at)||o[0],f=$("#q"+q.id);
+  f.querySelector("[type=radio]").focus({preventScroll:true});f.scrollIntoView({block:"start"});
+};
+$("#copy").onclick=async()=>{
+  const m=message(),t=$("#msg"),back=document.activeElement;let ok=false;
+  t.focus({preventScroll:true});t.select();
+  try{ok=document.execCommand("copy")}catch(e){}
+  if(!ok)try{await Promise.race([navigator.clipboard.writeText(m),new Promise((_,no)=>setTimeout(no,1500))]);ok=true}catch(e){}
+  if(ok)back.focus({preventScroll:true});
+  if(ok){copied=m;update(false)}
+  else{t.scrollIntoView({block:"center"});t.focus();t.select();say("Couldn’t copy for you","The text is selected. Copy it by hand.")}
+};
+let sure;
+$("#reset").onclick=e=>{
+  const b=e.target;
+  if(!sure){b.textContent="Press again to clear every answer and note";sure=setTimeout(()=>{sure=0;b.textContent="Clear all my answers"},5000);return}
+  clearTimeout(sure);sure=0;b.textContent="Clear all my answers";
+  S={a:{},n:{},x:"",who:""};copied=null;
+  document.querySelectorAll("[type=radio]").forEach(r=>r.checked=false);
+  document.querySelectorAll("textarea,.txt").forEach(t=>t.value="");
+  update();scrollTo(0,0);
+};
+update(false);
+</script>
+</body>
+</html>

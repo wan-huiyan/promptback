@@ -12,7 +12,7 @@ description: |
   out), plus a recipe for adding the same widgets by hand to an existing page. Covers
   clipboard pitfalls (iframe permissions, rejected promises) and browser checks.
 author: Huiyan Wan
-version: 2.3.0
+version: 2.3.1
 date: 2026-12-23
 ---
 
@@ -76,7 +76,9 @@ What you still decide:
 - **Say what a pick will do** when the question is a recommendation. "Approve" alone can mean
   approve the change or approve the status quo. Give the choice a third item, its meaning; it is
   shown under the question and copied out next to the pick, so neither the reviewer nor the
-  receiving session has to guess.
+  receiving session has to guess. It stands right above the reviewer's note, so do not write there
+  what is still open ("no size set yet"): the note may settle it. Ask for the missing detail in the
+  question's `context`.
 - **Ordering:** put the items that genuinely need the reviewer's decision FIRST (with their
   question-specific choices), then ratifiable lists (close candidates, approvals), then FYI
   queues. Reviewers run out of attention top-to-bottom.

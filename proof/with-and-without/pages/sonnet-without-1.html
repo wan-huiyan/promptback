@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tool library: spring decisions</title>
+<style>
+:root{--bg:#f6f3ec;--card:#fff;--ink:#22261f;--mute:#5d6457;--line:#d9d4c6;--acc:#2f6b47;--soft:#e4f0e7;--warn:#8a4b00;--wsoft:#fdeecb}
+@media(prefers-color-scheme:dark){:root{--bg:#161815;--card:#20231e;--ink:#ecefe6;--mute:#a9b1a1;--line:#3a3f36;--acc:#8fd0a6;--soft:#263b2e;--warn:#ffcf85;--wsoft:#3d3018}}
+*{box-sizing:border-box}
+html{scroll-padding:64px 0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main,header,footer{max-width:680px;margin:0 auto;padding:0 16px}
+header{padding-top:28px}
+h1{font-size:1.8rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.25rem;margin:32px 0 12px}
+h2 span{color:var(--acc);margin-right:4px}
+h3{font-size:1.08rem;line-height:1.35;margin:0 0 8px}
+.id{font-size:.8rem;background:var(--soft);color:var(--acc);padding:2px 7px;border-radius:5px;vertical-align:2px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
+.bar div{max-width:680px;margin:0 auto;padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar a{color:var(--acc);font-weight:600}
+article,.send{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+article.done{border-color:var(--acc)}
+.tag{display:inline-block;margin:0;font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:20px;padding:1px 10px}
+.tag.due{background:var(--wsoft);color:var(--warn);border-color:transparent;font-weight:700}
+.dep{font-size:.92rem;background:var(--wsoft);color:var(--warn);border-radius:8px;padding:8px 10px}
+.dep a{color:inherit}
+fieldset{border:0;padding:0;margin:12px 0 4px;display:grid;gap:8px}
+.c{position:relative;display:block;cursor:pointer}
+.c input{position:absolute;left:14px;top:50%;margin:-8px 0 0;width:16px;height:16px;accent-color:var(--acc)}
+.c span{display:block;border:1.5px solid var(--line);border-radius:9px;padding:10px 12px 10px 42px}
+.c i{font-style:normal}
+.c input:checked+span{border-color:var(--acc);background:var(--soft);font-weight:600}
+.c input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.f{display:block;font-size:.9rem;color:var(--mute);margin-top:10px}
+textarea,input[type=text]{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+textarea{resize:vertical}
+input#size{max-width:9rem}
+button{font:inherit;cursor:pointer}
+.clear{background:none;border:0;padding:4px 0;color:var(--mute);text-decoration:underline;font-size:.85rem}
+#copy{width:100%;background:var(--acc);color:var(--bg);border:0;border-radius:9px;padding:13px;font-weight:700}
+#msg{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;height:320px}
+#status{font-weight:600;min-height:1.5em;margin:8px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+noscript p{background:var(--wsoft);color:var(--warn);padding:12px;border-radius:8px;font-weight:600}
+footer{color:var(--mute);font-size:.85rem;padding-top:8px;padding-bottom:40px}
+</style>
+</head>
+<body>
+<header>
+<h1>Tool library: spring decisions</h1>
+<p>Seven questions left over from the winter stocktake. Pick an answer for each and add a note if you like. It is fine to skip any. When you have finished, press <b>Copy my answers</b> at the bottom and send that message back to the person who sent you this file.</p>
+<noscript><p>This preview cannot build your reply. Please save the file and open it in a web browser such as Chrome, Safari, Edge or Firefox.</p></noscript>
+</header>
+<div class="bar"><div><span id="count" aria-live="polite">0 of 7 answered</span><a href="#send">Go to my reply</a></div></div>
+<main>
+<section><h2><span>1</span> Needs your decision</h2>
+<article class="q" id="T4" data-id="T4" data-title="Saturday opening: move to mornings or stay with afternoons?" data-group="Needs your decision" data-tag="two other questions wait for this">
+<h3><span class="id">T4</span> Saturday opening: move to mornings or stay with afternoons?</h3>
+<p class="tag">two other questions wait for this</p>
+<p>Afternoon visits fell from 38 to 22 a week since October. The hall is free from 09:00, but only three volunteers have said they can do mornings. The answer also settles T9 and T15.</p>
+<fieldset><legend class="sr">Your answer to T4</legend>
+<label class="c"><input type="radio" name="T4" value="Move to mornings"><span><i aria-hidden="true">🌅</i> Move to mornings</span></label>
+<label class="c"><input type="radio" name="T4" value="Stay with afternoons"><span><i aria-hidden="true">🌇</i> Stay with afternoons</span></label>
+<label class="c"><input type="radio" name="T4" value="Talk it over"><span><i aria-hidden="true">🗣</i> Talk it over</span></label>
+</fieldset>
+<button type="button" class="clear" hidden>Clear this answer</button>
+<label class="f">Notes (optional)<textarea id="note-T4" rows="2" placeholder=""></textarea></label>
+</article>
+<article class="q" id="T11" data-id="T11" data-title="Late returns: start charging a fee?" data-group="Needs your decision" data-tag="policy">
+<h3><span class="id">T11</span> Late returns: start charging a fee?</h3>
+<p class="tag">policy</p>
+<p>One loan in six comes back late, and a third of those are the two hedge trimmers. A neighbouring library charges 50p a day and says returns improved, but gave no figures.</p>
+<fieldset><legend class="sr">Your answer to T11</legend>
+<label class="c"><input type="radio" name="T11" value="Charge a small fee"><span><i aria-hidden="true">💷</i> Charge a small fee</span></label>
+<label class="c"><input type="radio" name="T11" value="Reminders only"><span><i aria-hidden="true">📨</i> Reminders only</span></label>
+<label class="c"><input type="radio" name="T11" value="Leave it as it is"><span><i aria-hidden="true">🙅</i> Leave it as it is</span></label>
+<label class="c"><input type="radio" name="T11" value="Talk it over"><span><i aria-hidden="true">🗣</i> Talk it over</span></label>
+</fieldset>
+<button type="button" class="clear" hidden>Clear this answer</button>
+<label class="f">Notes (optional)<textarea id="note-T11" rows="2" placeholder="If you want a fee, how much and for what?"></textarea></label>
+</article>
+<article class="q" id="T20" data-id="T20" data-title="Insurance: which cover for the ladders?" data-group="Needs your decision" data-tag="renewal due 14 February">
+<h3><span class="id">T20</span> Insurance: which cover for the ladders?</h3>
+<p class="tag due">renewal due 14 February</p>
+<p>The present policy leaves out anything taller than 3 metres. Full cover costs £140 a year more. Taking the two tall ladders off the shelf costs nothing, but they went out 31 times last year.</p>
+<fieldset><legend class="sr">Your answer to T20</legend>
+<label class="c"><input type="radio" name="T20" value="Pay for full cover"><span><i aria-hidden="true">🪜</i> Pay for full cover</span></label>
+<label class="c"><input type="radio" name="T20" value="Retire the tall ladders"><span><i aria-hidden="true">📦</i> Retire the tall ladders</span></label>
+<label class="c"><input type="radio" name="T20" value="Talk it over"><span><i aria-hidden="true">🗣</i> Talk it over</span></label>
+</fieldset>
+<button type="button" class="clear" hidden>Clear this answer</button>
+<label class="f">Notes (optional)<textarea id="note-T20" rows="2" placeholder=""></textarea></label>
+</article>
+</section>
+<section><h2><span>2</span> Probably finished</h2>
+<article class="q" id="T6" data-id="T6" data-title="Label every drill battery" data-group="Probably finished" data-tag="done in the stocktake">
+<h3><span class="id">T6</span> Label every drill battery</h3>
+<p class="tag">done in the stocktake</p>
+<p>All 19 batteries now carry a number and a test date. Nothing is left to do unless you want the chargers labelled as well.</p>
+<fieldset><legend class="sr">Your answer to T6</legend>
+<label class="c"><input type="radio" name="T6" value="Mark as finished"><span><i aria-hidden="true">☑️</i> Mark as finished</span></label>
+<label class="c"><input type="radio" name="T6" value="Reopen it"><span><i aria-hidden="true">↩️</i> Reopen it</span></label>
+<label class="c"><input type="radio" name="T6" value="Talk it over"><span><i aria-hidden="true">🗣</i> Talk it over</span></label>
+</fieldset>
+<button type="button" class="clear" hidden>Clear this answer</button>
+<label class="f">Notes (optional)<textarea id="note-T6" rows="2" placeholder="Want the chargers labelled too? Say so here."></textarea></label>
+</article>
+<article class="q" id="T13" data-id="T13" data-title="Write a sign-out sheet for groups" data-group="Probably finished" data-tag="replaced">
+<h3><span class="id">T13</span> Write a sign-out sheet for groups</h3>
+<p class="tag">replaced</p>
+<p>The new booking form asks for a group name, so the paper sheet is no longer used.</p>
+<fieldset><legend class="sr">Your answer to T13</legend>
+<label class="c"><input type="radio" name="T13" value="Mark as finished"><span><i aria-hidden="true">☑️</i> Mark as finished</span></label>
+<label class="c"><input type="radio" name="T13" value="Reopen it"><span><i aria-hidden="true">↩️</i> Reopen it</span></label>
+<label class="c"><input type="radio" name="T13" value="Talk it over"><span><i aria-hidden="true">🗣</i> Talk it over</span></label>
+</fieldset>
+<button type="button" class="clear" hidden>Clear this answer</button>
+<label class="f">Notes (optional)<textarea id="note-T13" rows="2" placeholder="If you reopen it, what is still needed?"></textarea></label>
+</article>
+</section>
+<section><h2><span>3</span> Could start next month</h2>
+<article class="q" id="T9" data-id="T9" data-title="Evening repair class" data-group="Could start next month" data-tag="needs a room and a tutor">
+<h3><span class="id">T9</span> Evening repair class</h3>
+<p class="tag">needs a room and a tutor</p>
+<p>Fourteen members asked for one. The class needs a largest group size (12?), which nobody has set yet.</p>
+<p class="dep" aria-live="polite">Depends on T4 (Saturday opening). <a href="#T4">Your T4 answer</a>: <b class="t4now">not answered yet</b></p>
+<fieldset><legend class="sr">Your answer to T9</legend>
+<label class="c"><input type="radio" name="T9" value="Start it"><span><i aria-hidden="true">🔨</i> Start it</span></label>
+<label class="c"><input type="radio" name="T9" value="Wait for summer"><span><i aria-hidden="true">🕰</i> Wait for summer</span></label>
+<label class="c"><input type="radio" name="T9" value="Drop the idea"><span><i aria-hidden="true">🚮</i> Drop the idea</span></label>
+<label class="c"><input type="radio" name="T9" value="Talk it over"><span><i aria-hidden="true">🗣</i> Talk it over</span></label>
+</fieldset>
+<button type="button" class="clear" hidden>Clear this answer</button>
+<label class="f">Largest group size (optional; 12 was floated)<input type="text" inputmode="numeric" id="size" autocomplete="off"></label>
+<label class="f">Notes (optional)<textarea id="note-T9" rows="2" placeholder=""></textarea></label>
+</article>
+<article class="q" id="T15" data-id="T15" data-title="Photograph every tool for the website" data-group="Could start next month" data-tag="about two weekends">
+<h3><span class="id">T15</span> Photograph every tool for the website</h3>
+<p class="tag">about two weekends</p>
+<p>Members keep asking what a &quot;bolster&quot; or a &quot;spokeshave&quot; looks like. It needs a camera and two people.</p>
+<p class="dep" aria-live="polite">Depends on T4 (Saturday opening). <a href="#T4">Your T4 answer</a>: <b class="t4now">not answered yet</b></p>
+<fieldset><legend class="sr">Your answer to T15</legend>
+<label class="c"><input type="radio" name="T15" value="Start it"><span><i aria-hidden="true">🔨</i> Start it</span></label>
+<label class="c"><input type="radio" name="T15" value="Wait for summer"><span><i aria-hidden="true">🕰</i> Wait for summer</span></label>
+<label class="c"><input type="radio" name="T15" value="Drop the idea"><span><i aria-hidden="true">🚮</i> Drop the idea</span></label>
+<label class="c"><input type="radio" name="T15" value="Talk it over"><span><i aria-hidden="true">🗣</i> Talk it over</span></label>
+</fieldset>
+<button type="button" class="clear" hidden>Clear this answer</button>
+<label class="f">Notes (optional)<textarea id="note-T15" rows="2" placeholder=""></textarea></label>
+</article>
+</section>
+<section class="send" id="send">
+<h2 style="margin-top:0">Send your answers back</h2>
+<label class="f">Anything else? (optional)<textarea id="extra" rows="2"></textarea></label>
+<p id="left"></p>
+<button type="button" id="copy">Copy my answers</button>
+<p id="status" role="status"></p>
+<label class="f">Your message (it updates as you answer). Paste it into an email or chat and send it.<textarea id="msg" readonly></textarea></label>
+</section>
+</main>
+<footer><p>Your answers are not sent anywhere by this page. They are usually remembered in this browser if you close it and come back. The library, its people and all figures are invented.</p></footer>
+<script>
+(function(){
+var KEY='toollib-spring-decisions-v1';
+var qs=[].slice.call(document.querySelectorAll('.q'));
+var $=function(i){return document.getElementById(i)};
+var fields=[].slice.call(document.querySelectorAll('textarea:not(#msg),#size'));
+function ans(id){var r=document.querySelector('input[name="'+id+'"]:checked');return r?r.value:''}
+function save(){
+  var s={};
+  qs.forEach(function(q){s['r-'+q.dataset.id]=ans(q.dataset.id)});
+  fields.forEach(function(f){s[f.id]=f.value});
+  try{localStorage.setItem(KEY,JSON.stringify(s))}catch(x){}
+}
+function load(){
+  var s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(x){}
+  if(!s)return;
+  qs.forEach(function(q){[].forEach.call(q.querySelectorAll('input[type=radio]'),function(r){r.checked=r.value===s['r-'+r.name]})});
+  fields.forEach(function(f){f.value=s[f.id]||''});
+}
+function quote(t){return t.trim().split(/\r?\n/).join('\n    ')}
+function build(){
+  var done=0,open=[],out=[],checks=[],group='';
+  var t4=ans('T4'),size=$('size').value.trim();
+  qs.forEach(function(q){
+    var id=q.dataset.id,a=ans(id),note=$('note-'+id).value;
+    if(a)done++;else open.push(id);
+    q.classList.toggle('done',!!a);
+    q.querySelector('.clear').hidden=!a;
+    if(q.dataset.group!==group){group=q.dataset.group;out.push('','== '+group+' ==')}
+    out.push('',id+' · '+q.dataset.title,'  Context: '+q.dataset.tag,'  Answer: '+(a||'NOT ANSWERED'));
+    if(id==='T9'&&size)out.push('  Largest group size: '+quote(size));
+    if(note.trim())out.push('  Note: '+quote(note));
+    if(a==='Reopen it'&&!note.trim())checks.push(id+': reopened, but no note says what is still to do. Ask.');
+    if(id==='T11'&&a==='Charge a small fee'&&!note.trim())checks.push('T11: a fee was chosen but no amount or terms were given. Ask before setting one.');
+    if((id==='T9'||id==='T15')&&a==='Start it'&&(!t4||t4==='Talk it over'))checks.push(id+': "Start it" was chosen, but T4, which settles it, is not decided. Raise this before starting.');
+    if(id==='T9'&&a==='Start it'&&!size)checks.push('T9: no largest group size was given. Ask before setting one (12 was only a suggestion).');
+  });
+  [].forEach.call(document.querySelectorAll('.t4now'),function(b){b.textContent=t4||'not answered yet'});
+  $('count').textContent=done+' of '+qs.length+' answered';
+  $('left').textContent=open.length?'Still unanswered: '+open.join(', ')+'. You can send it as it is.':'All '+qs.length+' answered.';
+  var head=['TOOL LIBRARY: SPRING DECISIONS',"Reply from the volunteers' chair. "+done+' of '+qs.length+' answered.','',
+    'How to act on this:',
+    '- Act only on the answers below, taking any note into account.',
+    '- "Talk it over" means do not act yet; list it for discussion.',
+    '- "NOT ANSWERED" means no decision. It is not agreement.'];
+  if(checks.length)head.push('- Read "Check before acting" near the end first.');
+  var tail=['','== Not answered ==',open.length?open.join(', '):'None'];
+  if(checks.length)tail.push('','== Check before acting ==',checks.map(function(c){return '- '+c}).join('\n'));
+  var x=$('extra').value;
+  if(x.trim())tail.push('','== Anything else ==','    '+quote(x));
+  $('msg').value=head.concat(out,tail,['','End of reply.']).join('\n');
+}
+var copied='';
+function changed(){
+  build();save();
+  $('status').textContent=copied&&copied!==$('msg').value?'You have changed something since copying. Copy again before sending.':'';
+}
+function ok(){copied=$('msg').value;$('status').textContent='Copied. Now paste it into an email or chat and send it.'}
+function fallback(){
+  var m=$('msg'),done=false;
+  m.focus();m.select();m.setSelectionRange(0,m.value.length);
+  try{done=document.execCommand('copy')}catch(x){}
+  if(done)ok();else $('status').textContent='Copying did not work here. The message below is selected: copy it yourself (Ctrl+C, Cmd+C, or press and hold, then Copy).';
+}
+$('copy').addEventListener('click',function(){
+  build();
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText($('msg').value).then(ok,fallback);
+  else fallback();
+});
+document.addEventListener('input',function(ev){if(ev.target.id!=='msg')changed()});
+document.addEventListener('change',function(ev){if(ev.target.type==='radio')changed()});
+qs.forEach(function(q){q.querySelector('.clear').addEventListener('click',function(){
+  [].forEach.call(q.querySelectorAll('input[type=radio]'),function(r){r.checked=false});
+  changed();q.querySelector('input[type=radio]').focus();
+})});
+load();build();
+})();
+</script>
+</body>
+</html>

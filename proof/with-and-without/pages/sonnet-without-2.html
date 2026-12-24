@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool library: spring decisions</title>
+<style>
+:root{--bg:#f6f3ec;--card:#fff;--ink:#22201c;--mute:#635e54;--line:#ddd6c8;--accent:#1f6b4f;--sel:#e3f1ea;--warn:#7a4b00;--warnbg:#fff1d6}
+@media (prefers-color-scheme:dark){:root{--bg:#171613;--card:#211f1b;--ink:#eeeae1;--mute:#aaa397;--line:#3b372f;--accent:#6cc4a0;--sel:#1f3a2f;--warn:#ffd48a;--warnbg:#3a2e14}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main{max-width:42rem;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.15rem;margin:32px 0 12px}
+h3{font-size:1.1rem;line-height:1.35;margin:0 0 4px}
+p{margin:0 0 10px}
+.mute,.tag{color:var(--mute);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+.tag{margin-bottom:8px}
+.dep{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:.93rem}
+fieldset{border:0;margin:12px 0 0;padding:0;min-width:0}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:8px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--accent);background:var(--sel);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
+label.field{display:block;margin-top:10px;font-size:.93rem;color:var(--mute)}
+input[type=text],textarea{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+textarea{resize:vertical}
+button{font:inherit;cursor:pointer;border-radius:10px}
+.clear{background:none;border:0;padding:4px 0;color:var(--mute);text-decoration:underline;font-size:.9rem}
+.primary{background:var(--accent);color:var(--card);border:0;font-weight:600;padding:12px 18px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#out{font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;height:22rem}
+.bar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar div{max-width:42rem;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between}
+#status{font-size:.93rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Tool library: spring decisions</h1>
+<p>Seven questions left over from the winter stocktake. Pick an answer for each and add a note if you want to.</p>
+<p>When you are done, press <strong>Copy my answers</strong> and send the copied text, as one message, to the person who sent you this page. You can leave questions blank.</p>
+<p class="mute">The library, its people and all figures are invented. <span id="saved">Your answers are kept in this browser on this device until you clear them.</span></p>
+<noscript><p class="dep">This page needs JavaScript to build your message. Please open the file in a web browser such as Chrome, Safari, Edge or Firefox.</p></noscript>
+
+<form id="form" autocomplete="off">
+<h2>1 &middot; Needs your decision</h2>
+
+<section class="card" data-id="T4" data-title="Saturday opening: move to mornings or stay with afternoons?">
+<h3>T4 &middot; Saturday opening: move to mornings or stay with afternoons?</h3>
+<p class="tag">Two other questions wait for this one: T9 (repair class) and T15 (photos).</p>
+<p>Afternoon visits fell from 38 to 22 a week since October. The hall is free from 09:00, but only three volunteers have said they can do mornings. The answer also settles T9 and T15.</p>
+<fieldset><legend>Your answer to T4</legend>
+<label class="opt"><input type="radio" name="T4" value="Move to mornings"><span>🌅 Move to mornings</span></label>
+<label class="opt"><input type="radio" name="T4" value="Stay with afternoons"><span>🌇 Stay with afternoons</span></label>
+<label class="opt"><input type="radio" name="T4" value="Talk it over"><span>🗣 Talk it over</span></label>
+</fieldset>
+</section>
+
+<section class="card" data-id="T11" data-title="Late returns: start charging a fee?">
+<h3>T11 &middot; Late returns: start charging a fee?</h3>
+<p class="tag">Policy</p>
+<p>One loan in six comes back late, and a third of those are the two hedge trimmers. A neighbouring library charges 50p a day and says returns improved, but gave no figures.</p>
+<fieldset><legend>Your answer to T11</legend>
+<label class="opt"><input type="radio" name="T11" value="Charge a small fee"><span>💷 Charge a small fee</span></label>
+<label class="opt"><input type="radio" name="T11" value="Reminders only"><span>📨 Reminders only</span></label>
+<label class="opt"><input type="radio" name="T11" value="Leave it as it is"><span>🙅 Leave it as it is</span></label>
+<label class="opt"><input type="radio" name="T11" value="Talk it over"><span>🗣 Talk it over</span></label>
+</fieldset>
+<label class="field" data-when="Charge a small fee" hidden>How much, and per what? (optional)
+<input type="text" name="T11-extra" data-label="Fee amount" data-missing="the fee amount"></label>
+</section>
+
+<section class="card" data-id="T20" data-title="Insurance: which cover for the ladders? (renewal due 14 February)">
+<h3>T20 &middot; Insurance: which cover for the ladders?</h3>
+<p class="tag">Renewal due 14 February</p>
+<p>The present policy leaves out anything taller than 3 metres. Full cover costs £140 a year more. Taking the two tall ladders off the shelf costs nothing, but they went out 31 times last year.</p>
+<fieldset><legend>Your answer to T20</legend>
+<label class="opt"><input type="radio" name="T20" value="Pay for full cover"><span>🪜 Pay for full cover</span></label>
+<label class="opt"><input type="radio" name="T20" value="Retire the tall ladders"><span>📦 Retire the tall ladders</span></label>
+<label class="opt"><input type="radio" name="T20" value="Talk it over"><span>🗣 Talk it over</span></label>
+</fieldset>
+</section>
+
+<h2>2 &middot; Probably finished</h2>
+
+<section class="card" data-id="T6" data-title="Label every drill battery">
+<h3>T6 &middot; Label every drill battery</h3>
+<p class="tag">Done in the stocktake</p>
+<p>All 19 batteries now carry a number and a test date. Nothing is left to do unless you want the chargers labelled as well. (If you do, say so in your note.)</p>
+<fieldset><legend>Your answer to T6</legend>
+<label class="opt"><input type="radio" name="T6" value="Mark as finished"><span>☑️ Mark as finished</span></label>
+<label class="opt"><input type="radio" name="T6" value="Reopen it"><span>↩️ Reopen it</span></label>
+<label class="opt"><input type="radio" name="T6" value="Talk it over"><span>🗣 Talk it over</span></label>
+</fieldset>
+</section>
+
+<section class="card" data-id="T13" data-title="Write a sign-out sheet for groups">
+<h3>T13 &middot; Write a sign-out sheet for groups</h3>
+<p class="tag">Replaced</p>
+<p>The new booking form asks for a group name, so the paper sheet is no longer used.</p>
+<fieldset><legend>Your answer to T13</legend>
+<label class="opt"><input type="radio" name="T13" value="Mark as finished"><span>☑️ Mark as finished</span></label>
+<label class="opt"><input type="radio" name="T13" value="Reopen it"><span>↩️ Reopen it</span></label>
+<label class="opt"><input type="radio" name="T13" value="Talk it over"><span>🗣 Talk it over</span></label>
+</fieldset>
+</section>
+
+<h2>3 &middot; Could start next month</h2>
+
+<section class="card" data-id="T9" data-title="Evening repair class">
+<h3>T9 &middot; Evening repair class</h3>
+<p class="tag">Needs a room and a tutor</p>
+<p class="dep" data-dep></p>
+<p>Fourteen members asked for one. The class needs a largest group size (12?), which nobody has set yet.</p>
+<fieldset><legend>Your answer to T9</legend>
+<label class="opt"><input type="radio" name="T9" value="Start it"><span>🔨 Start it</span></label>
+<label class="opt"><input type="radio" name="T9" value="Wait for summer"><span>🕰 Wait for summer</span></label>
+<label class="opt"><input type="radio" name="T9" value="Drop the idea"><span>🚮 Drop the idea</span></label>
+<label class="opt"><input type="radio" name="T9" value="Talk it over"><span>🗣 Talk it over</span></label>
+</fieldset>
+<label class="field">Largest group size (optional; 12 has been floated)
+<input type="text" inputmode="numeric" name="T9-extra" data-label="Largest group size" data-missing="the largest group size"></label>
+</section>
+
+<section class="card" data-id="T15" data-title="Photograph every tool for the website">
+<h3>T15 &middot; Photograph every tool for the website</h3>
+<p class="tag">About two weekends</p>
+<p class="dep" data-dep></p>
+<p>Members keep asking what a "bolster" or a "spokeshave" looks like. It needs a camera and two people.</p>
+<fieldset><legend>Your answer to T15</legend>
+<label class="opt"><input type="radio" name="T15" value="Start it"><span>🔨 Start it</span></label>
+<label class="opt"><input type="radio" name="T15" value="Wait for summer"><span>🕰 Wait for summer</span></label>
+<label class="opt"><input type="radio" name="T15" value="Drop the idea"><span>🚮 Drop the idea</span></label>
+<label class="opt"><input type="radio" name="T15" value="Talk it over"><span>🗣 Talk it over</span></label>
+</fieldset>
+</section>
+</form>
+
+<h2>Your message</h2>
+<p class="mute">This is exactly what will be copied. It updates as you answer.</p>
+<textarea id="out" readonly aria-label="Your message"></textarea>
+<p style="margin-top:12px"><button type="button" class="clear" id="reset">Clear all my answers</button></p>
+</main>
+
+<div class="bar"><div>
+<span id="status" role="status"></span>
+<button type="button" class="primary" id="copy">Copy my answers</button>
+</div></div>
+
+<script>
+(function(){
+var KEY='toollib-spring-decisions-v1';
+var form=document.getElementById('form'),out=document.getElementById('out'),statusEl=document.getElementById('status');
+var cards=[].slice.call(form.querySelectorAll('section'));
+var copied=false,note='';
+
+cards.forEach(function(c){
+  var id=c.dataset.id;
+  c.insertAdjacentHTML('beforeend','<button type="button" class="clear" aria-label="Clear answer to '+id+'">Clear answer</button>'+
+    '<label class="field">Note on '+id+' (optional)<textarea rows="2" name="'+id+'-note"></textarea></label>');
+  c.querySelector('button.clear').onclick=function(){
+    c.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false});
+    changed();
+  };
+});
+
+function val(name){
+  var el=form.elements[name];
+  return el?el.value.trim():'';
+}
+function indent(s){return s.replace(/\r?\n/g,'\n      ')}
+
+function build(){
+  var t4=val('T4'),t4open=!t4||t4==='Talk it over';
+  var decided=[],talk=[],blank=[],count=0;
+  cards.forEach(function(c){
+    var id=c.dataset.id,a=val(id),n=val(id+'-note'),extra=form.elements[id+'-extra'];
+    var lines=[id+' - '+c.dataset.title,'    Answer: '+(a||'(no answer)')];
+    if(a)count++;
+    if(extra){
+      var when=extra.parentNode.dataset.when,v=val(id+'-extra');
+      if(v&&(!when||a===when))lines.push('    '+extra.dataset.label+': '+indent(v));
+      else if(a===(when||'Start it'))lines.push('    Still missing: '+extra.dataset.missing+' (ask before acting; do not assume one)');
+    }
+    if((id==='T9'||id==='T15')&&a&&a!=='Talk it over'&&t4open)
+      lines.push('    HOLD: this waits for T4 (Saturday opening), which is not decided yet');
+    if(id==='T4'&&!t4open)lines.push('    Linked: the question says this also settles T9 and T15, but not how. If their answers seem to clash with it or are missing, ask first.');
+    if(n)lines.push('    Note: '+indent(n));
+    (!a?blank:a==='Talk it over'?talk:decided).push(lines.join('\n'));
+  });
+  var m=['Tool library: answers from the chair of the volunteers on the spring decisions ('+count+' of '+cards.length+' answered).',
+    'Please act on the items under DECIDED, taking the notes into account and leaving anything marked HOLD. Do not act on the other items yet.'];
+  function group(h,a){if(a.length)m.push('',h,'',a.join('\n\n'))}
+  group('DECIDED',decided);
+  group('TO TALK OVER (not decided)',talk);
+  group('NOT ANSWERED (not decided)',blank);
+  return {text:m.join('\n'),count:count,open:cards.filter(function(c){return !val(c.dataset.id)}).map(function(c){return c.dataset.id})};
+}
+
+function render(){
+  var r=build(),t4=val('T4');
+  out.value=r.text;
+  form.querySelectorAll('[data-when]').forEach(function(f){f.hidden=val(f.closest('section').dataset.id)!==f.dataset.when});
+  form.querySelectorAll('[data-dep]').forEach(function(p){
+    p.textContent=!t4?'Waits for T4 (Saturday opening), not answered yet. You can still answer; it will be marked as on hold.':
+      t4==='Talk it over'?'Waits for T4 (Saturday opening), which you want to talk over. An answer here will be marked as on hold.':
+      val(p.closest('section').dataset.id)?'Tied to T4. You chose: '+t4+'. Check your answer here still makes sense.':
+      'Tied to T4, where you chose: '+t4+'. Please answer this one too.';
+  });
+  statusEl.textContent=note||(r.count+' of '+cards.length+' answered'+(r.open.length?'. Open: '+r.open.join(', '):''));
+}
+function save(){
+  var d={};
+  [].forEach.call(form.elements,function(e){
+    if(!e.name)return;
+    if(e.type==='radio'){if(e.checked)d[e.name]=e.value}else d[e.name]=e.value;
+  });
+  try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){noStore()}
+}
+function noStore(){document.getElementById('saved').textContent='This browser will not save your answers, so copy them before you close the page.'}
+function changed(){
+  note=copied?'Changed since you copied. Copy and send again.':'';
+  save();render();
+}
+
+try{
+  var d=JSON.parse(localStorage.getItem(KEY)||'{}');
+  [].forEach.call(form.elements,function(e){
+    if(!e.name||!(e.name in d))return;
+    if(e.type==='radio')e.checked=d[e.name]===e.value;else e.value=d[e.name];
+  });
+}catch(e){noStore()}
+
+form.addEventListener('input',changed);
+form.addEventListener('change',changed);
+form.addEventListener('submit',function(e){e.preventDefault()});
+
+function done(){copied=true;note='Copied. Now paste it into a message and send it.';render()}
+function fallback(){
+  out.focus();out.select();out.setSelectionRange(0,out.value.length);
+  var ok=false;
+  try{ok=document.execCommand('copy')}catch(e){}
+  if(ok)return done();
+  out.scrollIntoView({block:'center'});
+  note='Could not copy. The text is selected: copy it by hand.';render();
+}
+document.getElementById('copy').onclick=function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(out.value).then(done,fallback);
+  else fallback();
+};
+document.getElementById('reset').onclick=function(){
+  if(!confirm('Clear every answer and note?'))return;
+  form.reset();copied=false;note='';
+  try{localStorage.removeItem(KEY)}catch(e){}
+  render();
+};
+render();
+})();
+</script>
+</body>
+</html>

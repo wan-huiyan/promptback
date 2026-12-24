@@ -1,0 +1,217 @@
+note boxes found for questions: 18 42 57 23 36 31 44
+  pick #18 Delete / unlink legacy: clicked
+  pick #23 Close: clicked
+  pick #31 Go: clicked
+  pick #42 Extend the test 2 weeks: clicked
+  pick #57 Discuss: clicked
+
+===== MESSAGE 1: five picks, four notes =====
+Storefront backlog review (Q3): answers to 7 open questions
+Reviewer: (name not given)
+Date: 24 December 2026
+Answered: 5 of 7
+
+Please act on the items under DECIDED, taking the reviewer's notes into account. Do not act on anything under TO DISCUSS or NOT ANSWERED; list those back as still open. If a note conflicts with its decision or adds a condition you cannot meet, ask first.
+
+DECIDED (4)
+
+#18 Legacy checkout: delete or keep?
+   Decision: Delete / unlink the legacy checkout.
+   Context: Per the backlog, deleting it makes #21, #25 and #29 moot. They were not described to the reviewer, so confirm before closing them.
+   Reviewer's note:
+     > She said "ship it" & <b>go</b>
+     > second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+#42 Checkout A/B test: ship variant B?
+   Decision: Extend the test by 2 weeks.
+   Reviewer's note:
+     > plain "quoted" note
+     > 
+     >   indented third line
+
+#23 Redesign the settings page
+   Decision: Close the issue.
+
+#31 Order-history CSV export endpoint
+   Decision: Go: build it.
+   Row cap: not decided. Ask before settling on one (the backlog floated 10k).
+   Reviewer's note:
+     > cap at 10k
+
+TO DISCUSS (1)
+
+#57 Search vendor renewal: renew, renegotiate, or replace?
+   Wants to discuss before deciding.
+   Reviewer's note:
+     > `code` 🧁
+
+NOT ANSWERED (2)
+
+#36 Cart badge count races on slow connections
+   No answer given.
+
+#44 Sharable wishlist links
+   No answer given.
+===== end =====
+
+===== MESSAGE 2: plus a note on #44 with no pick =====
+Storefront backlog review (Q3): answers to 7 open questions
+Reviewer: (name not given)
+Date: 24 December 2026
+Answered: 5 of 7
+
+Please act on the items under DECIDED, taking the reviewer's notes into account. Do not act on anything under TO DISCUSS or NOT ANSWERED; list those back as still open. If a note conflicts with its decision or adds a condition you cannot meet, ask first.
+
+DECIDED (4)
+
+#18 Legacy checkout: delete or keep?
+   Decision: Delete / unlink the legacy checkout.
+   Context: Per the backlog, deleting it makes #21, #25 and #29 moot. They were not described to the reviewer, so confirm before closing them.
+   Reviewer's note:
+     > She said "ship it" & <b>go</b>
+     > second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+#42 Checkout A/B test: ship variant B?
+   Decision: Extend the test by 2 weeks.
+   Reviewer's note:
+     > plain "quoted" note
+     > 
+     >   indented third line
+
+#23 Redesign the settings page
+   Decision: Close the issue.
+
+#31 Order-history CSV export endpoint
+   Decision: Go: build it.
+   Row cap: not decided. Ask before settling on one (the backlog floated 10k).
+   Reviewer's note:
+     > cap at 10k
+
+TO DISCUSS (1)
+
+#57 Search vendor renewal: renew, renegotiate, or replace?
+   Wants to discuss before deciding.
+   Reviewer's note:
+     > `code` 🧁
+
+NOT ANSWERED (2)
+
+#36 Cart badge count races on slow connections
+   No answer given.
+
+#44 Sharable wishlist links
+   No answer given.
+   Reviewer's note:
+     > maybe after the holidays
+===== end =====
+script in a note ran: false
+
+===== MESSAGE 3: after reload =====
+Storefront backlog review (Q3): answers to 7 open questions
+Reviewer: (name not given)
+Date: 24 December 2026
+Answered: 5 of 7
+
+Please act on the items under DECIDED, taking the reviewer's notes into account. Do not act on anything under TO DISCUSS or NOT ANSWERED; list those back as still open. If a note conflicts with its decision or adds a condition you cannot meet, ask first.
+
+DECIDED (4)
+
+#18 Legacy checkout: delete or keep?
+   Decision: Delete / unlink the legacy checkout.
+   Context: Per the backlog, deleting it makes #21, #25 and #29 moot. They were not described to the reviewer, so confirm before closing them.
+   Reviewer's note:
+     > She said "ship it" & <b>go</b>
+     > second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+#42 Checkout A/B test: ship variant B?
+   Decision: Extend the test by 2 weeks.
+   Reviewer's note:
+     > plain "quoted" note
+     > 
+     >   indented third line
+
+#23 Redesign the settings page
+   Decision: Close the issue.
+
+#31 Order-history CSV export endpoint
+   Decision: Go: build it.
+   Row cap: not decided. Ask before settling on one (the backlog floated 10k).
+   Reviewer's note:
+     > cap at 10k
+
+TO DISCUSS (1)
+
+#57 Search vendor renewal: renew, renegotiate, or replace?
+   Wants to discuss before deciding.
+   Reviewer's note:
+     > `code` 🧁
+
+NOT ANSWERED (2)
+
+#36 Cart badge count races on slow connections
+   No answer given.
+
+#44 Sharable wishlist links
+   No answer given.
+   Reviewer's note:
+     > maybe after the holidays
+===== end =====
+message unchanged by reload: true
+note boxes found for questions: 18 42 57 23 36 31 44
+  pick #18 Delete / unlink legacy: clicked
+  pick #23 Close: clicked
+  pick #31 Go: clicked
+  pick #42 Extend the test 2 weeks: clicked
+  pick #57 Discuss: clicked
+blocked copy: page text now says: [
+  'Pick an answer for each question and add notes if you like. Then press Copy my reply at the bottom and send that message back to whoever sent you this file. Nothing is sent automatically.',
+  'This is the exact message that will be copied. It updates as you answer.',
+  '5 of 7 answered. Still open: #36, #44. You can copy anyway.',
+  'Copy my reply',
+  'Automatic copy did not work. The message below is selected: copy it by hand, then send it back.'
+]
+note boxes found for questions: 18 42 57 23 36 31 44
+  pick #18 Delete / unlink legacy: clicked
+  pick #23 Close: clicked
+  pick #31 Go: clicked
+  pick #42 Extend the test 2 weeks: clicked
+  pick #57 Discuss: clicked
+phone width: page is 390 px wide in a 390px window
+keyboard: first answer control reached by Tab: <input type="radio" name="q18" data-say="Delete / unlink the legacy checkout." data-then="
+
+===== MESSAGE 4: one pick made with the keyboard only =====
+Storefront backlog review (Q3): answers to 7 open questions
+Reviewer: (name not given)
+Date: 24 December 2026
+Answered: 1 of 7
+
+Please act on the items under DECIDED, taking the reviewer's notes into account. Do not act on anything under TO DISCUSS or NOT ANSWERED; list those back as still open. If a note conflicts with its decision or adds a condition you cannot meet, ask first.
+
+DECIDED (1)
+
+#18 Legacy checkout: delete or keep?
+   Decision: Delete / unlink the legacy checkout.
+   Context: Per the backlog, deleting it makes #21, #25 and #29 moot. They were not described to the reviewer, so confirm before closing them.
+
+NOT ANSWERED (6)
+
+#42 Checkout A/B test: ship variant B?
+   No answer given.
+
+#57 Search vendor renewal: renew, renegotiate, or replace?
+   No answer given.
+
+#23 Redesign the settings page
+   No answer given.
+
+#36 Cart badge count races on slow connections
+   No answer given.
+
+#31 Order-history CSV export endpoint
+   No answer given.
+
+#44 Sharable wishlist links
+   No answer given.
+===== end =====
+
+problems (errors, outside requests, dialogs): []
