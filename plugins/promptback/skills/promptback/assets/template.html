@@ -42,7 +42,7 @@ h2{font-size:19px;margin:40px 0 4px;color:var(--primary)}
 {{QUESTIONS}}
 </div>
 <div id="manual" role="alert" hidden><p>Copying was blocked. Select all of the text below, copy it, and paste it into your reply.</p><textarea id="manualText" readonly></textarea><button id="manualClose" type="button" class="chip">Close</button></div>
-<div class="dock"><div class="dock-in"><span class="dock-count"><b id="fbCount">0</b> of {{TOTAL}} answered</span><button id="copyBtn" type="button">📋 Copy my answers</button></div></div>
+<div class="dock"><div class="dock-in"><span class="dock-count"><b id="fbCount">0</b> of {{TOTAL}} answered</span><button id="nextBtn" type="button" class="chip" hidden>Next unanswered</button><button id="copyBtn" type="button">📋 Copy my answers</button></div></div>
 <div id="toast" role="status">Copied ✓ Paste it into your reply.</div>
 <script type="application/json" id="pb-config">{{CONFIG}}</script>
 <script>
@@ -58,8 +58,9 @@ function record(fb){
 }
 function paint(){
   let n=0;
-  items.forEach(fb=>{ const r=record(fb), on=!!(r.pick||r.note); fb.classList.toggle('answered',on); if(on) n++; });
+  items.forEach(fb=>{ const on=!!record(fb).pick; fb.classList.toggle('answered',on); if(on) n++; });   // a note alone is not an answer
   document.getElementById('fbCount').textContent=n;
+  document.getElementById('nextBtn').hidden=n===items.length;
 }
 function save(fb,patch){
   const k=slot(fb); store[k]={...store[k],...patch};
@@ -83,14 +84,18 @@ items.forEach(fb=>{
 paint();
 
 function buildPrompt(){
-  const L=['Feedback on '+CFG.title+'. Apply these decisions:',''];
-  let n=0;
-  items.forEach(fb=>{ const r=record(fb); if(!r.pick&&!r.note) return; n++;
-    L.push('- '+(r.pick?'['+r.pick[0].toUpperCase()+']':'[note]')+' '+fb.dataset.q);
-    if(r.pick) L.push('  chose: '+r.pick[1]+(r.pick[2]?' ('+r.pick[2]+')':''));
-    if(r.note) L.push('  note: '+r.note.split(/\r\n|\r|\n|\u2028|\u2029/).join('\n    '));
+  const decided=[], discuss=[], noteOnly=[], open=[];
+  items.forEach(fb=>{ const r=record(fb), ask=r.pick&&r.pick[0].toLowerCase()==='ask';   // "ask" means: talk to me first
+    const x=['- '+(r.pick?'['+r.pick[0].toUpperCase()+'] ':r.note?'[note] ':'')+fb.dataset.q];
+    if(r.pick) x.push('  chose: '+r.pick[1]+(r.pick[2]?' ('+r.pick[2]+')':''));
+    if(r.note) x.push('  note: '+r.note.split(/\r\n|\r|\n|\u2028|\u2029/).join('\n    '));
+    (ask?discuss:r.pick?decided:r.note?noteOnly:open).push(...x);
   });
-  if(!n) L.push('(no items marked yet)');
+  const L=['Feedback on '+CFG.title+'. '+(decided.length?'Apply these decisions:':'No decisions to apply yet.')];
+  if(decided.length) L.push('',...decided);
+  if(discuss.length) L.push('','To discuss. Do not act on these yet:',...discuss);
+  if(noteOnly.length) L.push('','A note but no decision. Do not assume one:',...noteOnly);
+  if(open.length) L.push('','Not answered. Do not assume an answer:',...open);
   if(CFG.closing) L.push('',CFG.closing);
   return L.join('\n');
 }
@@ -118,6 +123,10 @@ document.getElementById('copyBtn').onclick=()=>{
   let write;
   try{ write=navigator.clipboard.writeText(text); }catch(e){ write=Promise.reject(e); }
   write.then(copied,()=>oldCopy(text));
+};
+document.getElementById('nextBtn').onclick=()=>{
+  const fb=items.find(x=>!record(x).pick); if(!fb) return;
+  fb.scrollIntoView({block:'center'}); fb.querySelector('.chip').focus({preventScroll:true});
 };
 document.getElementById('manualClose').onclick=()=>{ manual.hidden=true; };
 })();

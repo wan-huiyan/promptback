@@ -59,7 +59,25 @@ describe("the hand-written copy dock", () => {
       assert.equal(s.write.length, 1, "the fake clipboard was never called");
       assert.equal(s.toast, 0);
       assert.equal(s.shown, s.write[0]);
-      assert.match(s.shown, /\(no items marked yet\)/);
+      assert.match(s.shown, /No decisions to apply yet/);
     });
   }
+});
+
+describe("the hand-written message", () => {
+  const item = (id, q) => ({ dataset: { id, q } });
+  const message = (store) => {
+    const button = {};
+    const context = vm.createContext({ store, items: ["a", "b", "c", "d"].map((id) => item(id, `#${id}`)),
+      document: { getElementById: () => button } });
+    vm.runInContext(dock[1], context);
+    return vm.runInContext("buildPrompt()", context);
+  };
+  it("keeps decisions, discussion, bare notes and skipped items apart", () => {
+    const text = message({ a: { decision: "ship" }, b: { decision: "ask", note: "call me" }, c: { note: "hm" } });
+    assert.match(text, /Apply these decisions:\n\n- \[SHIP\] #a\n\nTo discuss\. Do not act on these yet:\n- \[ASK\] #b — call me\n\nA note but no decision\. Do not assume one:\n- \[note\] #c — hm\n\nNot answered\. Do not assume an answer:\n- #d\n/);
+  });
+  it("says there is nothing to apply when nothing was picked", () => {
+    assert.match(message({}), /No decisions to apply yet\.\n\nNot answered\. Do not assume an answer:\n- #a\n- #b\n- #c\n- #d\n/);
+  });
 });

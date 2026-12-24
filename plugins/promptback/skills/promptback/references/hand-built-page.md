@@ -72,8 +72,8 @@ items.forEach(fb=>{
 function save(id,patch){ store[id]={...store[id],...patch};
   if(!store[id].decision && !(store[id].note||'').trim()) delete store[id];
   try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){} count(); }
-function paint(fb,id){ const r=store[id]||{}; fb.classList.toggle('answered', !!(r.decision||(r.note||'').trim())); }
-function count(){ document.getElementById('fbCount').textContent=Object.keys(store).length; }
+function paint(fb,id){ const r=store[id]||{}; fb.classList.toggle('answered', !!r.decision); }   // a note alone is not an answer
+function count(){ document.getElementById('fbCount').textContent=items.filter(fb=>store[fb.dataset.id]?.decision).length; }
 count();
 ```
 
@@ -81,11 +81,15 @@ count();
 
 ```js
 function buildPrompt(){
-  const L=['Feedback on <DELIVERABLE NAME>. Apply these decisions:',''];
-  items.forEach(fb=>{ const r=store[fb.dataset.id]; if(!r) return;
-    const dec=r.decision?`[${r.decision.toUpperCase()}]`:'[note]', n=(r.note||'').trim();
-    L.push(`- ${dec} ${fb.dataset.q}${n?` — ${n}`:''}`); });
-  if(!Object.keys(store).length) L.push('(no items marked yet)');
+  const decided=[], discuss=[], noteOnly=[], open=[];                    // an unanswered item must say so
+  items.forEach(fb=>{ const r=store[fb.dataset.id]||{}, d=r.decision, n=(r.note||'').trim();
+    (d==='ask'?discuss:d?decided:n?noteOnly:open)
+      .push(`- ${d?`[${d.toUpperCase()}] `:n?'[note] ':''}${fb.dataset.q}${n?` — ${n}`:''}`); });
+  const L=['Feedback on <DELIVERABLE NAME>. '+(decided.length?'Apply these decisions:':'No decisions to apply yet.')];
+  if(decided.length) L.push('',...decided);
+  if(discuss.length) L.push('','To discuss. Do not act on these yet:',...discuss);
+  if(noteOnly.length) L.push('','A note but no decision. Do not assume one:',...noteOnly);
+  if(open.length) L.push('','Not answered. Do not assume an answer:',...open);
   L.push('', 'Read <FILE PATHS> for full context before acting.');     // <- makes the paste cold-start
   return L.join('\n');
 }

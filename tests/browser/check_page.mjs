@@ -97,6 +97,9 @@ const EXPECTED = [
   "- [NO] An id that is also a JavaScript word",
   "  chose: No",
   "",
+  "Not answered. Do not assume an answer:",
+  "- " + "LONGWORD".repeat(14),
+  "",
   'Read notes.md, then act. It\'s "ready" </script>.',
 ].join("\n");
 
@@ -200,6 +203,36 @@ await check("the copied text quoted in the README is what the demo page really c
   await context.close();
 });
 
+await check("skipped, note-only and discuss items are never passed off as decisions", async () => {
+  const { context, page, errors } = await open(DEMO, "phone");
+  await page.click('.fb[data-id="d-legacy-checkout"] .chip[data-v="delete"]');
+  await page.click('.fb[data-id="d-ab-variant"] .chip[data-v="ask"]');
+  await page.fill('.fb[data-id="i-cart-race"] .fb-note', "Not sure this is fixed");
+  assert.equal(await page.locator("#fbCount").textContent(), "2", "a note alone is not an answer");
+  await fakeCopy(page, { write: "ok", exec: false });
+  const parts = (await clickCopy(page)).written[0].split("\n\n");
+  assert.deepEqual(parts.map((p) => p.split("\n")[0].replace(/^Feedback on .*decide\. /, "")), ["Apply these decisions:",
+    "- [DELETE] #18 — Legacy checkout: delete or keep?", "To discuss. Do not act on these yet:",
+    "A note but no decision. Do not assume one:", "Not answered. Do not assume an answer:",
+    "Read docs/backlog-triage.md for full context before acting."]);
+  assert.match(parts[2], /- \[ASK\] #42/);
+  assert.match(parts[3], /- \[note\] #36 .*\n  note: Not sure this is fixed$/);
+  assert.deepEqual(parts[4].match(/#\d+/g), ["#57", "#23", "#31", "#44"]);
+  const dock = await page.locator(".dock-in").boundingBox();
+  for (const b of ["#nextBtn", "#copyBtn"]) {
+    const box = await page.locator(b).boundingBox();
+    assert.ok(box.x >= 0 && box.x + box.width <= 390 && box.y + box.height <= 780, `${b} off screen: ${JSON.stringify(box)} ${JSON.stringify(dock)}`);
+  }
+  if (SHOTS) await page.screenshot({ path: join(SHOTS, "dock-phone.png") });
+  await page.click("#nextBtn");
+  assert.equal(await page.evaluate(() => document.activeElement.closest(".fb").dataset.id), "d-vendor-search");
+  for (const fb of await page.locator(".fb").all()) if (!(await fb.locator('[aria-pressed="true"]').count())) await fb.locator(".chip").first().click();
+  assert.equal(await page.locator("#nextBtn").isVisible(), false);
+  assert.doesNotMatch((await clickCopy(page)).written.at(-1), /Not answered|A note but no decision/);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
 await check("the real clipboard receives the text", async () => {
   const context = await browser.newContext();
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
@@ -237,7 +270,7 @@ await check("a saved pick that is no longer offered, or damaged storage, is igno
     assert.equal(await page.locator(".fb-broken:visible").count(), 0, saved);
     await fakeCopy(page, { write: "ok", exec: false });
     const got = await clickCopy(page);
-    assert.match(got.written[0], /\(no items marked yet\)/, saved);
+    assert.match(got.written[0], /\. No decisions to apply yet\.\n\nNot answered\. Do not assume an answer:\n(- .*\n){3}/, saved);
   }
   await page.click('.fb[data-id="constructor"] .chip[data-v="yes"]');
   assert.equal(await page.locator("#fbCount").textContent(), "1");
