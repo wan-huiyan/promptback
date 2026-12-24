@@ -4,9 +4,11 @@
 
 For when the person who has to decide does not have Claude and will not install anything: a client, a product manager, your boss. It is a Claude Code skill. It collects decisions, not comments: each question has its own choices, such as "Ship variant B" or "Extend the test".
 
+**[Try the live demo](https://wan-huiyan.github.io/promptback/demo-review-page.html)**: click some answers, then press "Copy my answers". All data on it is made up.
+
 ![Demo — decision items with question-specific chips](docs/demo-decisions.png)
 
-*Demo page, all data made up. To try it, download [`docs/demo-review-page.html`](docs/demo-review-page.html) and open it.*
+*The same page is one file in this repo, [`docs/demo-review-page.html`](docs/demo-review-page.html).*
 
 This is what came back from that page after three picks and one note (copied out of the browser):
 
