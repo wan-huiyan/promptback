@@ -23,8 +23,18 @@ Feedback on Q3 storefront backlog — review & decide. Apply these decisions:
 - [GO] #31 — Order-history CSV export endpoint
   chose: 🚀 Go
 
+Not answered. Do not assume an answer:
+- #57 — Search vendor renewal: renew, renegotiate, or replace?
+- #23 — Redesign the settings page
+- #36 — Cart badge count races on slow connections
+- #44 — Sharable wishlist links
+
 Read docs/backlog-triage.md for full context before acting.
 ```
+
+## Beside just asking Claude
+
+A plain request can build such a page too. In one side-by-side the plain page was better on the point that matters most: it listed the questions nobody had answered, and promptback left them out. Version 2.3.0 fixes that. What promptback gives you is the same tested page every time. [Both pages, both messages and the full table](proof/beside-plain-claude/).
 
 ## What is checked
 
@@ -35,6 +45,7 @@ The skill ships the page template and a build script, so Claude writes a JSON fi
 | Quotes, apostrophes, newlines, `</script>`, emoji in questions, labels and notes | Shown as text and copied out exactly |
 | The browser refuses the clipboard | The page does not say "Copied"; it shows the text to copy by hand |
 | Reload in the middle of a review | Picks and notes come back |
+| Questions skipped, or answered with a note but no pick | Listed in the message as not answered, with "do not assume an answer" |
 | 390px phone width, very long words | Nothing runs off the side |
 | A bad question file (no choices, repeated id, cut off) | No page is written |
 
@@ -131,6 +142,7 @@ So promptback is not the only way to collect choices in one file: commentable-ht
 
 ## Version History
 
+- **2.3.0** (2026-12-24) — **The message now says what was not answered.** Skipped questions are listed under "Not answered. Do not assume an answer"; before, they were left out without a word. A note without a pick is no longer counted as an answer, and "Discuss" (any choice whose value is `ask`) has its own heading instead of sitting under "Apply these decisions". A "Next unanswered" button jumps to what is left. Found by comparing the page with one plain Claude made
 - **2.2.0** (2026-12-23) — **The skill now ships the page.** A template and `scripts/build_page.py` turn a JSON file of questions into one HTML file, so no model hand-writes HTML. Fixes issue 2: a refused `execCommand('copy')` returns `false` without throwing, and the old fallback then reported success. The page now says "Copied" only when a copy route succeeds, and otherwise shows the text. The hand-written recipe moved to `references/hand-built-page.md` with the same fix. New builder tests and a Chromium check.
 - **2.1.0** (2026-08-07) — **Escape every widget attribute, and verify by reading them back out.** An apostrophe in a `data-opts` label closes that single-quoted attribute early and the widget loop throws: measured on the demo page, 4 of 7 widgets survive if it hits the fifth, 0 of 7 if it hits the first, and the copy button dies either way. A raw `"` in `data-q` is quieter — the title truncates with no error, and a decision comes back attached to half a question. New: the escape rule for both, a verification step that parses the attributes and checks their shape, a fourth page piece that warns the reviewer on screen when a widget rendered no chips, and the reusable lesson that a page-level checker returns CLEAN on a page whose every widget is dead. Also fixed: a Node test harness's fake clipboard is silently discarded on Node 22+, and the README's git-clone install named a path with no `SKILL.md` in it.
 - **2.0.0** (2026-07-17) — Renamed from `interactive-feedback-report` to `promptback`. Identifier rename only, no functional change; major bump because the install string changed to `/plugin install promptback@wan-huiyan-promptback`. Old GitHub URLs redirect.

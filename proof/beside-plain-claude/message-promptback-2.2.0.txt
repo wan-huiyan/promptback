@@ -1,0 +1,21 @@
+Feedback on Q3 storefront backlog — review & decide. Apply these decisions:
+
+- [DELETE] #18 — Legacy checkout: delete or keep?
+  chose: 🗑 Delete / unlink legacy
+  note: She said "ship it" & <b>go</b>
+    second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+- [EXTEND] #42 — Checkout A/B test: ship variant B?
+  chose: ⏳ Extend the test 2 weeks
+  note: plain "quoted" note
+    
+      indented third line
+- [ASK] #57 — Search vendor renewal: renew, renegotiate, or replace?
+  chose: 💬 Discuss
+  note: `code` 🧁
+- [CLOSE] #23 — Redesign the settings page
+  chose: ✅ Close
+- [GO] #31 — Order-history CSV export endpoint
+  chose: 🚀 Go
+  note: cap at 10k
+
+Read docs/backlog-triage.md for full context before acting.

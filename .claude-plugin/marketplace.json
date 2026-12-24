@@ -7,6 +7,6 @@
     "name": "promptback",
     "source": "./plugins/promptback",
     "description": "Build self-contained HTML review pages that collect per-item feedback and copy all decisions back as a paste-ready prompt (no backend)",
-    "version": "2.2.0"
+    "version": "2.3.0"
   }]
 }

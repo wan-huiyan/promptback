@@ -12,7 +12,7 @@ description: |
   out), plus a recipe for adding the same widgets by hand to an existing page. Covers
   clipboard pitfalls (iframe permissions, rejected promises) and browser checks.
 author: Huiyan Wan
-version: 2.2.0
+version: 2.3.0
 date: 2026-12-23
 ---
 
@@ -71,7 +71,8 @@ written unless it exits 0. The full list of keys is at the top of the script.
 What you still decide:
 
 - **Each question gets its own real answers** ("Ship variant B", "Extend the test"), not a generic
-  approve. A value such as `ship` comes back as `[SHIP]`, followed by the label.
+  approve. A value such as `ship` comes back as `[SHIP]`, followed by the label. Give "let's talk
+  first" choices the value `ask`: they come back under "To discuss", not as a decision.
 - **Say what a pick will do** when the question is a recommendation. "Approve" alone can mean
   approve the change or approve the status quo. Give the choice a third item, its meaning; it is
   shown under the question and copied out next to the pick, so neither the reviewer nor the
@@ -120,6 +121,13 @@ Feedback on the backlog triage. Apply these decisions:
 - [GO] #31 — Add the export CSV endpoint
   chose: Go
   note: cap at 10k rows for now
+
+To discuss. Do not act on these yet:
+- [ASK] #42 — Checkout test: ship variant B?
+  chose: Discuss
+
+Not answered. Do not assume an answer:
+- #44 — Sharable wishlist links
 
 Read docs/reviews/<triage-report>.md for full context before acting.
 ```
@@ -178,5 +186,6 @@ Read docs/reviews/<triage-report>.md for full context before acting.
   instead"), and (2) append a **"Meaning of ticks" section to `buildPrompt()`** restating the
   same mapping for exactly those widgets, so the copied prompt carries its own decoding key.
   (The build script does both for any choice that has a meaning.)
-  Free-text-only answers (`[note]`/discussion chips) ride the same prompt fine — answer them
-  in the reply and record dispositions wherever the decisions are tracked.
+  Notes without a pick (`[note]`) and `ask` picks come back under their own headings. Neither is a
+  decision: answer them in the reply, and record what is decided wherever decisions are tracked.
+  Never act on an item listed as not answered.

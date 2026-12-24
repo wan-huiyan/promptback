@@ -1,6 +1,6 @@
 {
   "name": "promptback",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Single-file interactive HTML feedback reports for Claude Code — per-item decision chips + copy-as-prompt",
   "type": "module",
   "scripts": {

@@ -1,0 +1,53 @@
+Q3 storefront backlog: review answers
+From: (no name given)
+Decided: 4 · To discuss: 1 · Not answered: 2 (of 7)
+
+How to use this: act on DECIDED, taking the notes into account. Do not act on TO DISCUSS or NOT ANSWERED yet, and do not assume an answer for them.
+Lines starting with "|" are notes typed by the person who answered.
+
+=== DECIDED ===
+
+#18 Legacy checkout: delete or keep?
+About: The v1 checkout is still linked under "Classic view" and shows a retired promo banner and an out-of-date shipping-cost table. Deleting it moots #21, #25 and #29; keeping it means a one-day fix pass.
+Answer: Delete / unlink legacy
+Effect: #21, #25 and #29 become moot.
+Notes, in their words:
+  | She said "ship it" & <b>go</b>
+  | second line </script><script>window.HACK=1</script> with `backtick` and 🎉
+
+#42 Checkout A/B test: ship variant B?
+About: Variant B shows +1.8pp conversion (48,200 sessions, 3 weeks) but slightly more support tickets about the new address form. Shipping now locks that form in for the holiday freeze.
+Answer: Extend the test 2 weeks
+Notes, in their words:
+  | plain "quoted" note
+  | 
+  |   indented third line
+
+#23 Redesign the settings page
+About: Superseded: the account-hub rework (release 24.6) replaced the page this was filed against.
+Answer: Close
+
+#31 Order-history CSV export endpoint
+About: Top support ask last quarter (61 tickets). Half-day build on the existing orders view. Needs a row cap (10k was floated).
+Answer: Go
+Row cap: not decided. Ask before building.
+Notes, in their words:
+  | cap at 10k
+
+=== TO DISCUSS ===
+
+#57 Search vendor renewal: renew, renegotiate, or replace?
+About: Contract due in 3 weeks (as of when the review was written). We use 4 of 11 paid features. An open-source alternative passed a spike test; migrating is about 3 engineer-weeks.
+Answer: Discuss
+Notes, in their words:
+  | `code` 🧁
+
+=== NOT ANSWERED ===
+
+#36 Cart badge count races on slow connections
+About: Already fixed in release 24.4 and verified gone on staging with 3G throttling.
+Answer: (none chosen)
+
+#44 Sharable wishlist links
+About: Marketing wants it for the gifting season. Needs a public-token model for wishlists (privacy review needed) and one new page.
+Answer: (none chosen)
